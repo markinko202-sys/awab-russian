@@ -1,0 +1,39 @@
+/* shared themes: rose (default), lav, mint, sky, sun */
+:root{--bg:#FFF7F2;--ink:#4B3A48;--muted:#8D7A89;--rose:#E58FA6;--rose2:#C95F7D;--blush:#FCE4EA;--lav:#EBE3F8;--lav2:#8A74BF;--mint:#DDF2E8;--mint2:#3F8F6D;--peach:#FFE6D2;--peach2:#C97A3F;--line:#EBD9DF;--ok:#DDF2E8;--bad:#FCE0E0;--card:#fff;--g1:#FFE9EE;--g2:#EEE6FA;--g3:#E3F5EC}
+:root[data-theme="lav"]{--bg:#F8F5FD;--ink:#3F3858;--muted:#85799E;--rose:#9A82D6;--rose2:#6F56B8;--blush:#EAE3F8;--lav:#E3EEF9;--lav2:#5B7FB5;--mint:#DDF2E8;--mint2:#3F8F6D;--peach:#FFE9D6;--peach2:#C97A3F;--line:#E1D9F0;--g1:#EDE6FA;--g2:#E3EEF9;--g3:#FBE9F1}
+:root[data-theme="mint"]{--bg:#F3FAF6;--ink:#2F4A3F;--muted:#6F8F80;--rose:#5DB38E;--rose2:#3A8A68;--blush:#DDF2E8;--lav:#E8EEF9;--lav2:#6A78B8;--mint:#E6F4D7;--mint2:#5E8F2E;--peach:#FFEBD6;--peach2:#C97A3F;--line:#D4E8DD;--g1:#DDF2E8;--g2:#E6F0FA;--g3:#FFF1DC}
+:root[data-theme="sky"]{--bg:#F3F8FD;--ink:#2C3E55;--muted:#7289A3;--rose:#5B9BD5;--rose2:#346FA8;--blush:#DDEBF8;--lav:#E7E8FA;--lav2:#6670B8;--mint:#DDF2EC;--mint2:#3F8F7D;--peach:#FFEBD6;--peach2:#C97A3F;--line:#D5E3F0;--g1:#DDEBF8;--g2:#EAE7FA;--g3:#E0F5EE}
+:root[data-theme="sun"]{--bg:#FFF8EE;--ink:#4F3A2A;--muted:#98806B;--rose:#F0A15C;--rose2:#C26E1F;--blush:#FFE6CC;--lav:#F3E8FA;--lav2:#8A6BB3;--mint:#E4F2DA;--mint2:#5E9A3F;--peach:#FFEBD6;--peach2:#C26E1F;--line:#F0DFC9;--g1:#FFE9CF;--g2:#F3E8FA;--g3:#E4F2DA}
+:root{--bdlav:color-mix(in srgb,var(--lav2) 18%,var(--lav));--shlav:color-mix(in srgb,var(--lav2) 10%,var(--lav));--bdmint:color-mix(in srgb,var(--mint2) 18%,var(--mint));--shmint:color-mix(in srgb,var(--mint2) 10%,var(--mint));--bdpeach:color-mix(in srgb,var(--peach2) 20%,var(--peach));--shpeach:color-mix(in srgb,var(--peach2) 12%,var(--peach));--bdme:color-mix(in srgb,var(--rose) 35%,#fff);--lg1:color-mix(in srgb,var(--rose) 8%,#fff);--lg2:color-mix(in srgb,var(--lav2) 7%,#fff);--lg4:color-mix(in srgb,var(--peach2) 8%,#fff);--navbg:color-mix(in srgb,var(--bg) 92%,transparent)}
+html[data-zh="off"] .zh{display:none!important}
+:root[data-theme="night"]{color-scheme:dark;--bg:#1E1A29;--ink:#F3EAF7;--muted:#B0A2BF;--rose:#E58FA6;--rose2:#F4A9BD;--blush:#3B2D47;--lav:#2F2A47;--lav2:#BBA9F2;--mint:#2A3244;--mint2:#8FD3C0;--peach:#3C2D3F;--peach2:#F2B686;--line:#463853;--ok:#25392F;--bad:#4B2B36;--card:#2A2337;--g1:#352640;--g2:#262240;--g3:#1F3330}
+:root[data-theme="night"]{--lg1:color-mix(in srgb,var(--rose) 16%,var(--card));--lg2:color-mix(in srgb,var(--lav2) 16%,var(--card));--lg4:color-mix(in srgb,var(--peach2) 16%,var(--card));--bdme:color-mix(in srgb,var(--rose) 50%,var(--card))}
+:root[data-theme="night"] .card.latest{background:linear-gradient(135deg,color-mix(in srgb,var(--rose) 24%,var(--card)),var(--card))}
+:root[data-theme="night"] .btn{color:#2A1E30}
+:root[data-theme="night"] .pill.on,:root[data-theme="night"] .mode.on,:root[data-theme="night"] .mbtn.main{color:#2A1E30}
+:root[data-theme="night"] .pill.on small,:root[data-theme="night"] .mode.on small{color:#2A1E30}
+:root[data-theme="night"] iframe.lf{background:var(--bg)}
+
+:root[data-theme="night"] .btn.ghost,:root[data-theme="night"] .btn.ghost *{color:var(--rose2)}
+:root[data-theme="night"] .btn.ghost{background:var(--card);border-color:var(--rose)}
+:root[data-theme="night"] .btn.ghost:hover{background:var(--blush)}
+:root[data-theme="night"] .fc{background:color-mix(in srgb,var(--lav2) 18%,var(--card));border-color:color-mix(in srgb,var(--lav2) 45%,var(--card));box-shadow:0 8px 0 color-mix(in srgb,var(--lav2) 14%,var(--card))}
+:root[data-theme="night"] .fc.back{background:color-mix(in srgb,var(--rose) 22%,var(--card));border-color:color-mix(in srgb,var(--rose) 50%,var(--card));box-shadow:0 8px 0 color-mix(in srgb,var(--rose) 16%,var(--card))}
+:root[data-theme="night"] .stage{background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+:root[data-theme="night"] .opt,:root[data-theme="night"] .mi,:root[data-theme="night"] .tl2,:root[data-theme="night"] .chip,:root[data-theme="night"] .mode{color:var(--ink)}
+:root[data-theme="night"] .opt.ok,:root[data-theme="night"] .mi.done{color:#CFF5E4}
+:root[data-theme="night"] .opt.no,:root[data-theme="night"] .mi.bad{color:#FFD3DC}
+:root[data-theme="night"] .chip.on{background:color-mix(in srgb,var(--lav2) 28%,var(--card));border-color:var(--lav2)}
+:root[data-theme="night"] .mode.on small{color:#2A1E30}
+:root[data-theme="night"] .badge.ok{color:var(--mint2)}
+:root[data-theme="night"] .spk{background:var(--blush);color:var(--rose2)}
+:root[data-theme="night"] .spk:hover{background:var(--rose);color:#2A1E30}
+
+:root[data-theme="teal"]{--bg:#EFF5F4;--ink:#1D2B2B;--muted:#637878;--rose:#1E8A87;--rose2:#136663;--blush:#D7EEEC;--lav:#E2EAF3;--lav2:#4A6A9A;--mint:#E1F0DA;--mint2:#4B7F2A;--peach:#FBEAD3;--peach2:#B4651B;--line:#CFDEDC;--g1:#D7EEEC;--g2:#E2EAF3;--g3:#E1F0DA}
+:root[data-theme="navy"]{--bg:#EEF2F7;--ink:#1C2733;--muted:#66768A;--rose:#2F6FD0;--rose2:#1F4E9C;--blush:#DCE7F7;--lav:#E3E8F3;--lav2:#4B5FA6;--mint:#DAEEE6;--mint2:#2C7A5E;--peach:#FBE8D2;--peach2:#B4651B;--line:#D0D9E5;--g1:#DCE7F7;--g2:#E3E8F3;--g3:#DAEEE6}
+:root[data-theme="forest"]{--bg:#F0F5F0;--ink:#1F2B22;--muted:#667A6B;--rose:#3F7D4E;--rose2:#2B5A37;--blush:#DDEBDD;--lav:#E3EAF0;--lav2:#4F6B8F;--mint:#E6F0D4;--mint2:#5E8F2E;--peach:#F8E8D2;--peach2:#B4651B;--line:#D2DFD3;--g1:#DDEBDD;--g2:#E3EAF0;--g3:#F0EBD8}
+:root[data-theme="graphite"]{--bg:#F1F2F4;--ink:#20242B;--muted:#6B7480;--rose:#4A5568;--rose2:#2D3748;--blush:#E2E5EA;--lav:#E7E9F0;--lav2:#5A6A8C;--mint:#DFEDE8;--mint2:#3C7A63;--peach:#F6E7D2;--peach2:#B4651B;--line:#D5D9DF;--g1:#E2E5EA;--g2:#E7E9F0;--g3:#DFEDE8}
+:root[data-theme="sand"]{--bg:#FAF5EB;--ink:#33291C;--muted:#8A7A63;--rose:#C28A3B;--rose2:#8F5F17;--blush:#F6E6C8;--lav:#EDE6F3;--lav2:#6F5C99;--mint:#E4EED3;--mint2:#5E8A2E;--peach:#FBE8D0;--peach2:#A8601A;--line:#E8DCC4;--g1:#F6E6C8;--g2:#EDE6F3;--g3:#E4EED3}
+:root[data-theme="night"]{--bg:#0F1722;--ink:#E8EEF7;--muted:#98A6BA;--rose:#4C8DF0;--rose2:#8DB8FF;--blush:#1E2C42;--lav:#1B2740;--lav2:#9DB4F2;--mint:#17302B;--mint2:#6FCDAA;--peach:#33291D;--peach2:#EBB878;--line:#2A3950;--ok:#1B3A30;--bad:#43262B;--card:#18222F;--g1:#182741;--g2:#16223A;--g3:#142B2A}
+:root[data-theme="night"] .btn,:root[data-theme="night"] .pill.on,:root[data-theme="night"] .mbtn.main{color:#0B1320}
+
