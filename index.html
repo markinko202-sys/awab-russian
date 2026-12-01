@@ -1,142 +1,208 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Привет, Awab!</title>
+<meta name="robots" content="noindex">
+<title>Привет, Аваб!</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800&family=Noto+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="themes.css">
+<script>try{const d=document.documentElement;d.dataset.theme=localStorage.getItem('aw_theme')||'teal'}catch(e){}</script>
 <style>
-:root{--bg:#FFF7F2;--ink:#4B3A48;--muted:#8D7A89;--rose:#E58FA6;--rose2:#C95F7D;--blush:#FCE4EA;--lav:#EBE3F8;--lav2:#8A74BF;--mint:#DDF2E8;--mint2:#3F8F6D;--peach:#FFE6D2;--peach2:#C97A3F;--line:#EBD9DF;--ok:#DDF2E8;--bad:#FCE0E0}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 0,var(--g1) 0,transparent 40%),radial-gradient(circle at 95% 15%,var(--g2) 0,transparent 38%),radial-gradient(circle at 50% 100%,var(--g3) 0,transparent 40%),var(--bg);min-height:100vh;line-height:1.5}
 .hand{font-family:'Caveat','Inter',cursive}
-header{text-align:center;padding:22px 16px 6px}
-header .logo{font-family:'Caveat',cursive;font-size:30px;color:var(--rose2);font-weight:700}
-nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--navbg);backdrop-filter:blur(8px);border-bottom:2px dashed var(--line)}
-.pill{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;font:700 14px 'Inter','PingFang SC',sans-serif;cursor:pointer;transition:.15s}
-.pill b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blush);color:var(--rose2);margin-right:6px;font-size:12px}
+.zh{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
+.dr svg{display:block;width:100%;height:100%;filter:url(#sk)}
+header{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 16px 4px}
+header .av{width:54px;height:54px;background:var(--blush);border-radius:50% 46% 52% 48%;display:grid;place-items:center}
+header .av svg{width:40px;height:40px}
+header h1{font-family:'Caveat',cursive;font-size:44px;line-height:1;margin:0;color:var(--rose2)}
+nav{position:sticky;top:0;z-index:30;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--navbg);backdrop-filter:blur(8px);border-bottom:2px dashed var(--line)}
+.pill{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 16px;font:800 15px 'Inter',sans-serif;cursor:pointer;transition:.15s;text-align:center;line-height:1.15}
+.pill small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
 .pill:hover{transform:translateY(-2px)}
 .pill.on{background:var(--rose);border-color:var(--rose);color:#fff}
-.pill.on b{background:var(--card);color:var(--rose2)}
-.bar{height:6px;background:var(--line);max-width:760px;margin:12px auto 0;border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;width:16%;background:linear-gradient(90deg,var(--rose),var(--lav2));border-radius:6px;transition:width .4s}
-main{max-width:1000px;margin:0 auto;padding:18px 16px 70px}
-.step{display:none;animation:in .4s}
-.step.on{display:block}
+.pill.on small{color:#fff;opacity:.85}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 110px}
+.view{display:none;animation:in .35s}.view.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-h1{font-family:'Caveat',cursive;font-size:56px;line-height:1.05;margin:6px 0;color:var(--rose2)}
-h2{font-family:'Caveat',cursive;font-size:38px;margin:4px 0 2px;color:var(--ink)}
+h2{font-family:'Caveat',cursive;font-size:40px;margin:4px 0 2px}
 h3{margin:0 0 6px;font-size:18px}
 .sub{color:var(--muted);margin:0 0 16px}
-.zh{font-family:'Inter','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
 .card{background:var(--card);border:2px solid var(--line);border-radius:28px 32px 26px 34px/32px 26px 34px 28px;padding:20px;box-shadow:0 7px 0 var(--blush);margin:0 0 22px}
 .card.lav{background:var(--lav);border-color:var(--bdlav);box-shadow:0 7px 0 var(--shlav)}
 .card.mint{background:var(--mint);border-color:var(--bdmint);box-shadow:0 7px 0 var(--shmint)}
 .card.peach{background:var(--peach);border-color:var(--bdpeach);box-shadow:0 7px 0 var(--shpeach)}
-.hero{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
-.av{width:150px;height:150px;background:var(--blush);border-radius:50% 46% 52% 48%;display:grid;place-items:center}
-.dr svg{display:block;width:100%;height:100%;filter:url(#sk)}
-.av svg{width:110px;height:110px}
-.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.mini{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:22px;background:var(--card);border:2px dashed var(--line)}
-.mini .dr{flex:0 0 46px;height:46px}
-.mini span{font-size:14.5px}
-.mini small{display:block;color:var(--muted)}
-ol.q{margin:8px 0 0;padding-left:0;list-style:none;counter-reset:q}
-ol.q li{counter-increment:q;padding:10px 12px 10px 48px;position:relative;background:var(--card);border-radius:18px;margin-bottom:9px;border:2px solid var(--line)}
-ol.q li:before{content:counter(q);position:absolute;left:10px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:800}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.tab{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:8px 14px;font:700 14px 'Inter','PingFang SC',sans-serif;color:var(--ink);cursor:pointer;text-align:left}
-.tab small{display:block;font-weight:600;color:var(--muted);font-size:12px}
-.tab.on{background:var(--lav);border-color:var(--lav2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
-.lc{background:var(--card);border:2px solid var(--line);border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:12px 10px 12px;text-align:center;transition:.18s;box-shadow:0 5px 0 var(--blush)}
-.lc:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 9px 0 var(--blush)}
-
-.lc .dr{width:74px;height:74px;margin:0 auto}
-.lc .big{font-family:'Caveat',cursive;font-size:46px;line-height:1;margin:2px 0;color:var(--rose2);font-weight:700}
-.lc .w{font-weight:800;font-size:19px}
-.lc .m{font-size:13px;color:var(--muted)}
-.lc .snd{display:inline-block;margin-top:7px;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:3px 9px;font-size:12.5px;font-weight:700;color:var(--lav2)}
 .btn{border:0;background:var(--rose);color:#fff;border-radius:999px;padding:11px 22px;font:800 15px 'Inter','PingFang SC',sans-serif;cursor:pointer;box-shadow:0 5px 0 var(--rose2);transition:.12s}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--rose2)}
 .btn.ghost{background:var(--card);color:var(--rose2);border:2px solid var(--rose);box-shadow:none}
-.foot{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
-.legend{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-.tag{padding:5px 14px;border-radius:999px;font-weight:800;font-size:13.5px}
-.tag.i{background:var(--peach);color:var(--peach2)}.tag.f{background:var(--lav);color:var(--lav2)}.tag.b{background:var(--mint);color:var(--mint2)}
-.gr{display:grid;grid-template-columns:130px 1fr 1fr;gap:12px;align-items:stretch;margin-bottom:14px}
-.gl{display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:15px}
-.gl small{color:var(--muted);font-weight:600}
-.bub{border-radius:22px 26px 22px 6px;padding:12px 14px;cursor:pointer;transition:.15s;border:2px solid transparent}
-.bub:hover{transform:translateY(-3px)}
-.bub.i{background:var(--peach);border-color:var(--bdpeach)}
-.bub.f{background:var(--lav);border-color:var(--bdlav)}
-.bub.b{grid-column:span 2;background:var(--mint);border-color:var(--bdmint)}
-.bub .ru{font-size:22px;font-weight:800}
-.bub .ph{font-size:12.5px;color:var(--muted);font-weight:700}
-.bub .tr{font-size:14px}
-.dl{display:flex;flex-direction:column;gap:9px;max-width:620px}
-.dl .b{max-width:78%;padding:10px 14px;border-radius:20px;background:var(--card);border:2px solid var(--line);cursor:pointer}
-.dl .b.me{align-self:flex-end;background:var(--blush);border-color:var(--bdme);border-radius:20px 20px 6px 20px}
-.dl .b:not(.me){border-radius:20px 20px 20px 6px}
-.dl .ru{font-weight:800;font-size:18px}.dl .tr{font-size:13px;color:var(--muted)}
-.dl .who{font-size:11.5px;font-weight:800;color:var(--rose2);text-transform:uppercase;letter-spacing:.06em}
-.nm{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.nm input{border:2px solid var(--rose);border-radius:16px;padding:10px 14px;font:700 17px 'Inter',sans-serif;width:230px;max-width:100%;background:var(--card);color:var(--ink)}
-.nmo{font-size:26px;font-weight:800;margin-top:12px}
-.nmo b{color:var(--rose2)}
-.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.rc{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 10px;text-align:center;cursor:pointer;min-height:112px;box-shadow:0 5px 0 var(--lav);transition:.15s}
-.rc:hover{transform:translateY(-3px)}
-.rc .w{font-size:28px;font-weight:800}
-.rc .sp{font-size:13px;color:var(--lav2);font-weight:700;letter-spacing:.12em}
-.rc .mn{display:none;font-size:14px;margin-top:4px}
-.rc.on{background:var(--mint);border-color:var(--bdmint)}
-.rc.on .mn{display:block}
-.quiz{background:var(--card);border:2px dashed var(--rose);border-radius:28px;padding:20px;text-align:center}
+.btn.sm{padding:7px 16px;font-size:13.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:22px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;padding:18px;cursor:pointer;box-shadow:0 6px 0 var(--blush);transition:.15s;display:flex;gap:14px;align-items:center}
+.tile:hover{transform:translateY(-4px) rotate(-.5deg)}
+.tile .dr{flex:0 0 62px;height:62px}
+.tile b{font-size:18px;display:block}
+.tile small{color:var(--muted);display:block}
+.hero{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
+.hero .av{width:150px;height:150px;background:var(--blush);border-radius:50% 46% 52% 48%;display:grid;place-items:center}
+.hero .av svg{width:112px;height:112px}
+.hero h2{font-size:54px;color:var(--rose2);line-height:1.05;margin:0 0 6px}
+.badge{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:800;font-size:12.5px;background:var(--blush);color:var(--rose2)}
+.badge.ok{background:var(--mint);color:var(--mint2)}
+.lessonbar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+iframe.lf{width:100%;height:calc(100vh - 210px);min-height:520px;border:2px solid var(--line);border-radius:26px;background:var(--bg)}
+.lcard{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.lcard .num{font-family:'Caveat',cursive;font-size:54px;color:var(--rose2);line-height:1;flex:0 0 64px;text-align:center}
+.lcard .tx{flex:1;min-width:200px}
+.lcard.lock{opacity:.55}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:7px 14px;font:700 14px 'Inter','PingFang SC',sans-serif;cursor:pointer;text-align:left}
+.chip small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+.chip.on{background:var(--lav);border-color:var(--lav2)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:8px 0}
+.mode{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px;text-align:center;cursor:pointer;font-weight:800;box-shadow:0 5px 0 var(--blush);transition:.15s}
+.mode:hover{transform:translateY(-3px)}
+.mode.on{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 5px 0 var(--rose2)}
+.mode small{display:block;font-weight:600;opacity:.8;font-size:12px}
+.stage{background:var(--card);border:2px dashed var(--rose);border-radius:28px;padding:20px;text-align:center;min-height:240px}
 .qn{font-weight:800;color:var(--muted);font-size:13px}
-.bigq{font-family:'Caveat',cursive;font-size:80px;line-height:1;color:var(--rose2);font-weight:700}
-.bigq.w{font-family:'Inter',sans-serif;font-size:44px;font-weight:800}
+.fc{max-width:460px;margin:8px auto;min-height:230px;background:var(--lav);border:2px solid var(--bdlav);border-radius:30px;padding:18px;cursor:pointer;box-shadow:0 8px 0 var(--shlav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:.15s}
+.fc:hover{transform:translateY(-3px)}
+.fc.back{background:var(--mint);border-color:var(--bdmint);box-shadow:0 8px 0 var(--shmint)}
+.fc .dr{width:90px;height:90px}
+.fc .ru{font-size:34px;font-weight:800}
+.fc .ru.big{font-family:'Caveat',cursive;font-size:76px;color:var(--rose2);line-height:1}
+.fc .tr{font-size:18px;font-weight:700}
+.fc .hint{font-size:12.5px;color:var(--muted)}
+.bigq{font-size:34px;font-weight:800;line-height:1.1;margin:6px 0}
+.bigq.big{font-family:'Caveat',cursive;font-size:72px;color:var(--rose2)}
+.bigq .dr{width:84px;height:84px;margin:0 auto}
 .q2{color:var(--muted);margin-bottom:12px}
 .qo{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.opt{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px 20px;font:800 17px 'Inter','PingFang SC',sans-serif;color:var(--ink);cursor:pointer;min-width:90px;transition:.12s}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px 18px;font:800 16px 'Inter','PingFang SC',sans-serif;color:var(--ink);cursor:pointer;min-width:90px;transition:.12s}
 .opt:hover{border-color:var(--rose)}
 .opt.ok{background:var(--ok);border-color:var(--mint2)}
 .opt.no{background:var(--bad);border-color:#E58B8B}
 .res{font-size:22px;font-weight:800}
 .res big{display:block;font-family:'Caveat',cursive;font-size:64px;color:var(--rose2)}
-.fact{display:flex;gap:14px;align-items:center}
-.fact .dr{flex:0 0 70px;height:70px}
-ul.ck{list-style:none;margin:8px 0 0;padding:0}
-ul.ck li{padding:8px 0 8px 36px;position:relative;border-bottom:1.5px dashed var(--line)}
-ul.ck li:before{content:"";position:absolute;left:2px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--mint);border:2px solid var(--mint2)}
-ul.ck li:after{content:"";position:absolute;left:9px;top:13px;width:6px;height:10px;border:solid var(--mint2);border-width:0 3px 3px 0;transform:rotate(40deg)}
-.lc.g1{background:var(--lg1)}.lc.g2{background:var(--lg2)}.lc.g4{background:var(--lg4)}
-.lc{position:relative}.lc .no{position:absolute;left:10px;top:8px;font-size:12px;font-weight:800;color:var(--muted)}
-.lc .nmz{font-size:11.5px;color:var(--muted);margin-top:5px}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1.5px dashed var(--line)}
-.tl li:last-child{border:0}
-.tl i{font-style:normal;flex:0 0 auto;min-width:50px;text-align:center;background:var(--blush);color:var(--rose2);border-radius:999px;padding:3px 0;font-weight:800;font-size:13px}
-.tl i:after{content:" min"}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.vp{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px;text-align:center;cursor:pointer}
-.vp.wide{grid-column:1/-1;cursor:default}
-.vp .lt{font-family:'Caveat',cursive;font-size:38px;font-weight:700;color:var(--rose2);display:flex;gap:10px;justify-content:center;align-items:center}
-.vp .lt em{font-style:normal;color:var(--muted);font-size:24px}
-.vp .lt span{cursor:pointer}
-.vp .sd{font-weight:700;font-size:14px;color:var(--lav2)}
-.vp .ex{margin-top:4px;font-size:15px;font-weight:700}.vp .ex span{cursor:pointer}
-.chip{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:2px 12px;margin:3px 4px 3px 0;font-weight:800;cursor:pointer}
-.chip.big{font-size:17px;padding:6px 16px}
-.pn{text-align:center}.pn .dr{width:84px;height:84px;margin:0 auto}
-.pn .big{font-family:'Caveat',cursive;font-size:60px;line-height:1;color:var(--rose2);font-weight:700}
-.moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:14px}
-.mood{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:14px;text-align:center;cursor:pointer;box-shadow:0 5px 0 var(--blush);transition:.15s}
-.mood:hover{transform:translateY(-4px)}
-.mood .dr{width:78px;height:78px;margin:0 auto 4px}.moods.small .dr{width:60px;height:60px}
-.mood .ru{font-size:25px;font-weight:800}.mood .ph{font-size:12.5px;color:var(--muted);font-weight:700}
-.nm select{border:2px solid var(--rose);border-radius:16px;padding:10px 12px;font:700 15px 'Inter','PingFang SC',sans-serif;background:var(--card);color:var(--ink)}
-@media(max-width:680px){h1{font-size:44px}.hero{grid-template-columns:1fr;text-align:center}.av{margin:auto}.gr{grid-template-columns:1fr}.bub.b{grid-column:auto}.dl .b{max-width:92%}}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:8px auto}
+.mi{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:10px 12px;font:800 16px 'Inter','PingFang SC',sans-serif;color:var(--ink);cursor:pointer;min-height:54px}
+.mi.sel{border-color:var(--rose);background:var(--blush)}
+.mi.done{background:var(--ok);border-color:var(--mint2);cursor:default}
+.mi.bad{background:var(--bad);border-color:#E58B8B}
+.mi small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.tiles2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.tl2{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;font:800 20px 'Inter',sans-serif;cursor:pointer;color:var(--ink)}
+.tl2.used{opacity:.25;pointer-events:none}
+.ans{min-height:56px;border-bottom:3px dashed var(--line);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:6px;margin:8px auto;max-width:560px}
+.ans .tl2{background:var(--blush);border-color:var(--rose)}
+.ans.okk .tl2{background:var(--ok);border-color:var(--mint2)}
+.ans.bad .tl2{background:var(--bad);border-color:#E58B8B}
+.hw{display:flex;gap:14px;align-items:flex-start}
+.hw .tick{flex:0 0 34px;height:34px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;margin-top:2px;background:var(--card)}
+.hw.done .tick{background:var(--mint);border-color:var(--mint2)}
+.hw.done .tick:after{content:"";width:8px;height:14px;border:solid var(--mint2);border-width:0 3.5px 3.5px 0;transform:rotate(40deg) translate(-1px,-2px)}
+.hw .body{flex:1;min-width:0}
+.hw h3{margin-bottom:2px}
+.cb{display:inline-flex;gap:10px;margin:8px 0}
+.cb i{width:42px;height:42px;border-radius:14px;border:3px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center}
+.cb i.on{background:var(--mint);border-color:var(--mint2)}
+.cb i.on:after{content:"";width:9px;height:17px;border:solid var(--mint2);border-width:0 4px 4px 0;transform:rotate(40deg) translate(-1px,-2px)}
+.tin{border:2px solid var(--rose);border-radius:16px;padding:10px 14px;font:700 17px 'Inter',sans-serif;width:260px;max-width:100%;background:var(--card);color:var(--ink)}
+.out{font-size:24px;font-weight:800;margin-top:10px}.out b{color:var(--rose2)}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.swb{width:84px;border:3px solid var(--line);background:var(--card);border-radius:20px;padding:8px 6px;cursor:pointer;text-align:center;font:800 13px 'Inter',sans-serif;color:var(--ink)}
+.swb i{display:block;height:34px;border-radius:12px;margin-bottom:5px}
+.swb.on{border-color:var(--rose2);box-shadow:0 4px 0 var(--rose)}
+.tg{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:800}
+.tg i{width:50px;height:28px;border-radius:999px;background:var(--line);position:relative;transition:.2s}
+.tg i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on i{background:var(--rose)}.tg.on i:after{left:25px}
+select,input[type=range]{font:700 15px 'Inter',sans-serif;accent-color:var(--rose)}
+select{border:2px solid var(--rose);border-radius:14px;padding:8px 10px;background:var(--card);color:var(--ink)}
+#music{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 16px 6px 8px;box-shadow:0 5px 0 var(--blush);cursor:pointer;font-weight:800;font-size:14px;color:var(--ink)}
+#music .dot{width:34px;height:34px;border-radius:50%;background:var(--rose);display:grid;place-items:center}
+#music .dot svg{width:18px;height:18px}
+#music.play .dot{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+#ytp{position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;overflow:hidden}
+.stat{display:flex;gap:10px;flex-wrap:wrap}
+.stat div{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:8px 14px;font-weight:800}
+.stat small{display:block;color:var(--muted);font-weight:600}
+body.menu header,body.menu nav{display:none}
+.mhero{text-align:center;padding:30px 10px 10px}
+.mhero .row2{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
+.mhero .row2 .dr{width:62px;height:62px}
+.mhero h1{font-family:'Caveat',cursive;font-size:76px;line-height:1;margin:6px 0;color:var(--rose2)}
+.menubtns{display:flex;flex-direction:column;gap:16px;max-width:430px;margin:22px auto 0}
+.mbtn{display:flex;align-items:center;gap:16px;background:var(--card);border:2px solid var(--line);border-radius:28px 32px 26px 34px/32px 26px 34px 28px;padding:16px 20px;cursor:pointer;box-shadow:0 7px 0 var(--blush);transition:.15s;font:800 24px 'Inter',sans-serif;color:var(--ink);text-align:left}
+.mbtn:hover{transform:translateY(-4px) rotate(-.6deg)}
+.mbtn.main{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 7px 0 var(--rose2)}
+.mbtn .dr{flex:0 0 52px;height:52px}
+.mbtn small{display:block;font:600 13px 'Inter',sans-serif;opacity:.8}
+.about{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:center}
+.ph{width:230px;height:290px;border-radius:48% 52% 46% 54%/40% 44% 56% 60%;overflow:hidden;border:6px solid var(--card);box-shadow:0 0 0 3px var(--rose),0 10px 0 var(--blush);transform:rotate(-2deg)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.about h2{font-size:46px;color:var(--rose2);margin:0}
+.about p{margin:6px 0}
+.bored{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bored .dr{flex:0 0 70px;height:70px}
+.bored .tx{flex:1;min-width:220px}
+@media(max-width:680px){.about{grid-template-columns:1fr;text-align:center}.ph{margin:auto}.mhero h1{font-size:56px}header h1{font-size:34px}.hero{grid-template-columns:1fr;text-align:center}.hero .av{margin:auto}.hero h2{font-size:42px}.mg{grid-template-columns:1fr}iframe.lf{height:calc(100vh - 240px)}}
+/* ---- layout / burger / night / dict (ported from May site) ---- */
+main{max-width:1240px;padding:26px 28px 120px}
+body.menu main{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:20px 28px}
+body.menu #v-menu{padding:0}
+.mhero{padding:0 10px 6px}.menubtns{max-width:480px;margin:28px auto 0}
+.card{padding:26px 28px}
+.stage{padding:30px;min-height:340px}.fc{max-width:620px;min-height:300px}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.lcard{gap:20px}
+iframe.lf{height:calc(100vh - 190px)}
+.hw .body{min-width:0}
+.hw .qo{gap:14px;margin:18px 0 6px}.hw .opt{font-size:19px;padding:15px 24px;min-width:140px;border-radius:20px;box-shadow:0 4px 0 var(--blush)}
+.hw .row{margin:14px 0}.hw .mg{max-width:820px;gap:14px}.hw .mi{font-size:19px;padding:14px 16px;min-height:62px}
+.hw .tiles2{gap:12px;margin:20px 0}.hw .tl2{font-size:22px;padding:11px 20px}.hw .ans{min-height:68px;margin:14px auto}
+.hw .bigq{margin:12px 0 8px}.hw .btn{font-size:16px}
+header#top{position:sticky;top:0;z-index:35;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:10px 18px;background:var(--navbg);backdrop-filter:blur(8px);border-bottom:2px dashed var(--line)}
+header#top .av{width:46px;height:46px}header#top .av svg{width:34px;height:34px}
+header#top h1{font-size:40px;line-height:1;margin:0}
+#burger{width:46px;height:46px;border-radius:16px;border:2px solid var(--line);background:var(--card);box-shadow:0 4px 0 var(--blush);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;flex:0 0 46px;padding:0}
+#burger i{display:block;width:22px;height:3px;border-radius:3px;background:var(--rose2);transition:.2s}
+body.navopen #burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}body.navopen #burger i:nth-child(2){opacity:0}body.navopen #burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.hstats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hs{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}.hs b{color:var(--rose2);font-weight:800}
+.lvbar{display:inline-block;width:46px;height:7px;border-radius:5px;background:var(--line);overflow:hidden}.lvbar u{display:block;height:100%;background:var(--rose);text-decoration:none}
+nav#nav{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:84vw;z-index:50;transform:translateX(-105%);transition:transform .25s;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:10px;padding:20px 16px;background:var(--bg);border:0;border-right:2px solid var(--line);box-shadow:8px 0 30px rgba(0,0,0,.12);overflow-y:auto;backdrop-filter:none;display:flex}
+body.navopen nav#nav{transform:none}
+nav#nav .pill{text-align:left;border-radius:18px;padding:12px 18px;font-size:18px;display:block;width:100%}
+.navhead{padding:4px 8px 10px}.navhead .hand{font-size:44px;color:var(--rose2);line-height:1}.navhead small{color:var(--muted);font-weight:700}
+#scrim{position:fixed;inset:0;background:rgba(60,40,60,.35);z-index:45;opacity:0;pointer-events:none;transition:.25s}body.navopen #scrim{opacity:1;pointer-events:auto}
+body.menu header#top,body.menu nav#nav,body.menu #scrim,body.menu #themepop{display:none!important}
+.hbtns{display:flex;gap:8px;margin-left:10px}
+.ibtn{width:44px;height:44px;border-radius:15px;border:2px solid var(--line);background:var(--card);color:var(--rose2);box-shadow:0 4px 0 var(--blush);display:grid;place-items:center;cursor:pointer;padding:0}.ibtn:hover{background:var(--blush)}
+#themepop{position:fixed;top:68px;right:14px;z-index:60;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 10px 0 var(--blush),0 12px 30px rgba(0,0,0,.15);display:none;max-width:calc(100vw - 28px)}#themepop.on{display:block}
+#themepop .sw{gap:8px}#themepop .swb{width:74px}
+.spk{border:0;background:var(--blush);color:var(--rose2);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle;flex:0 0 34px}.spk:hover{background:var(--rose);color:#fff}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:16px}
+.dc{background:var(--card);border:2px solid var(--line);border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:12px;display:flex;gap:12px;align-items:center;box-shadow:0 5px 0 var(--blush)}
+.dc .dr{flex:0 0 78px;height:78px}.dc .dt{flex:1;min-width:0}.dru{font-size:21px;font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.den{font-weight:600}
+.dm{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:12px;font-weight:800;color:var(--muted)}.dm span{background:var(--blush);border-radius:999px;padding:1px 9px}
+.card.latest{position:relative;border:3px solid var(--rose);background:linear-gradient(135deg,var(--lg1),var(--card));box-shadow:0 8px 0 var(--rose2),0 0 0 6px color-mix(in srgb,var(--rose) 18%,transparent);padding-top:34px}
+.newtag{position:absolute;top:-14px;left:24px;background:var(--rose2);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:5px 16px;box-shadow:0 3px 0 var(--rose)}
+.card.latest .num{font-size:70px}
+@media(max-width:680px){main{padding:16px 12px 110px}.dgrid{grid-template-columns:1fr}.hw .opt{font-size:17px;padding:13px 18px;min-width:0}}
+@media(max-width:620px){header#top{padding:8px 12px;gap:8px}header#top h1{font-size:32px}header#top .av{display:none}.hs:nth-child(2),.hs:nth-child(3){display:none}.hstats{gap:6px;flex-wrap:nowrap}.hs{padding:3px 9px;font-size:12px}.lvbar{width:32px}.hbtns{gap:6px;margin-left:6px}.ibtn{width:40px;height:40px;border-radius:13px}}
+/*VERBS:CSS*/.vpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.vb{display:flex;gap:10px;align-items:center;border:2px solid var(--line);background:var(--card);border-radius:20px;padding:8px 10px;cursor:pointer;text-align:left;font:700 15px 'Inter','PingFang SC',sans-serif;color:var(--ink);box-shadow:0 4px 0 var(--blush)}
+.vb .dr{flex:0 0 44px;height:44px}.vb small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+.vb.on{background:var(--lav);border-color:var(--lav2)}
+.vhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.vhead .dr{flex:0 0 96px;height:96px}
+.vhead h3{margin:0;font-size:34px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vrow{display:grid;grid-template-columns:150px minmax(150px,1fr) 2fr;gap:8px 18px;align-items:center;padding:12px 0;border-top:2px dashed var(--line)}
+.vwho{font-weight:800;font-size:20px}.vwho small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.vf{font-size:28px;font-weight:800;display:flex;gap:8px;align-items:center}.vf b{color:var(--rose2)}
+.vex .r{font-size:19px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vex .e{font-weight:600}.vex .k{color:var(--muted)}
+@media(max-width:760px){.vrow{grid-template-columns:1fr}.vf{font-size:26px}}
 
 .hero2{display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,var(--lg1),var(--lg2))}
 .hero2 h1,.hero2 h2{font-family:'Caveat',cursive;font-size:56px;line-height:1.05;margin:0 0 6px;color:var(--rose2)}
@@ -172,7 +238,7 @@ ul.ck li:after{content:"";position:absolute;left:9px;top:13px;width:6px;height:1
 @media(max-width:680px){.hero2{grid-template-columns:1fr;text-align:center}.hb{right:-6px}.dl .b{max-width:96%}}
 
 /* masculine override */
-body,.pill,.opt,.nm select,.zh{font-family:'Inter','Inter',system-ui,sans-serif}
+body,.pill,.opt,.nm select,.zh{font-family:'Inter','Nunito',system-ui,sans-serif}
 h1,h2,header .logo,.hand,.lc .big,.bigq,.res big,.vp .lt,.pn .big,.hero2 h1,.hero2 h2,.hb{font-family:'Montserrat','Inter',sans-serif;font-weight:800;letter-spacing:-.02em}
 h1,.hero2 h1,.hero2 h2{font-size:42px;line-height:1.1}
 h2{font-size:28px}
@@ -188,300 +254,144 @@ header .logo{font-size:20px;letter-spacing:.08em;text-transform:uppercase;font-w
 .de{color:var(--rose2);font-weight:800;font-size:.8em;margin-left:4px}
 .ar{display:block;font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;color:var(--rose2);font-weight:700;font-size:15px;margin-top:2px;text-align:left}
 @media(max-width:680px){h1,.hero2 h1{font-size:34px}}
-</style><link rel="stylesheet" href="themes.css"><script>document.documentElement.dataset.theme='teal'</script></head><body>
+
+header h1,.lcard .num,.bigq.big,.mhero h1,.navhead .hand,.hand{font-family:'Montserrat','Inter',sans-serif;font-weight:800;letter-spacing:-.02em}
+header h1{font-size:26px}.lcard .num{font-size:40px}.bigq.big{font-size:56px}.mhero h1{font-size:44px}
+.tile,.mbtn,.lcard,.swb{border-radius:16px}
+.spk{border:0;background:var(--blush);color:var(--rose2);border-radius:50%;width:34px;height:34px;cursor:pointer;display:inline-grid;place-items:center;flex:0 0 34px}
+.spk:hover{background:var(--rose);color:#fff}.spk svg{width:18px;height:18px}
+.sfx{color:var(--rose2);background:var(--blush);border-radius:4px;padding:0 2px}
+.vcard{cursor:pointer;padding:14px 18px;margin-bottom:12px}
+.vh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.vinf{font-family:'Montserrat','Inter',sans-serif;font-weight:800;font-size:26px}
+.vh small{display:block;color:var(--muted)}
+.vt{width:100%;border-collapse:collapse;margin:12px 0 6px}
+.vt td{padding:7px 8px;border-bottom:1.5px dashed var(--line);vertical-align:middle}
+.vt td:first-child{color:var(--muted);width:120px;font-weight:700}
+.vt .f{font-size:21px;font-weight:800}
+.vex{margin:6px 0;padding:8px 12px;background:var(--lav);border-radius:12px;display:flex;gap:10px;align-items:center}
+.vex .ruex{font-weight:800;font-size:17px}
+.sit{background:var(--lav);border-radius:14px;padding:12px 16px;margin:8px 0 12px;text-align:left}
+.sit .said{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:24px;font-weight:800}
+.exp{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--mint);text-align:left;display:none}
+.exp.on{display:block}
+.hwck label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1.5px dashed var(--line);cursor:pointer}
+.hwck input{width:20px;height:20px;margin-top:2px;accent-color:var(--rose)}
+.tier{margin:22px 0 10px;font-size:20px}
+.vsearch{border:2px solid var(--line);border-radius:12px;padding:10px 14px;font:700 15px 'Inter',sans-serif;background:var(--card);color:var(--ink);width:100%;max-width:340px}
+</style></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="sk"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
 
-<header><div class="logo">Russian · Trial lesson</div></header>
+<header id="top"><button id="burger" aria-label="Menu"><i></i><i></i><i></i></button><div class="av dr" id="hav"></div><h1>Аваб</h1><div class="hstats" id="hstats"></div>
+ <div class="hbtns"><button class="ibtn" id="themebtn" aria-label="Color theme"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2-1 1.4-2-.7-1.2.1-2.5 1.5-2.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.2" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg></button><button class="ibtn" id="modebtn" aria-label="Night mode"></button></div></header>
+<div id="themepop"><div class="sub" style="margin:0 0 8px;font-weight:800">Color theme</div><div class="sw" id="sw2"></div></div>
+<div id="scrim"></div>
 <nav id="nav"></nav>
-<div class="bar"><i id="bar"></i></div>
 
 <main>
-<!-- 1 -->
-<section class="step on" id="s1">
+<!-- MENU -->
+<section class="view" id="v-menu">
+ <div class="mhero">
+  <div class="row2" id="mrow"></div>
+  <h1>Приве'т, Аваб!</h1>
+  <p style="font-size:19px;margin:0">Welcome to your Russian space.</p>
+ </div>
+ <div class="menubtns">
+  <button class="mbtn main" data-go="start"><span class="dr" id="mb1"></span><span>Нача'ть<small>Start</small></span></button>
+  <button class="mbtn" data-go="settings"><span class="dr" id="mb2"></span><span>Настро'йки<small>Settings</small></span></button>
+  <button class="mbtn" data-go="about"><span class="dr" id="mb3"></span><span>Об а'вторе<small>About the author</small></span></button>
+ </div>
+</section>
+
+<!-- START -->
+<section class="view on" id="v-start">
  <div class="card hero2">
   <div class="photo">
-   <img src="artemiy.jpg" alt="Artemiy">
+   <img src="assets/artemiy.jpg" alt="Artemiy">
    <div class="hb">Приве'т!</div>
-   <div class="dd" id="dd1" style="left:-26px;bottom:6px"></div>
-   <div class="dd" id="dd2" style="right:-18px;bottom:-14px;width:44px;height:44px"></div>
+   <div class="dd dr" id="dd1" style="left:-26px;bottom:6px"></div>
+   <div class="dd dr" id="dd2" style="right:-18px;bottom:-14px;width:44px;height:44px"></div>
   </div>
   <div>
-   <h1>Приве'т, Awab!</h1>
-   <p style="font-size:21px;margin:0 0 6px"><b>Hi, I'm Artemiy</b> (Арте'мий), your Russian teacher. Welcome to your first lesson.</p>
-   <p class="sub" style="margin:0">50 minutes. We start from zero and go one small step at a time. Everything here has pictures, sounds written in English letters, and simple words.</p>
+   <h2>Приве'т, Аваб!</h2>
+   <p style="margin:0 0 6px;font-size:19px"><b>Hi, I'm Artemiy</b> (Арте'мий), your Russian teacher. Welcome to your Russian space.</p>
+   <p class="sub" style="margin:0">Lessons, pictures and games, all in one place. We go one small step at a time.</p>
   </div>
  </div>
+ <div class="tiles">
+  <div class="tile" data-go="lessons"><div class="dr" id="t1"></div><div><b>Lesson 1</b><small>Hello, Russian!</small></div></div>
+  <div class="tile" data-go="homework"><div class="dr" id="t4"></div><div><b>Homework</b><small>Which question is right? · الواجب</small></div></div>
+  <div class="tile" data-go="verbs"><div class="dr" id="t5"></div><div><b>Verbs</b><small>All forms with Xenia's voice</small></div></div>
+  <div class="tile" data-go="about"><div class="dr" id="t2"></div><div><b>About your teacher</b><small>Who is Artemiy?</small></div></div>
+  <div class="tile" data-go="settings"><div class="dr" id="t3"></div><div><b>Settings</b><small>Colors and night mode</small></div></div>
+ </div>
+ <div class="card lav"><h3>Today's Russian word</h3><div class="row" style="gap:18px;flex-wrap:nowrap"><div class="dr" id="wodp" style="flex:0 0 90px;height:90px"></div><div><div class="hand" style="font-size:48px;line-height:1.1;color:var(--lav2)" id="wod"></div><div id="wods" style="color:var(--muted)"></div></div></div></div>
+</section>
 
- <h2>A little about me</h2>
- <div class="card">
-  <div class="row3">
-   <div class="mini"><div class="dr" data-ic="book"></div><span>I teach Russian<small>Я учи'тель</small></span></div>
-   <div class="mini"><div class="dr" data-ic="pin"></div><span>I live in Kuala Lumpur, Malaysia<small>Я живу' в Мала'йзии</small></span></div>
-   <div class="mini"><div class="dr" data-ic="laptop"></div><span>I'm also a software engineer, so I build pages like this one for my students<small>Я програм'мист</small></span></div>
-   <div class="mini"><div class="dr" data-ic="heart"></div><span>Pictures, small steps, simple words<small>Ма'ленькие шаги'</small></span></div>
+<!-- LESSONS -->
+<section class="view" id="v-lessons">
+ <div id="lessonList">
+  <h2>Lessons</h2>
+  <p class="sub">Every lesson we do together appears here. You can open it any time and repeat it.</p>
+  <div id="lessonCards"></div>
+ </div>
+ <div id="lessonView" style="display:none">
+  <div class="lessonbar"><button class="btn ghost sm" id="lback">← All lessons</button><span class="badge" id="ltitle"></span></div>
+  <iframe class="lf" id="lframe" title="Lesson"></iframe>
+ </div>
+</section>
+
+<!-- HOMEWORK -->
+<section class="view" id="v-homework">
+ <h2>Homework · الواجب</h2>
+ <p class="sub">Small and quick. After every answer you see a short explanation in English and in Arabic. Press 🔊 to hear the Russian.</p>
+ <div class="card"><h3>1 · Ты or вы? Choose the right question</h3><p class="sub" style="margin-bottom:6px">Who is talking to you? That decides «ты» or «вы». · من يتحدث معك؟ هذا يحدد «ты» أو «вы».</p><div id="hw1" style="text-align:center"></div></div>
+ <div class="card lav"><h3>2 · из or в? Choose the right ending</h3><p class="sub" style="margin-bottom:6px">Use the five patterns from lesson 1. · استخدم الأنماط الخمسة من الدرس الأول.</p><div id="hw2" style="text-align:center"></div></div>
+ <div class="card mint"><h3>3 · Speak and write</h3><div class="hwck" id="hw3"></div></div>
+</section>
+
+<!-- VERBS -->
+<section class="view" id="v-verbs">
+ <h2>Verbs · الأفعال</h2>
+ <p class="sub">Every verb with all six forms. Press a verb to open it. Press 🔊 to hear Xenia say it.</p>
+ <div class="card peach"><h3>How the endings work · كيف تتشكل النهايات</h3>
+  <p style="margin:0 0 6px"><b>Group 1</b> (работать): take the stem and add <b>-ю · -ешь · -ет · -ем · -ете · -ют</b>.<br><b>Group 2</b> (говорить): <b>-ю · -ишь · -ит · -им · -ите · -ят</b>.</p>
+  <p class="ar" dir="rtl" style="margin:0">المجموعة الأولى: -ю، -ешь، -ет، -ем، -ете، -ют. المجموعة الثانية: -ю، -ишь، -ит، -им، -ите، -ят.</p></div>
+ <div class="row" style="margin:12px 0"><input class="vsearch" id="vq" placeholder="Search a verb…"><button class="btn ghost sm" id="vall">Open all</button><button class="btn ghost sm" id="vnone">Close all</button></div>
+ <div id="vlist"></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="view" id="v-settings">
+ <h2>Settings</h2>
+ <div class="card"><h3>Color theme</h3><div class="sw" id="sw"></div></div>
+ <div class="card"><h3>Reset</h3><p class="sub" style="margin-bottom:10px">Clears the saved lesson step on this device.</p><button class="btn ghost sm" id="reset">Reset progress</button></div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+ <div class="card about">
+  <div class="ph"><img src="assets/artemiy.jpg" alt="Artemiy"></div>
+  <div>
+   <h2>Арте'мий</h2>
+   <span class="badge">Russian teacher</span>
+   <p style="margin-top:12px">Hi Awab, I'm Artemiy, your Russian teacher.</p>
+   <p>I teach every student in a personal way: the lessons are made around you, not around a textbook.</p>
+   <p>I am also a software engineer. That is why I build small websites and apps for my students, like this one.</p>
   </div>
  </div>
-
- <h2>Let's get to know you</h2>
- <div class="card lav">
-  <p style="margin:0 0 6px">Tell me a little. English is fine, and Russian is a bonus!</p>
-  <ol class="q">
-   <li><b>What is your name?</b></li>
-   <li><b>Where are you from, and where do you live now?</b></li>
-   <li><b>Why do you want to learn Russian?</b></li>
-   <li><b>Do you know any Russian words already?</b></li>
-   <li><b>What do you do, and what do you like?</b> (work, studies, hobbies)</li>
-   <li><b>What do you want to be able to do in a few months?</b></li>
-  </ol>
- </div>
-
- <h2>Plan · 50 min</h2>
- <div class="card">
-  <ul class="tl">
-   <li><i>5</i><b>Get to know each other</b></li>
-   <li><i>10</i><b>The alphabet</b>: all 33 letters, with pictures</li>
-   <li><i>8</i><b>Sounds, letter game, your name in Russian</b></li>
-   <li><i>5</i><b>Я · ты · вы</b>: I, you, you (polite)</li>
-   <li><i>7</i><b>Greetings</b>: hello, how are you, thanks, yes, no, bye</li>
-   <li><i>10</i><b>Introduce yourself</b>: name, where you're from, languages you speak</li>
-   <li><i>5</i><b>Wrap-up</b> and homework</li>
-  </ul>
-  <p class="sub" style="margin:12px 0 0">There is extra material here (countries, languages, useful phrases, reading). If we don't finish it today, it is your homework and our next lesson.</p>
- </div>
- <div class="foot"><span></span><button class="btn" data-go="2">Start the alphabet →</button></div>
-</section>
-
-<!-- 2 -->
-<section class="step" id="s2">
- <h2>The alphabet</h2>
- <p class="sub">33 letters, in order. Each letter has a picture, a sound, and a word that starts with it.</p>
- <div class="legend">
-  <span class="tag" style="background:var(--blush);color:var(--rose2)">Vowels · 10</span>
-  <span class="tag" style="background:var(--lav);color:var(--lav2)">Consonants · 21</span>
-  <span class="tag" style="background:var(--peach);color:var(--peach2)">Signs · 2</span>
- </div>
- <div class="note"><b>Stress mark ´</b> shows the loudest vowel in a word: <b>вода'</b> = va-DA. We will use it everywhere.</div>
- <div class="grid" id="agrid"></div>
- <div class="card mint fact" style="margin-top:26px"><div class="dr" id="teaIc"></div><div><b>Fun fact</b><br>Russian <b>чай</b> (tea) comes from Chinese <b>cha</b>. Some Russian words may already sound familiar to you: <b>такси'</b>, <b>ко'фе</b>, <b>парк</b>.</div></div>
- <div class="foot"><button class="btn ghost" data-go="1">← Back</button><button class="btn" data-go="3">Sounds in detail →</button></div>
-</section>
-
-<!-- 3 -->
-<section class="step" id="s3">
- <h2>All the sounds</h2>
- <p class="sub">Russian is read the way it is written, with a few simple rules.</p>
-
- <div class="card">
-  <h3>1 · Vowels come in pairs</h3>
-  <p style="margin:0 0 12px">10 letters, 5 sounds. The second letter in each pair starts with a "y" sound and makes the consonant before it soft.</p>
-  <div class="vgrid" id="vp"></div>
- </div>
-
- <div class="card lav">
-  <h3>2 · Consonants: voiced and voiceless</h3>
-  <p style="margin:0 0 12px">Put your hand on your throat. <b>Voiced</b> letters vibrate, <b>voiceless</b> don't. Each pair uses the same mouth position.</p>
-  <div class="vgrid" id="cp"></div>
-  <p style="margin:14px 0 0"><b>Always voiced:</b> <span class="chip">л</span><span class="chip">м</span><span class="chip">н</span><span class="chip">р</span><span class="chip">й</span> &nbsp; <b>Always voiceless:</b> <span class="chip">х</span><span class="chip">ц</span><span class="chip">ч</span><span class="chip">щ</span></p>
- </div>
-
- <div class="card peach">
-  <h3>3 · Two silent signs</h3>
-  <div class="row3">
-   <div class="mini"><div class="dr" id="sg1"></div><span><b>Ь</b> soft sign: makes the consonant soft, as in <b>де'нь</b> (day)</span></div>
-   <div class="mini"><div class="dr" id="sg2"></div><span><b>Ъ</b> hard sign: a tiny pause. Very rare.</span></div>
-  </div>
- </div>
-
- <div class="card mint">
-  <h3>4 · Stress</h3>
-  <p style="margin:0 0 10px">Every word has one <b>stressed</b> vowel, marked <b>´</b>. We say it louder and longer. The letter <b>ё</b> is always stressed. An unstressed <b>о</b> sounds like <b>a</b>.</p>
-  <div class="vgrid" id="st"></div>
- </div>
-
- <div class="card">
-  <h3>5 · The last letter changes a little</h3>
-  <p style="margin:0 0 10px">At the end of a word, voiced consonants sound voiceless.</p>
-  <div class="vgrid" id="ed"></div>
- </div>
- <div class="foot"><button class="btn ghost" data-go="2">← Back</button><button class="btn" data-go="4">Letter game →</button></div>
-</section>
-
-<!-- 4 -->
-<section class="step" id="s4">
- <h2>Letter game</h2>
- <p class="sub">Pick the right sound.</p>
- <div class="quiz" id="lq"></div>
-
- <h2 style="margin-top:30px">Your name in Russian</h2>
- <div class="card peach">
-  <p style="margin:0 0 10px">Type your name with English letters. We turn it into Cyrillic. (It is a first guess, we'll fix it together.)</p>
-  <div class="nm"><input id="ni" placeholder="Awab" value="Awab"></div>
-  <div class="tr2" id="no">Аваб</div>
-  <p class="sub" style="margin:8px 0 0">Now write it by hand, three times, and read it out loud.</p>
- </div>
- <div class="foot"><button class="btn ghost" data-go="3">← Back</button><button class="btn" data-go="5">Я · ты · вы →</button></div>
-</section>
-
-<!-- 5 -->
-<section class="step" id="s5">
- <h2>I and you</h2>
- <p class="sub">The three most important little words.</p>
- <div class="row3">
-  <div class="card peach pn" style="margin:0"><div class="dr" id="pnA"></div><div class="big">Я</div><b>I</b><br><small>ya</small></div>
-  <div class="card mint pn" style="margin:0"><div class="dr" id="pnB"></div><div class="big">Ты</div><b>you</b> · informal<br><small>ty</small></div>
-  <div class="card lav pn" style="margin:0"><div class="dr" id="pnC"></div><div class="big">Вы</div><b>you</b> · formal / many people<br><small>vy</small></div>
- </div>
- <div class="card" style="margin-top:22px">
-  <h3>When do we use which?</h3>
-  <div class="gr" style="grid-template-columns:1fr 1fr">
-   <div class="bub i" style="cursor:default"><div class="ru">ты</div><div class="tr">family, friends, kids, people your age</div></div>
-   <div class="bub f" style="cursor:default"><div class="ru">вы</div><div class="tr">teacher, boss, strangers, older people, shops, or <b>many</b> people</div></div>
-  </div>
-  <p style="margin:10px 0 0">Rule: the more polite, the more <b>вы</b>. If in doubt, use <b>вы</b>. Between you and me we will use <b>ты</b> or <b>вы</b>, you choose!</p>
- </div>
- <div class="card">
-  <h3>Bonus</h3>
-  <span class="chip big">он · he</span><span class="chip big">она' · she</span><span class="chip big">мы · we</span><span class="chip big">они' · they</span>
- </div>
- <h2>Ты or Вы?</h2>
- <div class="quiz" id="tvq"></div>
- <div class="foot"><button class="btn ghost" data-go="4">← Back</button><button class="btn" data-go="6">Greetings →</button></div>
-</section>
-
-<!-- 6 -->
-<section class="step" id="s6">
- <h2>Hello!</h2>
- <p class="sub">One idea, two forms: friendly and polite.</p>
- <div class="legend">
-  <span class="tag i">ты · informal</span>
-  <span class="tag f">вы · formal</span>
-  <span class="tag b">Same for both</span>
- </div>
- <div id="greet"></div>
-
- <h2 style="margin-top:26px">How are you? Answers</h2>
- <div class="moods" id="moods"></div>
- <div class="moods small" id="moods2"></div>
- <div class="foot"><button class="btn ghost" data-go="5">← Back</button><button class="btn" data-go="7">Introduce yourself →</button></div>
-</section>
-
-<!-- 7 -->
-<section class="step" id="s7">
- <h2>Introduce yourself</h2>
- <div class="legend">
-  <span class="tag i">ты · informal</span>
-  <span class="tag f">вы · formal</span>
-  <span class="tag b">Same for both</span>
- </div>
- <div id="intro"></div>
- <h2 style="margin-top:26px">About you</h2>
- <div id="life"></div>
- <div class="note"><b>Man or woman?</b> A few words change: a man says <b>Я рад</b>, a woman says <b>Я ра'да</b> (I'm glad). Pick yours.</div>
-
- <h2 style="margin-top:28px">Mini dialogues</h2>
- <div class="tabs"><button class="tab on" data-dl="0">Friends · ты</button><button class="tab" data-dl="1">Polite · вы</button><button class="tab" data-dl="2">Three friends</button></div>
- <div class="card"><div class="dl" id="dl"></div></div>
-
- <h2>Your turn</h2>
- <div class="card peach">
-  <p style="margin-top:0">Type your name, choose your gender and countries. Read the sentences out loud.</p>
-  <div class="nm"><input id="nmi" placeholder="Awab" value="Awab"><select id="gn"><option value="0">I'm a woman</option><option value="1">I'm a man</option></select></div>
-  <div class="nm" style="margin-top:8px"><span>From:</span><select id="cty"></select><span>Live in:</span><select id="ctl"></select></div>
-  <div class="nmo">Меня' зову'т <b id="nmo">Аваб</b>. О'чень прия'тно!<br>Я из <b id="cto"></b>.<br>Я живу' <b id="ctlo"></b>.<br><span id="glad"></span></div>
- </div>
- <div class="foot"><button class="btn ghost" data-go="6">← Back</button><button class="btn" data-go="8">Countries →</button></div>
-</section>
-
-<!-- 8 -->
-<section class="step" id="s8">
- <h2>Countries and cities</h2>
- <p class="sub">Where are you from? Where do you live? Find your country!</p>
- <div class="note"><b>The ending changes.</b> Russia is <b>Росси'я</b>, but "from Russia" is <b>из Росси'и</b> and "in Russia" is <b>в Росси'и</b>. Don't worry about the rule today. Just copy the pattern: <b>Я из …</b> and <b>Я живу' в …</b></div>
- <div class="legend">
-  <span class="tag" style="background:var(--blush);color:var(--rose2)">из … = from</span>
-  <span class="tag b">в … = in</span>
- </div>
- <div class="cg" id="cg"></div>
-
- <h2 style="margin-top:28px">Cities</h2>
- <div class="card"><div class="cityrow" id="cities"></div></div>
-
- <h2 style="margin-top:28px">Languages · Я говорю по-…</h2>
- <div class="card"><p style="margin:0 0 10px">"I speak …" is <b>Я говорю' по-…</b> and the language ends in <b>-ски</b>.</p><div class="cityrow" id="langs"></div></div>
- <div class="quiz" id="lgq"></div>
- <h2 style="margin-top:28px">Flag game</h2>
- <div class="quiz" id="fq"></div>
- <h2 style="margin-top:28px">"Я из …" game</h2>
- <div class="quiz" id="oq"></div>
- <div class="foot"><button class="btn ghost" data-go="7">← Back</button><button class="btn" data-go="9">Useful phrases →</button></div>
-</section>
-
-<!-- 9 -->
-<section class="step" id="s9">
- <h2>Useful phrases</h2>
- <p class="sub">Phrases that save you in a real conversation.</p>
- <div class="legend">
-  <span class="tag i">ты · informal</span>
-  <span class="tag f">вы · formal</span>
-  <span class="tag b">Same for both</span>
- </div>
- <div id="phr"></div>
- <h2 style="margin-top:26px">Phrase game</h2>
- <div class="quiz" id="pq"></div>
- <div class="foot"><button class="btn ghost" data-go="8">← Back</button><button class="btn" data-go="10">Reading →</button></div>
-</section>
-
-<!-- 10 -->
-<section class="step" id="s10">
- <h2>Read real words</h2>
- <p class="sub">Sound it out letter by letter. Tap a card to see the meaning.</p>
- <div class="rg" id="rg"></div>
- <h2 style="margin-top:30px">Reading game</h2>
- <div class="quiz" id="rq"></div>
- <div class="foot"><button class="btn ghost" data-go="9">← Back</button><button class="btn" data-go="11">Finish →</button></div>
-</section>
-
-<!-- 11 -->
-<section class="step" id="s11">
- <div class="card hero" style="background:linear-gradient(135deg,var(--mint),var(--lav))">
-  <div class="av dr" id="avatar2" style="background:#fff"></div>
-  <div><h1>Молоде'ц!</h1><p style="font-size:19px;margin:0"><b>Great job!</b></p></div>
- </div>
- <div class="card">
-  <h3>Today you learned</h3>
-  <ul class="ck">
-   <li>All 33 letters and their sounds</li>
-   <li>Vowel pairs, voiced / voiceless, stress</li>
-   <li>я · ты · вы</li>
-   <li>Привет · Здравствуйте · Как дела? · Хорошо · Нормально · Плохо</li>
-   <li>Как тебя зовут? · Меня зовут … · Очень приятно</li>
-   <li>Ты откуда? · Я из … · Я не из … · Я живу в …</li>
-   <li>Я говорю по-… · Ты говоришь по-…?</li>
-   <li>Спасибо · Пожалуйста · Я не понимаю · Пока · До свидания</li>
-  </ul>
- </div>
- <div class="card lav">
-  <h3>Homework (easy!)</h3>
-  <ol class="q">
-   <li>Say the alphabet 3 times with the cards.</li>
-   <li>Write your name in Russian 3 times.</li>
-   <li>Learn: Привет, Здравствуйте, Как дела?, Хорошо, Нормально, Плохо.</li>
-   <li>Learn: Меня зовут … Я из … Я живу в … Я говорю по-…</li>
-   <li>Read the words in the reading section again.</li>
-   <li>Say hello to a friend in Russian!</li>
-  </ol>
- </div>
- <p style="text-align:center;font-size:28px" class="hand">Спаси'бо! До свида'ния! <span class="heart" id="hrt"></span></p>
- <div class="foot"><button class="btn ghost" data-go="10">← Back</button><button class="btn" data-go="1">Start again ↺</button></div>
 </section>
 </main>
 
+<script src="audio_map.js"></script>
+<script src="sync-config.js"></script>
 <script>
-(function(){const m=document.querySelector('main');m.innerHTML=m.innerHTML.replace(/(?<=[а-яёА-ЯЁ])'/g,'́')})();
-const S=t=>t.replace(/(?<=[а-яёА-ЯЁ])'/g,'́');
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const uniq=a=>[...new Set(a)];
+const S=t=>String(t).replace(/(?<=[а-яёА-ЯЁ])'/g,'́');
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('aw_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('aw_'+k,JSON.stringify(v))}catch(e){}}};
+document.querySelectorAll('header h1,#v-start h2,#v-menu h1,.hb,#v-about h2').forEach(e=>e.textContent=S(e.textContent));
 
+document.querySelectorAll('.mbtn span:not(.dr),.lcard h3').forEach(e=>e.innerHTML=S(e.innerHTML));
 /* drawings */
 const sv=x=>`<svg viewBox="0 0 64 64"><g stroke="#22344d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">${x}</g></svg>`;
 const D={
@@ -520,261 +430,109 @@ const D={
 'Ь':sv('<circle cx="32" cy="32" r="22" fill="#F6E6EC"/><circle cx="24" cy="27" r="2" fill="#22344d"/><circle cx="40" cy="27" r="2" fill="#22344d"/><path d="M23 40q9 4 18 0"/>')
 };
 
+const FACE=(fill,mouth,extra='')=>sv(`<circle cx="32" cy="32" r="24" fill="${fill}"/><circle cx="24" cy="28" r="2.2" fill="#22344d"/><circle cx="40" cy="28" r="2.2" fill="#22344d"/>${mouth}${extra}`);
 const IC={
 book:sv('<path d="M6 12q13-5 26 4 13-9 26-4v38q-13-5-26 4-13-9-26-4z" fill="#EBE3F8"/><path d="M32 16v38"/>'),
-pin:sv('<path d="M32 60C17 42 15 34 15 26a17 17 0 0 1 34 0c0 8-2 16-17 34z" fill="#F4A3B8"/><circle cx="32" cy="26" r="6" fill="#fff"/>'),
-heart:D['М'],
-tea:D['Ч'],
-laptop:sv('<rect x="12" y="12" width="40" height="30" rx="3" fill="#EBE3F8"/><path d="M6 48h52l-5 7H11z" fill="#F9D5DC"/><path d="M26 22l-7 6 7 6M38 22l7 6-7 6"/><path d="M34 20l-4 16"/>'),
 star:sv('<path d="M32 6l7 17 18 2-14 12 5 18-16-10-16 10 5-18L7 25l18-2z" fill="#FBE08A"/>'),
 spark:sv('<path d="M32 6c2 14 6 18 20 20-14 2-18 6-20 20-2-14-6-18-20-20 14-2 18-6 20-20z" fill="#C9E7D6"/>'),
-me:sv('<circle cx="32" cy="35" r="20" fill="#FFE6D2"/><path d="M11 33c0-17 10-24 22-24s21 8 20 25c-4-8-10-12-21-12S15 26 11 33z" fill="#C9A07A"/><circle cx="25" cy="37" r="1.9" fill="#22344d"/><circle cx="39" cy="37" r="1.9" fill="#22344d"/><path d="M26 45q6 5 12 0"/><path d="M26 52q6 4 12 0" stroke="#C9A07A"/>')
+me:sv('<circle cx="32" cy="35" r="20" fill="#FFE6D2"/><path d="M11 33c0-17 10-24 22-24s21 8 20 25c-4-8-10-12-21-12S15 26 11 33z" fill="#C9A07A"/><circle cx="25" cy="37" r="1.9" fill="#22344d"/><circle cx="39" cy="37" r="1.9" fill="#22344d"/><path d="M26 45q6 5 12 0"/>'),
+pal:sv('<path d="M32 8C16 8 6 20 6 32s10 24 22 24c5 0 6-4 3-7s-1-8 5-8h8c8 0 14-4 14-12C58 16 46 8 32 8z" fill="#FBE08A"/><circle cx="20" cy="28" r="4" fill="#F4A3B8"/><circle cx="32" cy="18" r="4" fill="#A9DDB9"/><circle cx="46" cy="26" r="4" fill="#8FB8E8"/>'),
+sun:FACE('#FBE98A','<path d="M21 38q11 11 22 0"/>','<path d="M32 4v6M32 54v6M4 32h6M54 32h6M12 12l4 4M48 48l4 4M12 52l4-4M48 16l4-4"/>')
 };
-document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=IC[e.dataset.ic]);
-avatar2.innerHTML=IC.me;teaIc.innerHTML=IC.tea;dd1.innerHTML=IC.star;dd2.innerHTML=IC.spark;hrt.innerHTML=IC.heart;
+hav.innerHTML=IC.sun;mb1.innerHTML=IC.book;mb2.innerHTML=IC.pal;mb3.innerHTML=IC.me;
+t1.innerHTML=IC.book;t2.innerHTML=IC.me;t3.innerHTML=IC.pal;dd1.innerHTML=IC.star;dd2.innerHTML=IC.spark;
+mrow.innerHTML=['П','Р','И','В','Е','Т'].map(l=>`<div class="dr" style="width:62px;height:62px">${D[l]}</div>`).join('');
 
-const person=(hair,long,skin)=>sv(`${long?`<path d="M13 32c0-20 8-26 19-26s19 6 19 26v24H13z" fill="${hair}"/>`:''}<circle cx="32" cy="37" r="19" fill="${skin||'#FFE6D2'}"/><path d="M13 35c0-17 8-25 19-25s19 8 19 25c-4-8-10-12-19-12S17 27 13 35z" fill="${hair}"/><circle cx="25" cy="39" r="1.9" fill="#22344d"/><circle cx="39" cy="39" r="1.9" fill="#22344d"/><path d="M26 47q6 5 12 0"/>`);
-const P={A:IC.me,Y:person('#3C5A8A',false),An:person('#8A5A44',true),Ma:person('#E6BE6A',false),Vi:person('#4B3A48',false,'#F6D9BF')};
-const Fc=(x,fill,r=13)=>`<circle cx="${x}" cy="34" r="${r}" fill="${fill}"/><circle cx="${x-r*.38}" cy="32" r="1.4" fill="#22344d"/><circle cx="${x+r*.38}" cy="32" r="1.4" fill="#22344d"/><path d="M${x-r*.38} ${34+r*.3}q${r*.38} ${r*.3} ${r*.76} 0"/>`;
-pnA.innerHTML=P.Y;pnB.innerHTML=sv(Fc(20,'#FFE6D2')+Fc(44,'#FFD9E2'));pnC.innerHTML=sv(Fc(14,'#EBE3F8',10)+Fc(32,'#FFE6D2',10)+Fc(50,'#DDF2E8',10));
-sg1.innerHTML=D['Ь'];sg2.innerHTML=D['Ъ'];
+/* today's word */
+const WODS=[['арбу́з','watermelon','А'],['бана́н','banana','Б'],['вода́','water','В'],['гриб','mushroom','Г'],['дом','house','Д'],['ёж','hedgehog','Ё'],['жук','beetle','Ж'],['зонт','umbrella','З'],['кот','cat','К'],['лимо́н','lemon','Л'],['ма́ма','heart','М'],['нос','nose','Н'],['пи́цца','pizza','П'],['ры́ба','fish','Р'],['со́лнце','sun','С'],['торт','cake','Т'],['у́тка','duck','У'],['хлеб','bread','Х'],['цвето́к','flower','Ц'],['чай','tea','Ч'],['сыр','cheese','Ы'],['я́блоко','apple','Я']];
+(()=>{const d=new Date();const day=Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5);const w=WODS[day%WODS.length];wod.textContent=w[0];wods.innerHTML=`${w[1]}<div style="margin-top:6px;font-size:12px;font-weight:800">New word every day</div>`;wodp.innerHTML=D[w[2]]})();
 
-/* alphabet: [upper, kind(1 vowel,2 consonant,4 sign), word, english, sound, hint] */
-const L=[
-['А',1,"арбу'з",'watermelon','a','like "a" in father'],
-['Б',2,"бана'н",'banana','b','like "b" in bat'],
-['В',2,"вода'",'water','v','like "v" in van'],
-['Г',2,'гриб','mushroom','g','like "g" in go'],
-['Д',2,'дом','house','d','like "d" in dog'],
-['Е',1,"е'ль",'fir tree','ye','like "ye" in yes'],
-['Ё',1,'ёж','hedgehog','yo','like "yo" in yolk'],
-['Ж',2,'жук','beetle','zh','like "s" in measure'],
-['З',2,'зонт','umbrella','z','like "z" in zoo'],
-['И',1,"игла'",'needle','ee','like "ee" in see'],
-['Й',2,"йо'гурт",'yogurt','y','short "y", like boy'],
-['К',2,'кот','cat','k','like "k" in kite'],
-['Л',2,"лимо'н",'lemon','l','like "l" in love'],
-['М',2,"ма'ма",'mom','m','like "m" in mom'],
-['Н',2,'нос','nose','n','like "n" in no'],
-['О',1,"о'блако",'cloud','o','like "o" in more'],
-['П',2,"пи'цца",'pizza','p','like "p" in pen'],
-['Р',2,"ры'ба",'fish','r','rolled r, like Spanish'],
-['С',2,"со'лнце",'sun','s','like "s" in sun'],
-['Т',2,'торт','cake','t','like "t" in top'],
-['У',1,"у'тка",'duck','oo','like "oo" in moon'],
-['Ф',2,'флаг','flag','f','like "f" in fan'],
-['Х',2,'хлеб','bread','kh','rough h, like loch'],
-['Ц',2,"цвето'к",'flower','ts','like "ts" in cats'],
-['Ч',2,'чай','tea','ch','like "ch" in chair'],
-['Ш',2,'шар','balloon','sh','like "sh" in shop'],
-['Щ',2,'щётка','brush','shch','long soft "sh", fresh cheese'],
-['Ъ',4,'','','—','hard sign, silent'],
-['Ы',1,'сыр','cheese','ih','deep "i", like bit'],
-['Ь',4,"де'нь",'day','—','soft sign, silent'],
-['Э',1,"э'хо",'echo','e','like "e" in bed'],
-['Ю',1,"ю'бка",'skirt','yu','like "you"'],
-['Я',1,"я'блоко",'apple','ya','like "ya" in yard']
-];
-const NAMES=['а','бэ','вэ','гэ','дэ','е','ё','жэ','зэ','и','и краткое','ка','эль','эм','эн','о','пэ','эр','эс','тэ','у','эф','ха','цэ','че','ша','ща','твёрдый знак','ы','мягкий знак','э','ю','я'];
-agrid.innerHTML=L.map((x,i)=>{const u=x[0],l=u.toLowerCase(),k=x[1];
- return `<div class="lc g${k}"><div class="no">${i+1}</div><div class="dr">${D[u]}</div><div class="big">${u}${l}</div>${x[2]?`<div class="w">${S(x[2])}</div><div class="m">${x[3]}</div>`:'<div class="m">rare</div>'}<div class="snd">${x[4]!='—'?x[4]+' · ':''}${x[5]}</div><div class="nmz">letter name: ${NAMES[i]}</div></div>`}).join('');
+/* views */
+const VIEWS=[['menu',"Меню'",'Main menu'],['start',"Нача'ть",'Start'],['lessons',"Уро'ки",'Lessons'],['homework',"Дома'шка",'Homework'],['verbs',"Глаго'лы",'Verbs'],['settings',"Настро'йки",'Settings'],['about',"Об а'вторе",'About']];
+nav.innerHTML='<div class="navhead"><div class="hand">Аваб</div><small>Russian with Artemiy</small></div>'+VIEWS.filter(v=>v[0]!='menu').map(v=>`<button class="pill" data-v="${v[0]}">${S(v[1])}<small>${v[2]}</small></button>`).join('')+'<button class="pill" data-v="menu">Меню<small>Main menu</small></button>';
+const setNav=o=>{document.body.classList.toggle('navopen',o)};burger.onclick=()=>setNav(!document.body.classList.contains('navopen'));scrim.onclick=()=>setNav(false);
+hstats.innerHTML='<span class="hs"><b>1</b> lesson</span>';
+function show(v){setNav(false);document.body.classList.toggle('menu',v=='menu');document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id=='v-'+v));nav.querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p.dataset.v==v));store.set('view',v);window.scrollTo({top:0});if(v=='lessons')drawLessons()}
+nav.onclick=e=>{const b=e.target.closest('.pill');if(b)show(b.dataset.v)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
+addEventListener('message',e=>{const m=e.data||{};if(m.go)show(m.go)});
 
-/* sounds step */
-vp.innerHTML=[['а','я','a','ya','ма́ма · я́блоко'],['э','е','e','ye','э́хо · е́ль'],['о','ё','o','yo','дом · ёж'],['у','ю','oo','yu','у́тка · ю́бка'],['ы','и','ih','ee','сыр · игла́']].map(x=>`<div class="vp"><div class="lt"><span>${x[0].toUpperCase()}${x[0]}</span><em>→</em><span>${x[1].toUpperCase()}${x[1]}</span></div><div class="sd">${x[2]} → ${x[3]}</div><div class="ex">${x[4]}</div></div>`).join('')
- +`<div class="vp wide"><div class="sd"><b>ма</b> → <b>мя</b> &nbsp; hard → soft</div><div class="ex">ма · мя &nbsp;&nbsp; мы · ми</div></div>`;
-cp.innerHTML=[['б','п','b','p'],['в','ф','v','f'],['г','к','g','k'],['д','т','d','t'],['ж','ш','zh','sh'],['з','с','z','s']].map(x=>`<div class="vp"><div class="lt"><span>${x[0].toUpperCase()}${x[0]}</span><em>≠</em><span>${x[1].toUpperCase()}${x[1]}</span></div><div class="sd">${x[2]} (voiced) · ${x[3]} (voiceless)</div></div>`).join('');
-st.innerHTML=[["молоко'",'milk','ma-la-KO'],["хорошо'",'good','kha-ra-SHO'],["вода'",'water','va-DA'],["ма'ма",'mom','MA-ma']].map(x=>`<div class="vp"><div class="lt" style="font-size:26px">${S(x[0])}</div><div class="sd">${x[2]}</div><div class="ex">${x[1]}</div></div>`).join('');
-ed.innerHTML=[['хлеб','bread','khlep'],['друг','friend','drook'],["го'род",'city','GO-rat']].map(x=>`<div class="vp"><div class="lt" style="font-size:26px">${S(x[0])}</div><div class="sd">sounds like ${x[2]}</div><div class="ex">${x[1]}</div></div>`).join('');
+/* lessons */
+const LESSONS=[{n:1,id:'l1',title:"Hello, Russian!",sub:'Greetings, ты and вы, introducing yourself, countries (Iraq, Saudi Arabia, Turkmenistan, Iran, Egypt and more), languages. Tap any card to hear Xenia.',file:'lessons/l1.html'}];
+function drawLessons(){
+ lessonCards.innerHTML=LESSONS.map(l=>`<div class="card lcard"><div class="num">${l.n}</div><div class="tx"><h3>${S(l.title)}</h3><div class="sub" style="margin:0">${l.sub}</div></div><button class="btn" data-open="${l.id}">Open ▸</button></div>`).join('')+`<div class="card lcard lock"><div class="num">${LESSONS.length+1}</div><div class="tx"><h3>Next lesson</h3><div class="sub" style="margin:0">It will appear here after we study it together.</div></div></div>`;
+ lessonList.style.display='';lessonView.style.display='none';lframe.src='about:blank'}
+lessonCards.onclick=e=>{const b=e.target.closest('[data-open]');if(!b)return;const l=LESSONS.find(x=>x.id==b.dataset.open);ltitle.textContent='Lesson '+l.n+' · '+S(l.title);lframe.src=l.file;lessonList.style.display='none';lessonView.style.display=''};
+lback.onclick=drawLessons;
 
-/* name transliteration */
-const TL=[['shch','щ'],['sch','щ'],['sh','ш'],['ch','ч'],['zh','ж'],['kh','х'],['ts','ц'],['yu','ю'],['ya','я'],['yo','ё'],['ye','е'],['ph','ф'],['th','т'],['ee','и'],['oo','у'],['a','а'],['b','б'],['c','к'],['d','д'],['e','е'],['f','ф'],['g','г'],['h','х'],['i','и'],['j','дж'],['k','к'],['l','л'],['m','м'],['n','н'],['o','о'],['p','п'],['q','к'],['r','р'],['s','с'],['t','т'],['u','у'],['v','в'],['w','в'],['x','кс'],['y','й'],['z','з']];
-function trl(s){let o='',t=s.toLowerCase(),i=0;while(i<t.length){let hit=false;for(const [a,b] of TL){if(t.startsWith(a,i)){o+=b;i+=a.length;hit=true;break}}if(!hit){o+=t[i];i++}}return o}
-const cap=s=>s.split(/(\s|-)/).map(w=>w?w[0].toUpperCase()+w.slice(1):w).join('');
-const NF={peter:'Питер',awab:'Аваб'};
-function ruName(v){v=v.trim();if(!v)return '';if(NF[v.toLowerCase()])return NF[v.toLowerCase()];return /[a-z]/i.test(v)&&!/[а-яё]/i.test(v)?cap(trl(v)):v}
-ni.oninput=()=>{no.textContent=ruName(ni.value)||'…'};ni.oninput();
+/* themes */
+const THEMES=[['night','Night','#0F1722'],['teal','Teal','#1E8A87'],['navy','Navy','#2F6FD0'],['forest','Forest','#3F7D4E'],['graphite','Graphite','#4A5568'],['sand','Sand','#C28A3B']];
+function pushPrefs(){try{const w=lframe.contentWindow;w&&w.postMessage({theme:document.documentElement.dataset.theme},'*')}catch(e){}}
+lframe.addEventListener('load',pushPrefs);
+const SUN='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',MOON='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+function setTheme(t){if(t!='night')store.set('lightTheme',t);document.documentElement.dataset.theme=t;try{localStorage.setItem('aw_theme',t)}catch(e){}drawSw();pushPrefs();modebtn.innerHTML=t=='night'?SUN:MOON}
+function drawSw(){const cur=document.documentElement.dataset.theme;sw.innerHTML=sw2.innerHTML=THEMES.map(t=>`<button class="swb ${cur==t[0]?'on':''}" data-t="${t[0]}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('')}
+sw2.onclick=e=>{const b=e.target.closest('[data-t]');if(b){setTheme(b.dataset.t);themepop.classList.remove('on')}};
+themebtn.onclick=()=>show('settings');
+modebtn.onclick=()=>{const cur=document.documentElement.dataset.theme;setTheme(cur=='night'?store.get('lightTheme','teal'):'night')};
+modebtn.innerHTML=document.documentElement.dataset.theme=='night'?SUN:MOON;
+sw.onclick=e=>{const b=e.target.closest('[data-t]');if(b)setTheme(b.dataset.t)};
+reset.onclick=()=>{if(!confirm('Clear saved progress on this device?'))return;['view','last','hw_q1','hw_q2','hw3','vopen'].forEach(k=>{try{localStorage.removeItem('aw_'+k)}catch(e){}})};
 
-/* quiz factory */
-function Quiz(el,items,n,make){
- let qs,i,sc,done;
- function start(){qs=shuffle(items).slice(0,n);i=0;sc=0;show()}
- function show(){
-  if(i>=qs.length){el.innerHTML=`<div class="res"><big>${sc} / ${qs.length}</big>${sc>=qs.length-1?'Excellent!':sc>=qs.length/2?'Good!':'Try again, you can do it!'}<br><br><button class="btn" id="again">Again</button></div>`;el.querySelector('#again').onclick=start;return}
-  const q=make(qs[i]),opts=shuffle([q.ok,...q.bad]);done=false;
-  el.innerHTML=`<div class="qn">${i+1} / ${qs.length}</div>${q.p}<div class="qo">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div>`;
-  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-   if(done)return;done=true;const ok=opts[+b.dataset.k]===q.ok;
+/* ---------- audio ---------- */
+const SPKI="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9v6h4l5 4V5L8 9z\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M19 6a8.5 8.5 0 0 1 0 12\"/></svg>";
+const AUD=window.AUDIO||{};let _au;
+const norm=t=>t.replace(/́/g,'').replace(/[·…]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+function say(t){t=S(t);const f=AUD[norm(t)];if(f){try{_au&&_au.pause()}catch(e){}_au=new Audio('audio/'+f+'.mp3');_au.play().catch(()=>{});return}
+ try{const u=new SpeechSynthesisUtterance(t.replace(/́/g,'').replace(/…/g,''));u.lang='ru-RU';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say)}},true);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+t4.innerHTML=IC.star;t5.innerHTML=IC.book;
+
+/* ---------- cloud (optional, off until sync-config.js is filled) ---------- */
+const CK=(new URLSearchParams(location.search).get('k'))||store.get('key',null);if(CK)store.set('key',CK);
+const cloud={on:!!(window.CLOUD&&CLOUD.projectId&&CK),
+ u(extra){return `https://firestore.googleapis.com/v1/projects/${CLOUD.projectId}/databases/(default)/documents/progress/${encodeURIComponent(CK)}?${extra||''}${CLOUD.apiKey?'key='+CLOUD.apiKey:''}`},
+ snap(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('aw_'))o[k]=localStorage.getItem(k)}o.ts=+(localStorage.getItem('aw_ts')||0)||Date.now();return o},
+ push(){if(!this.on)return;clearTimeout(this.t);this.t=setTimeout(()=>{fetch(this.u('updateMask.fieldPaths=data&'),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{data:{stringValue:JSON.stringify(this.snap())}}})}).catch(()=>{})},800)},
+ async pull(){if(!this.on)return;try{const r=await fetch(this.u());if(!r.ok)return;const j=await r.json();const d=JSON.parse(j.fields.data.stringValue);const mine=+(localStorage.getItem('aw_ts')||0);if(d.ts>mine){Object.keys(d).forEach(k=>{if(k.startsWith('aw_'))localStorage.setItem(k,d[k])});localStorage.setItem('aw_ts',String(d.ts));location.reload()}}catch(e){}}};
+const _set=store.set.bind(store);store.set=(k,v)=>{_set(k,v);if(k!='view'&&k!='key'){try{localStorage.setItem('aw_ts',String(Date.now()))}catch(e){}cloud.push()}};
+cloud.pull();
+
+/* ---------- homework ---------- */
+const HW1=[{"en": "A friend your age asks you:", "ar": "صديق بعمرك يسألك:", "say": "Как дела'?", "ask": "You are fine. What do you ask back?", "ok": "А у тебя'?", "bad": ["А у вас?", "А тебя'?"], "ex": "A friend is «ты». «Как дела?» is asked with «у + person»: у тебя́ (to a friend), у вас (to someone polite). «А тебя́?» is only for names.", "exar": "الصديق = «ты». السؤال عن الأحوال: «у тебя» للصديق، «у вас» للشخص المحترم. «А тебя» تُستخدم فقط مع الأسماء."}, {"en": "An older man you don't know says to you:", "ar": "رجل كبير في السن لا تعرفه يقول لك:", "say": "Как у вас дела'?", "ask": "You are fine. What do you ask back?", "ok": "А у вас?", "bad": ["А у тебя'?", "А ты?"], "ex": "An older stranger is «вы». So you also answer with «у вас».", "exar": "شخص غريب أكبر منك = «вы». لذلك تردّ أنت أيضاً بـ «у вас»."}, {"en": "Your Russian grandmother (бабушка) asks you:", "ar": "جدتك الروسية (бабушка) تسألك:", "say": "Как ты'?", "ask": "You are fine. What do you ask back?", "ok": "А ты?", "bad": ["А вы?", "А у вас?"], "ex": "Family is «ты», even older people like your grandmother. «Как ты?» → «А ты?»", "exar": "العائلة = «ты» حتى الأكبر سناً مثل جدتك. «Как ты؟» ← «А ты؟»"}, {"en": "The head of the hospital asks you:", "ar": "مدير المستشفى يسألك:", "say": "Как вы'?", "ask": "You are fine. What do you ask back?", "ok": "А вы?", "bad": ["А ты?", "А у тебя'?"], "ex": "Your boss is «вы». «Как вы?» → «А вы?»", "exar": "المدير = «вы». «Как вы؟» ← «А вы؟»"}, {"en": "A young Russian man says to you:", "ar": "شاب روسي يقول لك:", "say": "Меня' зову'т И'горь. А тебя'?", "ask": "What do you answer?", "ok": "Меня' зову'т Аваб.", "bad": ["Я зову'т Аваб.", "Мне зову'т Аваб."], "ex": "«Меня зовут …» is fixed. Do not change «меня». «А тебя?» means «and you (what is your name)?»", "exar": "«Меня зовут …» تعبير ثابت، لا تغيّر كلمة «меня». «А тебя؟» تعني: وأنت ما اسمك؟"}, {"en": "You meet an older lady, a patient. You want to ask her name:", "ar": "تقابل سيدة كبيرة في السن، وهي مريضة. تريد أن تسأل عن اسمها:", "say": null, "ask": "Which question is right?", "ok": "Как вас зову'т?", "bad": ["Как тебя' зову'т?", "Как у вас зову'т?"], "ex": "A patient or an older person is «вы»: «Как вас зовут?». «У вас» is only for дела.", "exar": "المريض أو الشخص الأكبر سناً = «вы»: «Как вас зовут؟». «У вас» فقط مع كلمة дела."}, {"en": "A stranger on the street asks you politely:", "ar": "شخص غريب في الشارع يسألك بأدب:", "say": "Вы отку'да?", "ask": "You answer: «Я из Ира'ка.» Then you ask back:", "ok": "А вы?", "bad": ["А у вас?", "А ты?"], "ex": "«Откуда» → «А вы?». «У вас» is only used with «дела». Polite → «вы».", "exar": "«Откуда» ← «А вы؟». «У вас» تُستخدم فقط مع «дела». الأدب = «вы»."}, {"en": "A friend asks you:", "ar": "صديق يسألك:", "say": "Ты отку'да?", "ask": "You answer: «Я из Ира'ка.» Then you ask back:", "ok": "А ты?", "bad": ["А вы?", "А тебя'?"], "ex": "Friend → «ты». «Ты откуда?» → «А ты?»", "exar": "صديق ← «ты». «Ты откуда؟» ← «А ты؟»"}, {"en": "Two of your friends are together. You want to ask them:", "ar": "صديقان لك معاً. تريد أن تسألهما:", "say": null, "ask": "How are you? Which question is right?", "ok": "Как у вас дела'?", "bad": ["Как у тебя' дела'?", "Как ты дела'?"], "ex": "Two or more people are always «вы», even if they are your friends.", "exar": "شخصان أو أكثر = دائماً «вы» حتى لو كانوا أصدقاءك."}],HW2=[{"en": "You are from Iraq.", "ar": "أنت من العراق.", "say": null, "ask": "Choose the correct sentence:", "ok": "Я из Ира'ка.", "bad": ["Я из Ира'к.", "Я из Ира'ке."], "ex": "Ирак ends in a consonant → «из» + country + «-а»: из Ира́ка.", "exar": "«Ирак» ينتهي بحرف ساكن ← «из» + البلد + «-а»: из Ирака."}, {"en": "You live in Saudi Arabia.", "ar": "أنت تسكن في السعودية.", "say": null, "ask": "Choose the correct sentence:", "ok": "Я живу' в Сау'довской Ара'вии.", "bad": ["Я живу' в Сау'довская Ара'вия.", "Я живу' в Сау'довской Ара'вие."], "ex": "Ends in -ия → «-ии» (both for «из» and «в»). The first word changes too: Сау́довская → Сау́довской.", "exar": "ينتهي بـ -ия ← «-ии» (مع «из» و«в»). والكلمة الأولى تتغير أيضاً: Саудовская ← Саудовской."}, {"en": "A friend is from Turkmenistan.", "ar": "صديقك من تركمانستان.", "say": null, "ask": "Choose the correct sentence:", "ok": "Он из Туркмениста'на.", "bad": ["Он из Туркмениста'не.", "Он из Туркмениста'н."], "ex": "Consonant at the end → «из» + «-а». «В» + «-е» is for «in»: в Туркмениста́не.", "exar": "حرف ساكن في النهاية ← «из» + «-а». أما «в» + «-е» فتعني «في»: в Туркмистане."}, {"en": "Your friend lives in Egypt.", "ar": "صديقك يسكن في مصر.", "say": null, "ask": "Choose the correct sentence:", "ok": "Он живёт в Еги'пте.", "bad": ["Он живёт в Еги'пет.", "Он живёт в Еги'пта."], "ex": "Египет: the «е» disappears when the ending is added: Еги́пет → в Еги́пте, из Еги́пта.", "exar": "«Египет»: يسقط حرف «е» عند إضافة النهاية: Египет ← в Египте، из Египта."}, {"en": "You are from Iran.", "ar": "أنت من إيران.", "say": null, "ask": "Choose the correct sentence:", "ok": "Я из Ира'на.", "bad": ["Я из Ира'не.", "Я из Ира'н."], "ex": "Иран → из Ира́на (+а), в Ира́не (+е). Same pattern as Ирак.", "exar": "Иран ← из Ирана (+а)، в Иране (+е). نفس نمط «Ирак»."}],HW3=["Say out loud 3 times: Меня зовут Аваб. Я из Ирака. Я живу в Саудовской Аравии.", "Say hello and ask «Как дела?» to a friend (ты) and to someone older (вы).", "Read 3 verbs in the Verbs tab and press 🔊 to listen to every form.", "Write 3 sentences about yourself in Russian: Я врач. Я работаю в больнице. Моя мама русская."];
+function HQuiz(el,items,key){
+ let i=0,sc=0,done=false;
+ function draw(){
+  if(i>=items.length){el.innerHTML=`<div class="res"><big>${sc} / ${items.length}</big>${sc==items.length?'Perfect!':sc>=items.length*.7?'Good!':'Read the explanations and try again.'}<br><br><button class="btn" id="again_${key}">Again</button></div>`;store.set('hw_'+key,{score:sc,total:items.length,at:Date.now()});el.querySelector('button').onclick=()=>{i=0;sc=0;draw()};return}
+  const q=items[i],opts=shuf([q.ok,...q.bad]);done=false;
+  el.innerHTML=`<div class="qn">${i+1} / ${items.length}</div><div class="sit"><b>${q.en}</b><div class="ar" dir="rtl">${q.ar}</div>${q.say?`<div class="said"><button class="spk" data-say="${q.say}" aria-label="Listen">${SPKI}</button><span>${S(q.say)}</span></div>`:''}</div><div class="q2">${S(q.ask)}</div><div class="qo">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${S(o)}</button>`).join('')}</div><div class="exp" id="exp_${key}"></div>`;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=opts[+b.dataset.k]===q.ok;
    if(ok){b.classList.add('ok');sc++}else{b.classList.add('no');el.querySelectorAll('.opt').forEach(x=>{if(opts[+x.dataset.k]===q.ok)x.classList.add('ok')})}
-   setTimeout(()=>{i++;show()},1200)});
+   const ex=el.querySelector('.exp');ex.classList.add('on');ex.innerHTML=`<b>${ok?'Correct!':'Not quite.'}</b> ${S(q.ex)}<div class="ar" dir="rtl">${q.exar}</div><div style="margin-top:10px;text-align:center"><button class="btn sm" id="nx_${key}">${i+1<items.length?'Next →':'Finish'}</button></div>`;
+   el.querySelector('#nx_'+key).onclick=()=>{i++;draw()}});
  }
- start();
+ draw();
 }
-const LQ=L.filter(x=>x[4]!='—');
-Quiz(lq,LQ,10,c=>({p:`<div class="bigq">${c[0]}${c[0].toLowerCase()}</div><div class="q2">Which sound?</div>`,ok:c[4],bad:shuffle(uniq(LQ.map(x=>x[4]).filter(s=>s!=c[4]))).slice(0,2)}));
+HQuiz(hw1,HW1,'q1');HQuiz(hw2,HW2,'q2');
+(()=>{const st=store.get('hw3',[]);hw3.innerHTML=HW3.map((t,k)=>`<label><input type="checkbox" data-k="${k}" ${st.includes(k)?'checked':''}><span>${t}</span></label>`).join('');
+ hw3.onchange=e=>{const c=[...hw3.querySelectorAll('input:checked')].map(x=>+x.dataset.k);store.set('hw3',c)}})();
 
-/* ty / vy */
-const SC=[['Your best friend','ты'],['Your Russian teacher','вы'],['A shop assistant','вы'],['Your little brother','ты'],['Your boss','вы'],['A classmate','ты'],['An older stranger','вы'],['Two friends at once','вы'],['Your cat','ты'],['A doctor you just met','вы']];
-const TV={'ты':'ты · informal','вы':'вы · formal'};
-Quiz(tvq,SC,8,s=>({p:`<div class="bigq w" style="font-size:30px">${s[0]}</div><div class="q2">You say…</div>`,ok:TV[s[1]],bad:[TV[s[1]=='ты'?'вы':'ты']]}));
+/* ---------- verbs ---------- */
+const VERBS=[{"inf": "жить", "en": "to live", "ar": "يعيش / يسكن", "g": "-ить / -ёшь", "f": ["живу'", "живёшь", "живёт", "живём", "живёте", "живу'т"], "ex": [["Я живу' в Сау'довской Ара'вии.", "I live in Saudi Arabia.", "أنا أسكن في المملكة العربية السعودية."], ["Где ты живёшь?", "Where do you live?", "أين تسكن؟"]], "n": "Stress jumps: живу́, but живёшь (ё is always stressed)."}, {"inf": "работать", "en": "to work", "ar": "يعمل", "g": "-ать (regular)", "f": ["рабо'таю", "рабо'таешь", "рабо'тает", "рабо'таем", "рабо'таете", "рабо'тают"], "ex": [["Я рабо'таю в больни'це.", "I work in a hospital.", "أنا أعمل في مستشفى."], ["Где вы рабо'таете?", "Where do you work?", "أين تعمل؟"]], "n": "The model verb: drop -ть, add -ю, -ешь, -ет, -ем, -ете, -ют."}, {"inf": "говорить", "en": "to speak, to say", "ar": "يتحدث", "g": "-ить (я говорю', они говоря'т)", "f": ["говорю'", "говори'шь", "говори'т", "говори'м", "говори'те", "говоря'т"], "ex": [["Я говорю' по-англи'йски.", "I speak English.", "أتحدث الإنجليزية."], ["Ты говори'шь по-ру'сски?", "Do you speak Russian?", "هل تتحدث الروسية؟"]], "n": "Second group: -ю/-у, -ишь, -ит, -им, -ите, -ат/-ят."}, {"inf": "понимать", "en": "to understand", "ar": "يفهم", "g": "-ать (regular)", "f": ["понима'ю", "понима'ешь", "понима'ет", "понима'ем", "понима'ете", "понима'ют"], "ex": [["Я не понима'ю.", "I don't understand.", "أنا لا أفهم."], ["Вы понима'ете?", "Do you understand?", "هل تفهم؟"]], "n": "Same pattern as работать."}, {"inf": "знать", "en": "to know", "ar": "يعرف", "g": "-ать (regular)", "f": ["зна'ю", "зна'ешь", "зна'ет", "зна'ем", "зна'ете", "зна'ют"], "ex": [["Я зна'ю э'то сло'во.", "I know this word.", "أنا أعرف هذه الكلمة."], ["Ты зна'ешь ру'сский?", "Do you know Russian?", "هل تعرف الروسية؟"]], "n": "Same pattern as работать."}, {"inf": "хотеть", "en": "to want", "ar": "يريد", "g": "mixed (я хочу', мы хоти'м)", "f": ["хочу'", "хо'чешь", "хо'чет", "хоти'м", "хоти'те", "хотя'т"], "ex": [["Я хочу' учи'ть ру'сский.", "I want to learn Russian.", "أريد أن أتعلم الروسية."], ["Что ты хо'чешь?", "What do you want?", "ماذا تريد؟"]], "n": "Irregular: the singular is like group 1, the plural like group 2."}, {"inf": "любить", "en": "to love, to like", "ar": "يحب", "g": "-ить (л appears: люблю')", "f": ["люблю'", "лю'бишь", "лю'бит", "лю'бим", "лю'бите", "лю'бят"], "ex": [["Я люблю' мою' ба'бушку.", "I love my grandmother.", "أنا أحب جدتي."], ["Ты лю'бишь ко'фе?", "Do you like coffee?", "هل تحب القهوة؟"]], "n": "In the я-form an extra «л» appears: люблю́."}, {"inf": "учиться", "en": "to study, to learn", "ar": "يدرس", "g": "-иться", "f": ["учу'сь", "у'чишься", "у'чится", "у'чимся", "у'читесь", "у'чатся"], "ex": [["Я учу'сь ру'сскому языку'.", "I am learning the Russian language.", "أنا أتعلّم اللغة الروسية."], ["Ты где у'чишься?", "Where do you study?", "أين تدرس؟"]], "n": "-ся / -сь means «oneself» and stays at the end: учу́сь (after a vowel), у́чишься (after a consonant)."}, {"inf": "изучать", "en": "to study (a subject)", "ar": "يدرس / يتعلّم", "g": "-ать (regular)", "f": ["изуча'ю", "изуча'ешь", "изуча'ет", "изуча'ем", "изуча'ете", "изуча'ют"], "ex": [["Я изуча'ю ру'сский язы'к.", "I study the Russian language.", "أنا أدرس اللغة الروسية."], ["Они' изуча'ют медици'ну.", "They study medicine.", "هم يدرسون الطب."]], "n": "изучать + a subject (медици'ну, ру'сский). учиться is for «being a student»."}, {"inf": "помогать", "en": "to help", "ar": "يساعد", "g": "-ать (regular)", "f": ["помога'ю", "помога'ешь", "помога'ет", "помога'ем", "помога'ете", "помога'ют"], "ex": [["Врач помога'ет лю'дям.", "A doctor helps people.", "الطبيب يساعد الناس."], ["Я помога'ю па'циентам.", "I help patients.", "أنا أساعد المرضى."]], "n": "Same pattern as работать. The person you help goes into a new form (лю'дям, па'циентам)."}, {"inf": "лечить", "en": "to treat (a patient)", "ar": "يعالج", "g": "-ить (я лечу')", "f": ["лечу'", "ле'чишь", "ле'чит", "ле'чим", "ле'чите", "ле'чат"], "ex": [["Я лечу' па'циентов.", "I treat patients.", "أنا أعالج المرضى."], ["Врач ле'чит больно'го.", "The doctor treats the patient.", "الطبيب يعالج المريض."]], "n": "Second group, with a stress jump: лечу́, but ле́чишь."}, {"inf": "мочь", "en": "can, to be able", "ar": "يستطيع", "g": "irregular", "f": ["могу'", "мо'жешь", "мо'жет", "мо'жем", "мо'жете", "мо'гут"], "ex": [["Я могу' говори'ть ме'дленно.", "I can speak slowly.", "أستطيع التحدث ببطء."], ["Вы мо'жете повтори'ть?", "Can you repeat?", "هل يمكنك أن تعيد؟"]], "n": "Irregular: г changes to ж (могу́, мо́жешь), then back to г in «они»: мо́гут."}, {"inf": "звать", "en": "to call (name)", "ar": "يُسمّى / يدعو", "g": "-ать (з-о-в: зову', зовёшь)", "f": ["зову'", "зовёшь", "зовёт", "зовём", "зовёте", "зову'т"], "ex": [["Меня' зову'т Аваб.", "My name is Awab. (They call me Awab.)", "اسمي أواب."], ["Как вас зову'т?", "What is your name?", "ما اسمك؟"]], "n": "«Меня зовут …» is word for word «they call me …»."}];
+const PR=[['я','I'],['ты','you'],['он / она','he / she'],['мы','we'],['вы','you (pl. / polite)'],['они','they']];
+const vopen=new Set(store.get('vopen',[]));
+function drawVerbs(){
+ const q=(vq.value||'').trim().toLowerCase();
+ vlist.innerHTML=VERBS.filter(v=>!q||v.inf.includes(q)||v.en.toLowerCase().includes(q)).map(v=>{const o=vopen.has(v.inf);
+  return `<div class="card vcard" data-v="${v.inf}"><div class="vh"><div><span class="vinf">${S(v.inf)}</span><small>${v.en} · <span class="ar" dir="rtl" style="display:inline">${v.ar}</span> · <i>${v.g}</i></small></div><button class="spk" data-say="${v.inf}" aria-label="Listen">${SPKI}</button></div>`+
+  (o?`<table class="vt">${PR.map((p,i)=>`<tr><td>${p[0]} <small style="display:block;font-weight:600">${p[1]}</small></td><td class="f">${S(v.f[i])}</td><td style="width:44px"><button class="spk" data-say="${v.f[i]}" aria-label="Listen">${SPKI}</button></td></tr>`).join('')}</table>${v.ex.map(x=>`<div class="vex"><button class="spk" data-say="${x[0]}" aria-label="Listen">${SPKI}</button><div><div class="ruex">${S(x[0])}</div><div>${x[1]}</div><div class="ar" dir="rtl">${x[2]}</div></div></div>`).join('')}<p class="sub" style="margin:10px 0 0">${S(v.n)}</p>`:'')+`</div>`}).join('')}
+vlist.onclick=e=>{if(e.target.closest('.spk'))return;const c=e.target.closest('.vcard');if(!c)return;const k=c.dataset.v;vopen.has(k)?vopen.delete(k):vopen.add(k);store.set('vopen',[...vopen]);drawVerbs()};
+vq.oninput=drawVerbs;vall.onclick=()=>{VERBS.forEach(v=>vopen.add(v.inf));drawVerbs()};vnone.onclick=()=>{vopen.clear();drawVerbs()};
+drawVerbs();
+hstats.innerHTML=`<span class="hs"><b>1</b> lesson</span><span class="hs"><b>${VERBS.length}</b> verbs</span>`;
 
-/* rows */
-const bub=(c,x)=>`<div class="bub ${c}"><div class="ru">${S(x[0])}</div><div class="ph">${x[1]}</div></div>`;
-const DE={};
-const AR={};
-const rowsHtml=R=>R.map(r=>`<div class="gr"><div class="gl">${r[0]}${DE[r[0]]?`<span class="de">· ${DE[r[0]]}</span>`:''}${AR[r[0]]?`<span class="ar" dir="rtl">${AR[r[0]]}</span>`:''}</div>${r.length==2?bub('b',r[1]):bub('i',r[1])+bub('f',r[2])}</div>`).join('');
-greet.innerHTML=rowsHtml([
-['Hello',["Приве'т!",'pree-VYET'],["Здра'вствуйте!",'ZDRAST-vooy-tye']],
-['Good morning',["До'брое у'тро!",'DO-bra-ye OO-tra']],
-['Good afternoon',["До'брый день!",'DO-bry DYEN']],
-['Good evening',["До'брый ве'чер!",'DO-bry VYE-cher']],
-['Good night',["Споко'йной но'чи!",'spa-KOY-nay NO-chee']],
-['How are you? (general)',["Как дела'?",'kak dee-LA']],
-['How are you? (short)',["Как ты?",'kak TY'],["Как вы?",'kak VY']],
-['How are you? (longer)',["Как у тебя' дела'?",'kak oo tee-BYA dee-LA'],["Как у вас дела'?",'kak oo VAS dee-LA']],
-['And you?',["А у тебя'?",'a oo tee-BYA'],["А у вас?",'a oo VAS']],
-['See you tomorrow',["До за'втра!",'da ZAF-tra']]
-]);
-const FACE=(fill,mouth,extra='')=>sv(`<circle cx="32" cy="32" r="24" fill="${fill}"/><circle cx="24" cy="28" r="2.2" fill="#22344d"/><circle cx="40" cy="28" r="2.2" fill="#22344d"/>${mouth}${extra}`);
-const mood=m=>`<div class="mood"><div class="dr">${m[3]}</div><div class="ru">${S(m[0])}</div><div class="ph">${m[1]}</div><div class="tr">${m[2]}</div></div>`;
-moods.innerHTML=[["Хорошо'",'kha-ra-SHO','good',FACE('#FBE98A','<path d="M21 38q11 11 22 0"/>')],["Норма'льно",'nar-MAL-na','okay',FACE('#FFE6D2','<path d="M23 42h18"/>')],["Пло'хо",'PLO-kha','bad',FACE('#DDD2F2','<path d="M22 46q10-9 20 0"/>','<path d="M43 34q3 4 0 8" stroke="#8CC8E8"/>')]].map(mood).join('');
-moods2.innerHTML=[["Отли'чно",'at-LEECH-na','great',FACE('#FBE98A','<path d="M20 37q12 14 24 0z" fill="#fff"/>','<circle cx="17" cy="38" r="3" fill="#F4A3B8" stroke="none"/><circle cx="47" cy="38" r="3" fill="#F4A3B8" stroke="none"/>')],["Так себе'",'tak see-BYA','so-so',FACE('#FFE6D2','<path d="M22 44l20-5"/>')]].map(mood).join('');
-
-intro.innerHTML=rowsHtml([
-["What's your name?",["Как тебя' зову'т?",'kak tee-BYA za-VOOT'],["Как вас зову'т?",'kak VAS za-VOOT']],
-['My name is…',["Меня' зову'т …",'mee-NYA za-VOOT']],
-["I'm … (name)",["Я Арте'мий.",'ya ar-TYE-meey']],
-['Nice to meet you',["О'чень прия'тно!",'O-chen pree-YAT-na']],
-['Me too',["Мне то'же.",'mnye TO-zha']],
-['Where are you from?',["Ты отку'да?",'ty at-KOO-da'],["Вы отку'да?",'vy at-KOO-da']],
-['I am from…',["Я из Росси'и.",'ya eez ra-SEE-ee']],
-["I'm not from…",["Я не из Росси'и.",'ya nye eez ra-SEE-ee']],
-['Where do you live?',["Где ты живёшь?",'gdye ty zhee-VYOSH'],["Где вы живёте?",'gdye vy zhee-VYO-tye']],
-['I live in…',["Я живу' в Мала'йзии.",'ya zhee-VOO v ma-LAI-zee-ee']],
-['Do you speak English?',["Ты говори'шь по-англи'йски?",'ty ga-va-REESH pa-an-GLEE-skee'],["Вы говори'те по-англи'йски?",'vy ga-va-REE-tye pa-an-GLEE-skee']],
-['I speak English',["Я говорю' по-англи'йски.",'ya ga-va-RYU pa-an-GLEE-skee']],
-["I'm learning Russian",["Я учу' ру'сский.",'ya oo-CHOO ROO-skee']],
-["I'm glad (man / woman)",["Я рад. / Я ра'да.",'ya RAT / ya RA-da']],
-['Goodbye',["Пока'!",'pa-KA'],["До свида'ния!",'da svee-DA-nya']]
-]);
-life.innerHTML=rowsHtml([
-['I work',["Я рабо'таю.",'ya ra-BO-ta-yu']],
-['I study',["Я учу'сь.",'ya oo-CHOOS']],
-['Do you work or study?',["Ты рабо'таешь и'ли у'чишься?",'ty ra-BO-ta-yesh EE-lee OO-cheesh-sya'],["Вы рабо'таете и'ли у'читесь?",'vy ra-BO-ta-ye-tye EE-lee OO-chee-tyes']],
-['I like it',["Мне нра'вится.",'mnye NRA-veet-sya']]
-]);
-const DLS=[
-[['A','Приве\'т!'],['Y','Приве\'т!'],['A','Как дела\'?'],['Y','Хорошо\'. А у тебя\'?'],['A','Норма\'льно. Меня\' зову\'т Арте\'мий. А как тебя\' зову\'т?'],['Y','Меня\' зову\'т …'],['A','О\'чень прия\'тно! Ты отку\'да?'],['Y','Я из …'],['A','Пока\'!'],['Y','Пока\'!']],
-[['A','Здра\'вствуйте!'],['Y','Здра\'вствуйте!'],['A','Как у вас дела\'?'],['Y','Хорошо\', спаси\'бо. А у вас?'],['A','Норма\'льно. Меня\' зову\'т Арте\'мий. А как вас зову\'т?'],['Y','Меня\' зову\'т …'],['A','О\'чень прия\'тно! Вы отку\'да?'],['Y','Я из …'],['A','До свида\'ния!'],['Y','До свида\'ния!']],
-[['An','Приве\'т, Марк!'],['Ma','Приве\'т, А\'нна! Как дела\'?'],['An','Хорошо\', спаси\'бо. А у тебя\'?'],['Ma','То\'же хорошо\'. Анна, э\'то Ви\'ктор.'],['An','О\'чень прия\'тно, Ви\'ктор! Ты отку\'да?'],['Vi','Я из Герма\'нии. А ты?'],['An','А я из Росси\'и. Я живу\' в Москве\'.'],['Vi','О\'чень прия\'тно! Пока\'!']]
-];
-const WHO={A:'Артемий',Y:'You',An:'Анна',Ma:'Марк',Vi:'Виктор'};
-function drawDl(k){dl.innerHTML=DLS[k].map((x,i)=>{const me=(k<2?x[0]=='Y':(x[0]=='Ma'));return `<div class="b ${me?'me':''}"><div class="pa">${P[x[0]]}</div><div><div class="who">${WHO[x[0]]}</div><div class="ru">${S(x[1])}</div></div></div>`}).join('')}
-drawDl(0);
-document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-dl]').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawDl(+b.dataset.dl)});
-
-/* countries */
-const r_=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="none"/>`;
-const H3=(a,b,c)=>r_(6,14,52,12,a)+r_(6,26,52,12,b)+r_(6,38,52,12,c);
-const V3=(a,b,c)=>r_(6,14,17.4,36,a)+r_(23.4,14,17.3,36,b)+r_(40.7,14,17.3,36,c);
-const BL='#8FB8E8',RD='#F28B82',GR='#A9DDB9',YL='#FBE08A',WH='#fff',OR='#F6B26B';
-const flag=x=>sv(x+'<rect x="6" y="14" width="52" height="36" rx="3"/>');
-const FL={
-ru:flag(H3(WH,BL,RD)),
-us:flag(r_(6,14,52,7.2,RD)+r_(6,21.2,52,7.2,WH)+r_(6,28.4,52,7.2,RD)+r_(6,35.6,52,7.2,WH)+r_(6,42.8,52,7.2,RD)+r_(6,14,24,21,BL)+'<g fill="#fff" stroke="none"><circle cx="12" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><circle cx="24" cy="20" r="1.3"/><circle cx="15" cy="26" r="1.3"/><circle cx="21" cy="26" r="1.3"/><circle cx="12" cy="31" r="1.3"/><circle cx="18" cy="31" r="1.3"/><circle cx="24" cy="31" r="1.3"/></g>'),
-gb:flag(r_(6,14,52,36,BL)+'<path d="M6 14L58 50M58 14L6 50" stroke="#fff" stroke-width="4"/>'+r_(29,14,6,36,WH)+r_(6,29,52,6,WH)+r_(30.5,14,3,36,RD)+r_(6,30.5,52,3,RD)),
-de:flag(H3('#6b5a68',RD,YL)),
-fr:flag(V3(BL,WH,RD)),
-es:flag(r_(6,14,52,36,RD)+r_(6,23,52,18,YL)),
-it:flag(V3(GR,WH,RD)),
-pl:flag(r_(6,14,52,18,WH)+r_(6,32,52,18,RD)),
-ua:flag(r_(6,14,52,18,BL)+r_(6,32,52,18,YL)),
-cn:flag(r_(6,14,52,36,RD)+'<circle cx="18" cy="25" r="5" fill="#FBE08A" stroke="none"/><g fill="#FBE08A" stroke="none"><circle cx="27" cy="19" r="1.6"/><circle cx="30" cy="24" r="1.6"/><circle cx="30" cy="30" r="1.6"/><circle cx="27" cy="35" r="1.6"/></g>'),
-jp:flag(r_(6,14,52,36,WH)+'<circle cx="32" cy="32" r="10" fill="#F28B82" stroke="none"/>'),
-kr:flag(r_(6,14,52,36,WH)+'<path d="M22 32a10 10 0 0 1 20 0z" fill="#F28B82" stroke="none"/><path d="M22 32a10 10 0 0 0 20 0z" fill="#8FB8E8" stroke="none"/><path d="M12 20l6 4M12 44l6-4M52 20l-6 4M52 44l-6-4"/>'),
-in:flag(H3(OR,WH,GR)+'<circle cx="32" cy="32" r="3.6" fill="none" stroke="#6C8BD0"/>'),
-my:flag(r_(6,14,52,36,WH)+r_(6,14,52,5,RD)+r_(6,24,52,5,RD)+r_(6,34,52,5,RD)+r_(6,44,52,6,RD)+r_(6,14,26,20,BL)+'<circle cx="18" cy="24" r="5" fill="#FBE08A" stroke="none"/>'),
-il:flag(r_(6,14,52,36,WH)+r_(6,18,52,4,BL)+r_(6,42,52,4,BL)+'<path d="M32 24l6 10h-12zM32 40l6-10h-12z" fill="none" stroke="#6C8BD0"/>'),
-tr:flag(r_(6,14,52,36,RD)+'<circle cx="27" cy="32" r="9" fill="#fff" stroke="none"/><circle cx="30" cy="32" r="7.2" fill="#F28B82" stroke="none"/><circle cx="39" cy="32" r="2.3" fill="#fff" stroke="none"/>'),
-br:flag(r_(6,14,52,36,GR)+'<path d="M32 18L54 32L32 46L10 32z" fill="#FBE08A"/><circle cx="32" cy="32" r="7" fill="#8FB8E8"/>'),
-mx:flag(V3(GR,WH,RD)+'<circle cx="32" cy="32" r="3.6" fill="#C9A07A" stroke="none"/>'),
-ca:flag(r_(6,14,13,36,RD)+r_(19,14,26,36,WH)+r_(45,14,13,36,RD)+'<path d="M32 21l2 5 4-1-2 5 4 3-5 1 1 5-4-2-4 2 1-5-5-1 4-3-2-5 4 1z" fill="#F28B82" stroke="none"/>'),
-au:flag(r_(6,14,52,36,BL)+r_(6,14,22,16,BL)+'<path d="M6 14l22 16M28 14L6 30" stroke="#fff" stroke-width="3"/>'+'<path d="M17 14v16M6 22h22" stroke="#fff" stroke-width="4"/><path d="M17 14v16M6 22h22" stroke="#F28B82" stroke-width="2"/><g fill="#fff" stroke="none"><circle cx="40" cy="22" r="1.8"/><circle cx="46" cy="30" r="1.8"/><circle cx="38" cy="38" r="1.8"/><circle cx="48" cy="42" r="1.8"/><circle cx="20" cy="40" r="2.4"/></g>'),
-pk:flag(r_(6,14,52,36,GR)+r_(6,14,13,36,WH)+'<circle cx="38" cy="32" r="8" fill="#fff" stroke="none"/><circle cx="41" cy="30" r="7" fill="#A9DDB9" stroke="none"/>'),
-ae:flag(r_(6,14,52,12,GR)+r_(6,26,52,12,WH)+r_(6,38,52,12,'#4a4a4a')+r_(6,14,14,36,RD)),
-eg:flag(H3(RD,WH,'#4a4a4a')),
-sa:flag(r_(6,14,52,36,GR)+'<path d="M16 38h32" stroke="#fff"/>'),
-ph:flag(r_(6,14,52,18,BL)+r_(6,32,52,18,RD)+'<path d="M6 14L30 32L6 50z" fill="#fff"/><circle cx="14" cy="32" r="3" fill="#FBE08A" stroke="none"/>')
-};
-/* [key, nominative, phonetic, from, in, english] */
-const CT=[
-['ru',"Росси'я",'ra-SEE-ya',"из Росси'и","в Росси'и",'Russia'],
-['pk',"Пакиста'н",'pa-kee-STAN',"из Пакиста'на","в Пакиста'не",'Pakistan'],
-['ae',"ОАЭ",'a-a-E',"из ОАЭ","в ОАЭ",'UAE'],
-['eg',"Еги'пет",'ye-GEE-pyet',"из Еги'пта","в Еги'пте",'Egypt'],
-['sa',"Сау'довская Ара'вия",'sa-OO-daf-ska-ya a-RA-vee-ya',"из Сау'довской Ара'вии","в Сау'довской Ара'вии",'Saudi Arabia'],
-['us',"США",'se-she-A',"из США","в США",'USA'],
-['gb',"Великобрита'ния",'vye-lee-ka-bree-TA-nee-ya',"из Великобрита'нии","в Великобрита'нии",'United Kingdom'],
-['de',"Герма'ния",'gheer-MA-nee-ya',"из Герма'нии","в Герма'нии",'Germany'],
-['fr',"Фра'нция",'FRAN-tsee-ya',"из Фра'нции","во Фра'нции",'France'],
-['es',"Испа'ния",'ees-PA-nee-ya',"из Испа'нии","в Испа'нии",'Spain'],
-['it',"Ита'лия",'ee-TA-lee-ya',"из Ита'лии","в Ита'лии",'Italy'],
-['pl',"По'льша",'POL-sha',"из По'льши","в По'льше",'Poland'],
-['ua',"Украи'на",'oo-kra-EE-na',"из Украи'ны","в Украи'не",'Ukraine'],
-['cn',"Кита'й",'kee-TAI',"из Кита'я","в Кита'е",'China'],
-['jp',"Япо'ния",'ya-PO-nee-ya',"из Япо'нии","в Япо'нии",'Japan'],
-['kr',"Коре'я",'ka-RE-ya',"из Коре'и","в Коре'е",'Korea'],
-['in',"И'ндия",'EEN-dee-ya',"из И'ндии","в И'ндии",'India'],
-['my',"Мала'йзия",'ma-LAI-zee-ya',"из Мала'йзии","в Мала'йзии",'Malaysia'],
-['il',"Изра'иль",'eez-RA-eel',"из Изра'иля","в Изра'иле",'Israel'],
-['tr',"Ту'рция",'TOOR-tsee-ya',"из Ту'рции","в Ту'рции",'Turkey'],
-['br',"Брази'лия",'bra-ZEE-lee-ya',"из Брази'лии","в Брази'лии",'Brazil'],
-['mx',"Ме'ксика",'MYEK-see-ka',"из Ме'ксики","в Ме'ксике",'Mexico'],
-['ca',"Кана'да",'ka-NA-da',"из Кана'ды","в Кана'де",'Canada'],
-['au',"Австра'лия",'af-STRA-lee-ya',"из Австра'лии","в Австра'лии",'Australia'],
-['ph',"Филиппи'ны",'fee-lee-PEE-ny',"из Филиппи'н","на Филиппи'нах",'Philippines']
-];
-cg.innerHTML=CT.map(c=>`<div class="cc"><div class="dr">${FL[c[0]]}</div><div class="cn">${S(c[1])}</div><div class="ph">${c[2]}</div><div class="en">${c[5]}</div><div class="fm">Я <b>${S(c[3])}</b></div><div class="fm in">Я живу' <b>${S(c[4])}</b></div></div>`.replace("живу'",'живу́')).join('');
-const CITY=[["Дуба'й","из Дуба'я","в Дуба'е",'Dubai'],["Каи'р","из Каи'ра","в Каи'ре",'Cairo'],["Стамбу'л","из Стамбу'ла","в Стамбу'ле",'Istanbul'],["Де'ли","из Де'ли","в Де'ли",'Delhi'],["Исламаба'д","из Исламаба'да","в Исламаба'де",'Islamabad'],["Москва'","из Москвы'","в Москве'",'Moscow'],["Санкт-Петербу'рг","из Санкт-Петербу'рга","в Санкт-Петербу'рге",'St. Petersburg'],["Ло'ндон","из Ло'ндона","в Ло'ндоне",'London'],["Нью-Йо'рк","из Нью-Йо'рка","в Нью-Йо'рке",'New York'],["Берли'н","из Берли'на","в Берли'не",'Berlin'],["Пари'ж","из Пари'жа","в Пари'же",'Paris'],["Мадри'д","из Мадри'да","в Мадри'де",'Madrid'],["Ри'м","из Ри'ма","в Ри'ме",'Rome'],["Варша'ва","из Варша'вы","в Варша'ве",'Warsaw'],["Ки'ев","из Ки'ева","в Ки'еве",'Kyiv'],["Куала-Лумпу'р","из Куала-Лумпу'ра","в Куала-Лумпу'ре",'Kuala Lumpur'],["То'кио","из То'кио","в То'кио",'Tokyo']];
-cities.innerHTML=CITY.map(c=>`<div class="city"><b>${S(c[0])}</b><small>${c[3]}</small><small>${S(c[1])}</small><small>${S(c[2])}</small></div>`).join('');
-Quiz(fq,CT,8,c=>({p:`<div class="fl" style="display:flex;justify-content:center"><div class="dr" style="width:110px;height:110px">${FL[c[0]]}</div></div><div class="q2">Whose flag is this?</div>`,ok:S(c[1]),bad:shuffle(CT.filter(x=>x!==c)).slice(0,2).map(x=>S(x[1]))}));
-Quiz(oq,CT.filter(c=>c[0]!='ph'),8,c=>({p:`<div class="bigq w" style="font-size:34px">Я из … <span style="color:var(--rose2)">${S(c[1])}</span></div><div class="q2">Choose the correct form: ${c[5]}</div>`,ok:S(c[3]),bad:[S('из '+c[1]),S(c[4].replace(/^(в|во|на) /,'в '))].filter((v,i,a)=>v!==S(c[3])).slice(0,2)}));
-const LG=[["англи'йски","an-GLEE-skee","English"],["ру'сски","ROO-skee","Russian"],["ара'бски","a-RAP-skee","Arabic"],["ту'рецки","TOO-ryets-kee","Turkish"],["неме'цки","nye-MYET-skee","German"],["францу'зски","fran-TSOOZ-skee","French"],["испа'нски","ees-PAN-skee","Spanish"],["италья'нски","ee-tal-YAN-skee","Italian"],["кита'йски","kee-TAI-skee","Chinese"]];
-langs.innerHTML=LG.map(l=>`<div class="city"><b>по-${S(l[0])}</b><small>${l[1]}</small><small>${l[2]}</small></div>`).join('');
-Quiz(lgq,LG,6,l=>({p:`<div class="bigq w" style="font-size:30px">I speak ${l[2]}</div><div class="q2">How do you say it?</div>`,ok:S("Я говорю' по-"+l[0]),bad:shuffle(LG.filter(x=>x!==l)).slice(0,2).map(x=>S("Я говорю' по-"+x[0]))}));
-/* builder */
-const opt=CT.map((c,i)=>`<option value="${i}">${S(c[1])} · ${c[5]}</option>`).join('');
-cty.innerHTML=opt;ctl.innerHTML=opt;cty.value=0;ctl.value=13;
-const updB=()=>{nmo.textContent=ruName(nmi.value)||'…';cto.textContent=S(CT[+cty.value][3].replace(/^из /,''));ctlo.textContent=S(CT[+ctl.value][4]);glad.innerHTML=+gn.value?'Я рад познако́миться!':'Я ра́да познако́миться!'};
-nmi.oninput=updB;cty.onchange=updB;ctl.onchange=updB;gn.onchange=updB;gn.value=1;updB();
-
-/* useful phrases */
-const PH=[
-['Thank you',["Спаси'бо!",'spa-SEE-ba']],
-["Please / You're welcome",["Пожа'луйста.",'pa-ZHAL-sta']],
-['Excuse me / Sorry',["Извини'.",'eez-vee-NEE'],["Извини'те.",'eez-vee-NEE-tye']],
-['Yes',["Да.",'da']],
-['No',["Нет.",'nyet']],
-["I don't understand",["Я не понима'ю.",'ya nee pa-nee-MA-yu']],
-['Repeat, please',["Повтори', пожа'луйста.",'pav-ta-REE, pa-ZHAL-sta'],["Повтори'те, пожа'луйста.",'pav-ta-REE-tye, pa-ZHAL-sta']],
-['Slowly, please',["Ме'дленно, пожа'луйста.",'MED-len-na, pa-ZHAL-sta']],
-['I speak a little Russian',["Я немно'го говорю' по-ру'сски.",'ya nee-MNO-ga ga-va-RYU pa-ROOS-kee']],
-['How do you say … in Russian?',["Как по-ру'сски …?",'kak pa-ROOS-kee']],
-['What is this?',["Что э'то?",'SHTO E-ta']]
-];
-phr.innerHTML=rowsHtml(PH.map(r=>[r[0],...r.slice(1)]));
-const PQ=PH.flatMap(r=>r.slice(1).map(x=>[x[0],r[0]])).filter((x,i,a)=>a.findIndex(y=>y[1]==x[1])==i);
-Quiz(pq,PQ,8,p=>({p:`<div class="bigq w" style="font-size:32px">${S(p[0])}</div><div class="q2">What does it mean?</div>`,ok:p[1],bad:shuffle(PQ.filter(x=>x[1]!=p[1])).slice(0,2).map(x=>x[1])}));
-
-/* reading */
-const RW=[["такси'",'taxi'],["метро'",'metro'],['банк','bank'],['парк','park'],["оте'ль",'hotel'],["кафе'",'cafe'],["ко'фе",'coffee'],['чай','tea'],['сок','juice'],['рис','rice'],['суп','soup'],["интерне'т",'internet'],["телефо'н",'phone'],["футбо'л",'football'],["рестора'н",'restaurant'],["ма'ма",'mom'],["па'па",'dad'],['дом','house'],["шко'ла",'school'],['да','yes'],['нет','no'],["Дуба'й",'Dubai'],["Москва'",'Moscow'],["Ло'ндон",'London']];
-rg.innerHTML=RW.map(x=>`<div class="rc"><div class="w">${S(x[0])}</div><div class="sp">${x[0].replace("'",'').toUpperCase().split('').join(' · ')}</div><div class="mn">${x[1]}</div></div>`).join('');
-rg.addEventListener('click',e=>{const c=e.target.closest('.rc');if(c)c.classList.toggle('on')});
-Quiz(rq,RW,8,w=>({p:`<div class="bigq w">${S(w[0])}</div><div class="q2">What does it mean?</div>`,ok:w[1],bad:shuffle(RW.filter(x=>x!==w)).slice(0,2).map(x=>x[1])}));
-
-/* nav */
-const NV=['Hello','Alphabet','Sounds','Letter game','Я · ты · вы','Greetings','Introduce','Countries','Phrases','Reading','Done'];
-nav.innerHTML=NV.map((t,i)=>`<button class="pill ${i?'':'on'}" data-go="${i+1}"><b>${i+1}</b>${t}</button>`).join('');
-function go(n){document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i+1==n));document.querySelectorAll('.pill').forEach((p,i)=>p.classList.toggle('on',i+1==n));bar.style.width=(n/11*100)+'%';window.scrollTo({top:0,behavior:'smooth'})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+drawSw();
+show(store.get('view','menu'));
 </script>
 </body></html>
