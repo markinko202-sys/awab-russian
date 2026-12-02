@@ -286,7 +286,7 @@ header h1{font-size:26px}.lcard .num{font-size:40px}.bigq.big{font-size:56px}.mh
 .newtag{position:absolute;top:-14px;left:24px;background:var(--rose2);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:5px 16px;box-shadow:0 3px 0 var(--rose)}
 :root[data-theme="night"] .newtag{color:#0B1320}
 #v-homework [hidden]{display:none!important}
-@media(max-width:520px){.hwc{flex-wrap:wrap}.hwc .btn{width:100%}}
+@media(max-width:520px){.hwc{flex-wrap:wrap}.hwc .btn{width:100%}.hwacts{width:100%}}
 .hwbar{display:flex;gap:12px;align-items:center;margin:0 0 12px}.hwcount{margin-left:auto;font-weight:800;color:var(--muted)}
 .prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--lav2));transition:width .3s}
 .extag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -309,6 +309,24 @@ header h1{font-size:26px}.lcard .num{font-size:40px}.bigq.big{font-size:56px}.mh
 .bt.on{background:var(--blush);border-color:var(--rose)}.bw.okk .bt{background:var(--ok);border-color:var(--mint2)}.bw.nok .bt{background:var(--bad);border-color:#E58B8B}
 .res big{display:block;font-family:'Montserrat','Nunito',sans-serif;font-size:56px;color:var(--rose2)}
 @media(max-width:560px){.hwq .qo.picopts{flex-wrap:nowrap;gap:8px}.picopts .opt{flex:1;width:0}.picopts .hwpic{width:100%;height:90px;padding:0}}
+.hwacts{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+#sidetab{position:fixed;right:0;top:45%;z-index:34;border:0;background:var(--rose);color:#fff;border-radius:16px 0 0 16px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 5px 0 var(--rose2);font-family:'Nunito','Noto Sans Arabic',sans-serif}
+#sidetab .dr{width:30px;height:30px;display:block}#sidetab b{writing-mode:vertical-rl;font-size:13.5px}
+#sidetab[hidden],#side[hidden],body.split #sidetab{display:none}
+:root[data-theme="night"] #sidetab{color:#0B1320}
+#side{position:fixed;top:0;right:0;width:50vw;height:100vh;height:100dvh;z-index:60;background:var(--bg);border-left:3px solid var(--rose);display:flex;flex-direction:column}
+.sidebar-h{display:flex;gap:8px;align-items:center;padding:10px;border-bottom:2px dashed var(--line);flex-wrap:wrap}
+.sidebar-h .btn.on{background:var(--rose);color:#fff}
+#sideclose{margin-left:auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer}
+#sideframe{flex:1;width:100%;border:0;background:var(--bg)}
+body.split{margin-right:50vw}
+body.split .hstats{display:none}
+body.split .hwc{flex-wrap:wrap}body.split .mt{gap:8px}
+@media(max-width:780px){
+ #sidetab{top:auto;bottom:16px;right:12px;border-radius:999px;flex-direction:row;padding:10px 16px}#sidetab b{writing-mode:horizontal-tb}#sidetab .dr{width:22px;height:22px}
+ #side{top:auto;bottom:0;left:0;width:100vw;height:55vh;height:55dvh;border-left:0;border-top:3px solid var(--rose)}
+ body.split{margin-right:0;padding-bottom:55vh}
+}
 .hwck label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1.5px dashed var(--line);cursor:pointer}
 .hwck input{width:20px;height:20px;margin-top:2px;accent-color:var(--rose)}
 .tier{margin:22px 0 10px;font-size:20px}
@@ -624,26 +642,31 @@ const qCount=h=>h.ex.reduce((a,e)=>a+(e.type=='match'?e.data.reduce((x,c)=>x+c.l
 function drawHwList(){
  hwlist.style.display='';hwrun.style.display='none';
  hwcards.innerHTML=HWS.map((h,i)=>{const nw=i==HWS.length-1,b=hwBest(h.n),p=hwPos(h.n),total=tasksOf(h).length;
-  return `<div class="card hwc${nw?' latest':''}">${nw?`<span class="newtag">NEW · ${b?'done':p?'in progress':'not done yet'}</span>`:''}<div class="hwe dr">${HWI[i%4]}</div><div class="tx"><h3>Homework ${h.n} · ${S(h.title)}</h3><div class="sub" style="margin:0 0 4px">${S(h.sub)}</div><div class="hwm">${h.ex.length} exercises · ${qCount(h)} questions · ~${h.min} min${p?` · <b class="best">You are at ${p.ti+1} / ${total}</b>`:''}${b?` · <b class="best">Best: ${b.score} / ${b.total}</b>`:''}</div></div><button class="btn" data-hw="${h.n}">${p?'Continue':b?'Again':'Start'} ▸</button></div>`}).join('');
+  return `<div class="card hwc${nw?' latest':''}">${nw?`<span class="newtag">NEW · ${b?'done':p?'in progress':'not done yet'}</span>`:''}<div class="hwe dr">${HWI[i%4]}</div><div class="tx"><h3>Homework ${h.n} · ${S(h.title)}</h3><div class="sub" style="margin:0 0 4px">${S(h.sub)}</div><div class="hwm">${h.ex.length} exercises · ${qCount(h)} questions · ~${h.min} min${p?` · <b class="best">You are at ${p.ti+1} / ${total}</b>`:''}${b?` · <b class="best">Best: ${b.score} / ${b.total}</b>`:''}</div></div><div class="hwacts"><button class="btn" data-hw="${h.n}">${p?'Continue':b?'Again':'Start'} ▸</button>${p?`<button class="btn ghost sm" data-restart="${h.n}">Start over · من البداية</button>`:''}</div></div>`}).join('');
 }
-hwcards.onclick=e=>{const b=e.target.closest('[data-hw]');if(b)openHw(+b.dataset.hw)};
+hwcards.onclick=e=>{
+ const r=e.target.closest('[data-restart]');
+ if(r){if(confirm('Start again from question 1? Your saved place will be lost.')){store.set('hwp_'+r.dataset.restart,null);openHw(+r.dataset.restart)}return}
+ const b=e.target.closest('[data-hw]');if(b)openHw(+b.dataset.hw)};
 document.addEventListener('click',e=>{if(e.target.closest('[data-go="homework"]'))drawHwList()});
+let curHw=null;
 /* a tap on Start / Continue goes straight to the questions */
 function openHw(n){
- const h=HWS.find(x=>x.n==n);hwlist.style.display='none';hwrun.style.display='';window.scrollTo({top:0});
+ const h=HWS.find(x=>x.n==n);curHw=n;hwlist.style.display='none';hwrun.style.display='';window.scrollTo({top:0});
  runHw(h,hwPos(n)||{ti:0,score:0,total:0});
 }
 function runHw(h,st){
  const all=tasksOf(h);let ti=st.ti,score=st.score,total=st.total,locked=false;
- const save=()=>store.set('hwp_'+h.n,ti<all.length&&ti>0?{ti,score,total}:null);
+ /* the place is saved as soon as a question is answered, so leaving the page never restarts the homework */
+ const save=(at=ti)=>store.set('hwp_'+h.n,at>0&&at<all.length?{ti:at,score,total}:null);
  function frame(t,body){const e=h.ex[t.k];
-  hwrun.innerHTML=`<div class="hwbar"><button class="btn ghost sm" id="hwback">← Quit</button><span class="badge">Homework ${h.n}</span><span class="hwcount">${ti+1} / ${all.length}</span></div><div class="prog"><i style="width:${ti/all.length*100}%"></i></div><div class="card hwq"><div class="extag">Exercise ${t.k+1} / ${h.ex.length} · ${e.tag}</div><h3 class="exh">${S(e.title)}${e.ar?`<span class="ar" dir="rtl">${e.ar}</span>`:''}</h3>${body}<div class="fb" id="fb"></div></div>`;
+  hwrun.innerHTML=`<div class="hwbar"><button class="btn ghost sm" id="hwback">← Exit (saved)</button><span class="badge">Homework ${h.n}</span><span class="hwcount">${ti+1} / ${all.length}</span></div><div class="prog"><i style="width:${ti/all.length*100}%"></i></div><div class="card hwq"><div class="extag">Exercise ${t.k+1} / ${h.ex.length} · ${e.tag}</div><h3 class="exh">${S(e.title)}${e.ar?`<span class="ar" dir="rtl">${e.ar}</span>`:''}</h3>${body}<div class="fb" id="fb"></div></div>`;
   hwback.onclick=drawHwList}
  function next(){ti++;save();if(ti>=all.length)finish();else{step();window.scrollTo({top:0})}}
  function finish(){const b=hwBest(h.n);if(!b||score/total>=b.score/b.total)store.set('hwb_'+h.n,{score,total,at:Date.now()});store.set('hwp_'+h.n,null);
   const pct=total?score/total:0;hwrun.innerHTML=`<div class="card" style="text-align:center"><h2 style="margin-top:0">Homework ${h.n}</h2><div class="res"><big>${score} / ${total}</big>${pct==1?'Perfect!':pct>=.8?'Great work!':pct>=.6?'Good!':'Try again.'}</div><p class="sub">${S(h.done)}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="ag">Again</button><button class="btn ghost" id="bk">All homework</button></div></div>`;
   ag.onclick=()=>runHw(h,{ti:0,score:0,total:0});bk.onclick=drawHwList}
- function feedback(ok,q,extra,sayT){fb.className='fb on '+(ok?'good':'bad');
+ function feedback(ok,q,extra,sayT){if(ti+1<all.length)save(ti+1);fb.className='fb on '+(ok?'good':'bad');
   fb.innerHTML=`<b>${ok?'Correct!':'Not quite.'}</b> ${extra||''} ${q&&q.ex?S(q.ex):''}${sayT?' '+spk(sayT):''}${q&&q.exar?`<div class="ar" dir="rtl">${q.exar}</div>`:''}<div style="margin-top:10px;text-align:center"><button class="btn sm" id="nx">${ti+1<all.length?'Next →':'Finish'}</button></div>`;
   nx.onclick=next;if(sayT)say(sayT)}
  const head=q=>`${pics(q.pics)}${q.en?`<div class="hwp">${q.en}${q.ar?`<span class="ar" dir="rtl">${q.ar}</span>`:''}</div>`:''}`;
@@ -683,6 +706,23 @@ function runHw(h,st){
  step();
 }
 drawHwList();
+
+
+/* ---------- side panel: a lesson next to the homework (split screen) ---------- */
+document.body.insertAdjacentHTML('beforeend',`<button id="sidetab" aria-label="Open a lesson next to this page"><span class="dr">${IC.book}</span><b>Lesson · الدرس</b></button>
+<aside id="side" hidden><div class="sidebar-h">${LESSONS.map(l=>`<button class="btn ghost sm" data-side="${l.n}">Lesson ${l.n}</button>`).join('')}<button id="sideclose" aria-label="Close">✕</button></div><iframe id="sideframe" title="Lesson"></iframe></aside>`);
+let sideN=0;
+function sideLoad(n){const l=LESSONS.find(x=>x.n==n);if(!l)return;if(sideN!=n){sideframe.src=l.file;sideN=n}
+ side.querySelectorAll('[data-side]').forEach(b=>b.classList.toggle('on',+b.dataset.side==n))}
+function sideOpen(on){side.hidden=!on;document.body.classList.toggle('split',on)}
+sidetab.onclick=()=>{sideLoad(sideN||(hwrun.style.display!='none'&&curHw)||LESSONS[LESSONS.length-1].n);sideOpen(true)};
+sideclose.onclick=()=>sideOpen(false);
+side.addEventListener('click',e=>{const b=e.target.closest('[data-side]');if(b)sideLoad(+b.dataset.side)});
+new MutationObserver(()=>{try{sideframe.contentWindow.postMessage({theme:document.documentElement.dataset.theme},'*')}catch(e){}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+/* the tab lives on the Homework and Verbs pages only */
+const sideViews=()=>{const ok=['v-homework','v-verbs'].some(i=>document.getElementById(i).classList.contains('on'));sidetab.hidden=!ok;if(!ok&&!side.hidden)sideOpen(false)};
+['v-homework','v-verbs'].forEach(i=>new MutationObserver(sideViews).observe(document.getElementById(i),{attributes:true,attributeFilter:['class']}));
+sideViews();
 
 
 /* ---------- verbs ---------- */
