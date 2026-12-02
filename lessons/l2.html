@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lesson 2 · Awab</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Montserrat:wght@700;800&family=Noto+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7F2;--ink:#4B3A48;--muted:#8D7A89;--rose:#E58FA6;--rose2:#C95F7D;--blush:#FCE4EA;--lav:#EBE3F8;--lav2:#8A74BF;--mint:#DDF2E8;--mint2:#3F8F6D;--peach:#FFE6D2;--peach2:#C97A3F;--line:#EBD9DF;--ok:#DDF2E8;--bad:#FCE0E0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 0,var(--g1) 0,transparent 40%),radial-gradient(circle at 95% 15%,var(--g2) 0,transparent 38%),radial-gradient(circle at 50% 100%,var(--g3) 0,transparent 40%),var(--bg);min-height:100vh;line-height:1.5}
+.hand{font-family:'Caveat','Nunito',cursive}
+header{text-align:center;padding:22px 16px 6px}
+header .logo{font-family:'Caveat',cursive;font-size:30px;color:var(--rose2);font-weight:700}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--navbg);backdrop-filter:blur(8px);border-bottom:2px dashed var(--line)}
+.pill{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;font:700 14px 'Nunito','PingFang SC',sans-serif;cursor:pointer;transition:.15s}
+.pill b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blush);color:var(--rose2);margin-right:6px;font-size:12px}
+.pill:hover{transform:translateY(-2px)}
+.pill.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.pill.on b{background:var(--card);color:var(--rose2)}
+.bar{height:6px;background:var(--line);max-width:760px;margin:12px auto 0;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:16%;background:linear-gradient(90deg,var(--rose),var(--lav2));border-radius:6px;transition:width .4s}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 70px}
+.step{display:none;animation:in .4s}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-family:'Caveat',cursive;font-size:56px;line-height:1.05;margin:6px 0;color:var(--rose2)}
+h2{font-family:'Caveat',cursive;font-size:38px;margin:4px 0 2px;color:var(--ink)}
+h3{margin:0 0 6px;font-size:18px}
+.sub{color:var(--muted);margin:0 0 16px}
+.zh{font-family:'Nunito','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
+.card{background:var(--card);border:2px solid var(--line);border-radius:28px 32px 26px 34px/32px 26px 34px 28px;padding:20px;box-shadow:0 7px 0 var(--blush);margin:0 0 22px}
+.card.lav{background:var(--lav);border-color:var(--bdlav);box-shadow:0 7px 0 var(--shlav)}
+.card.mint{background:var(--mint);border-color:var(--bdmint);box-shadow:0 7px 0 var(--shmint)}
+.card.peach{background:var(--peach);border-color:var(--bdpeach);box-shadow:0 7px 0 var(--shpeach)}
+.hero{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
+.av{width:150px;height:150px;background:var(--blush);border-radius:50% 46% 52% 48%;display:grid;place-items:center}
+.dr svg{display:block;width:100%;height:100%;filter:url(#sk)}
+.av svg{width:110px;height:110px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.mini{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:22px;background:var(--card);border:2px dashed var(--line)}
+.mini .dr{flex:0 0 46px;height:46px}
+.mini span{font-size:14.5px}
+.mini small{display:block;color:var(--muted)}
+ol.q{margin:8px 0 0;padding-left:0;list-style:none;counter-reset:q}
+ol.q li{counter-increment:q;padding:10px 12px 10px 48px;position:relative;background:var(--card);border-radius:18px;margin-bottom:9px;border:2px solid var(--line)}
+ol.q li:before{content:counter(q);position:absolute;left:10px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:800}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tab{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:8px 14px;font:700 14px 'Nunito','PingFang SC',sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.tab small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.tab.on{background:var(--lav);border-color:var(--lav2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.lc{background:var(--card);border:2px solid var(--line);border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:12px 10px 12px;text-align:center;transition:.18s;box-shadow:0 5px 0 var(--blush)}
+.lc:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 9px 0 var(--blush)}
+
+.lc .dr{width:74px;height:74px;margin:0 auto}
+.lc .big{font-family:'Caveat',cursive;font-size:46px;line-height:1;margin:2px 0;color:var(--rose2);font-weight:700}
+.lc .w{font-weight:800;font-size:19px}
+.lc .m{font-size:13px;color:var(--muted)}
+.lc .snd{display:inline-block;margin-top:7px;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:3px 9px;font-size:12.5px;font-weight:700;color:var(--lav2)}
+.btn{border:0;background:var(--rose);color:#fff;border-radius:999px;padding:11px 22px;font:800 15px 'Nunito','PingFang SC',sans-serif;cursor:pointer;box-shadow:0 5px 0 var(--rose2);transition:.12s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--rose2)}
+.btn.ghost{background:var(--card);color:var(--rose2);border:2px solid var(--rose);box-shadow:none}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.tag{padding:5px 14px;border-radius:999px;font-weight:800;font-size:13.5px}
+.tag.i{background:var(--peach);color:var(--peach2)}.tag.f{background:var(--lav);color:var(--lav2)}.tag.b{background:var(--mint);color:var(--mint2)}
+.gr{display:grid;grid-template-columns:130px 1fr 1fr;gap:12px;align-items:stretch;margin-bottom:14px}
+.gl{display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:15px}
+.gl small{color:var(--muted);font-weight:600}
+.bub{border-radius:22px 26px 22px 6px;padding:12px 14px;cursor:pointer;transition:.15s;border:2px solid transparent}
+.bub:hover{transform:translateY(-3px)}
+.bub.i{background:var(--peach);border-color:var(--bdpeach)}
+.bub.f{background:var(--lav);border-color:var(--bdlav)}
+.bub.b{grid-column:span 2;background:var(--mint);border-color:var(--bdmint)}
+.bub .ru{font-size:22px;font-weight:800}
+.bub .ph{font-size:12.5px;color:var(--muted);font-weight:700}
+.bub .tr{font-size:14px}
+.dl{display:flex;flex-direction:column;gap:9px;max-width:620px}
+.dl .b{max-width:78%;padding:10px 14px;border-radius:20px;background:var(--card);border:2px solid var(--line);cursor:pointer}
+.dl .b.me{align-self:flex-end;background:var(--blush);border-color:var(--bdme);border-radius:20px 20px 6px 20px}
+.dl .b:not(.me){border-radius:20px 20px 20px 6px}
+.dl .ru{font-weight:800;font-size:18px}.dl .tr{font-size:13px;color:var(--muted)}
+.dl .who{font-size:11.5px;font-weight:800;color:var(--rose2);text-transform:uppercase;letter-spacing:.06em}
+.nm{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nm input{border:2px solid var(--rose);border-radius:16px;padding:10px 14px;font:700 17px 'Nunito',sans-serif;width:230px;max-width:100%;background:var(--card);color:var(--ink)}
+.nmo{font-size:26px;font-weight:800;margin-top:12px}
+.nmo b{color:var(--rose2)}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rc{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 10px;text-align:center;cursor:pointer;min-height:112px;box-shadow:0 5px 0 var(--lav);transition:.15s}
+.rc:hover{transform:translateY(-3px)}
+.rc .w{font-size:28px;font-weight:800}
+.rc .sp{font-size:13px;color:var(--lav2);font-weight:700;letter-spacing:.12em}
+.rc .mn{display:none;font-size:14px;margin-top:4px}
+.rc.on{background:var(--mint);border-color:var(--bdmint)}
+.rc.on .mn{display:block}
+.quiz{background:var(--card);border:2px dashed var(--rose);border-radius:28px;padding:20px;text-align:center}
+.qn{font-weight:800;color:var(--muted);font-size:13px}
+.bigq{font-family:'Caveat',cursive;font-size:80px;line-height:1;color:var(--rose2);font-weight:700}
+.bigq.w{font-family:'Nunito',sans-serif;font-size:44px;font-weight:800}
+.q2{color:var(--muted);margin-bottom:12px}
+.qo{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px 20px;font:800 17px 'Nunito','PingFang SC',sans-serif;color:var(--ink);cursor:pointer;min-width:90px;transition:.12s}
+.opt:hover{border-color:var(--rose)}
+.opt.ok{background:var(--ok);border-color:var(--mint2)}
+.opt.no{background:var(--bad);border-color:#E58B8B}
+.res{font-size:22px;font-weight:800}
+.res big{display:block;font-family:'Caveat',cursive;font-size:64px;color:var(--rose2)}
+.fact{display:flex;gap:14px;align-items:center}
+.fact .dr{flex:0 0 70px;height:70px}
+ul.ck{list-style:none;margin:8px 0 0;padding:0}
+ul.ck li{padding:8px 0 8px 36px;position:relative;border-bottom:1.5px dashed var(--line)}
+ul.ck li:before{content:"";position:absolute;left:2px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--mint);border:2px solid var(--mint2)}
+ul.ck li:after{content:"";position:absolute;left:9px;top:13px;width:6px;height:10px;border:solid var(--mint2);border-width:0 3px 3px 0;transform:rotate(40deg)}
+.lc.g1{background:var(--lg1)}.lc.g2{background:var(--lg2)}.lc.g4{background:var(--lg4)}
+.lc{position:relative}.lc .no{position:absolute;left:10px;top:8px;font-size:12px;font-weight:800;color:var(--muted)}
+.lc .nmz{font-size:11.5px;color:var(--muted);margin-top:5px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1.5px dashed var(--line)}
+.tl li:last-child{border:0}
+.tl i{font-style:normal;flex:0 0 auto;min-width:50px;text-align:center;background:var(--blush);color:var(--rose2);border-radius:999px;padding:3px 0;font-weight:800;font-size:13px}
+.tl i:after{content:" min"}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.vp{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px;text-align:center;cursor:pointer}
+.vp.wide{grid-column:1/-1;cursor:default}
+.vp .lt{font-family:'Caveat',cursive;font-size:38px;font-weight:700;color:var(--rose2);display:flex;gap:10px;justify-content:center;align-items:center}
+.vp .lt em{font-style:normal;color:var(--muted);font-size:24px}
+.vp .lt span{cursor:pointer}
+.vp .sd{font-weight:700;font-size:14px;color:var(--lav2)}
+.vp .ex{margin-top:4px;font-size:15px;font-weight:700}.vp .ex span{cursor:pointer}
+.chip{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:2px 12px;margin:3px 4px 3px 0;font-weight:800;cursor:pointer}
+.chip.big{font-size:17px;padding:6px 16px}
+.pn{text-align:center}.pn .dr{width:84px;height:84px;margin:0 auto}
+.pn .big{font-family:'Caveat',cursive;font-size:60px;line-height:1;color:var(--rose2);font-weight:700}
+.moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:14px}
+.mood{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:14px;text-align:center;cursor:pointer;box-shadow:0 5px 0 var(--blush);transition:.15s}
+.mood:hover{transform:translateY(-4px)}
+.mood .dr{width:78px;height:78px;margin:0 auto 4px}.moods.small .dr{width:60px;height:60px}
+.mood .ru{font-size:25px;font-weight:800}.mood .ph{font-size:12.5px;color:var(--muted);font-weight:700}
+.nm select{border:2px solid var(--rose);border-radius:16px;padding:10px 12px;font:700 15px 'Nunito','PingFang SC',sans-serif;background:var(--card);color:var(--ink)}
+@media(max-width:680px){h1{font-size:44px}.hero{grid-template-columns:1fr;text-align:center}.av{margin:auto}.gr{grid-template-columns:1fr}.bub.b{grid-column:auto}.dl .b{max-width:92%}}
+
+.hero2{display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,var(--lg1),var(--lg2))}
+.hero2 h1,.hero2 h2{font-family:'Caveat',cursive;font-size:56px;line-height:1.05;margin:0 0 6px;color:var(--rose2)}
+.photo{position:relative;width:210px;height:260px;margin:6px auto}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;border:4px solid #22344d;border-radius:47% 53% 45% 55%/36% 40% 60% 64%;box-shadow:9px 9px 0 var(--rose);display:block;background:var(--card)}
+.photo .dd{position:absolute;width:54px;height:54px}
+.photo .dd svg{width:100%;height:100%;filter:url(#sk)}
+.hb{position:absolute;right:-34px;top:-12px;background:var(--card);border:3px solid #22344d;border-radius:24px 24px 24px 5px;padding:2px 18px 6px;font-family:'Caveat',cursive;font-size:38px;font-weight:700;color:var(--rose2);transform:rotate(6deg);box-shadow:3px 4px 0 var(--blush)}
+.dl .b{display:flex;gap:10px;align-items:center;max-width:86%}
+.dl .b.me{flex-direction:row-reverse}
+.dl .b .pa{flex:0 0 46px;height:46px}
+.dl .b .pa svg{width:46px;height:46px;display:block;filter:url(#sk)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:14px}
+.cc{background:var(--card);border:2px solid var(--line);border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:10px 10px 12px;text-align:center;box-shadow:0 5px 0 var(--shlav);transition:.18s}
+.cc:hover{transform:translateY(-4px) rotate(-1deg)}
+.cc .dr{width:84px;height:84px;margin:0 auto}
+.cc .dr svg{width:100%;height:100%;display:block;filter:url(#sk)}
+.cc .cn{font-weight:800;font-size:22px}
+.cc .ph{font-size:12.5px;color:var(--muted);font-weight:700}
+.cc .fm{margin-top:6px;font-size:14px;text-align:left;background:var(--blush);border-radius:12px;padding:5px 9px}
+.cc .fm b{color:var(--rose2)}
+.cc .fm.in{background:var(--mint)}.cc .fm.in b{color:var(--mint2)}
+.cc .en{font-size:13px;color:var(--muted)}
+.cityrow{display:flex;gap:10px;flex-wrap:wrap}
+.city{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 14px;text-align:center;box-shadow:0 4px 0 var(--shpeach)}
+.city b{font-size:19px;display:block}.city small{color:var(--muted);display:block;font-size:13px}
+.tr2{font-size:40px;font-weight:800;color:var(--rose2);margin-top:10px;min-height:54px}
+.note{background:var(--peach);border:2px dashed var(--bdpeach);border-radius:20px;padding:12px 16px;margin:0 0 16px}
+.heart{display:inline-block;width:30px;height:30px;vertical-align:middle}
+.heart svg{width:30px;height:30px;display:block}
+.fl .dr svg{width:100%;height:100%;display:block;filter:url(#sk)}
+.bub .tr,.dl .tr{color:var(--muted)}
+@media(max-width:680px){.hero2{grid-template-columns:1fr;text-align:center}.hb{right:-6px}.dl .b{max-width:96%}}
+
+/* masculine override */
+body,.pill,.opt,.nm select,.zh{font-family:'Nunito',system-ui,sans-serif}
+.hero2 h1,.hb,header h1,.mhero h1,.tr2,.bigq,.nmo{font-family:'Nunito',sans-serif;font-weight:900;letter-spacing:0}
+h1,h2,header .logo,.hand,.lc .big,.bigq,.res big,.vp .lt,.pn .big,.hero2 h1,.hero2 h2,.hb{font-family:'Montserrat','Inter',sans-serif;font-weight:800;letter-spacing:-.02em}
+h1,.hero2 h1,.hero2 h2{font-size:42px;line-height:1.1}
+h2{font-size:28px}
+header .logo{font-size:20px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+.lc .big{font-size:34px}.bigq{font-size:64px}.res big{font-size:48px}.vp .lt{font-size:30px}.pn .big{font-size:46px}
+.hb{font-size:24px;border-radius:14px 14px 14px 3px;padding:4px 16px 6px}
+.card{border-radius:16px;box-shadow:0 5px 0 var(--blush)}
+.card.lav{box-shadow:0 5px 0 var(--shlav)}.card.mint{box-shadow:0 5px 0 var(--shmint)}.card.peach{box-shadow:0 5px 0 var(--shpeach)}
+.cc{border-radius:16px}.vp,.mood,.city,.opt{border-radius:12px}.note{border-radius:12px}
+.photo img{border-radius:18px;box-shadow:8px 8px 0 var(--rose)}
+.pill{border-radius:10px}
+.sfx{color:var(--rose2);background:var(--blush);border-radius:4px;padding:0 3px;font-weight:800}
+.de{color:var(--rose2);font-weight:800;font-size:.8em;margin-left:4px}
+.ar{display:block;font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;color:var(--rose2);font-weight:700;font-size:15px;margin-top:2px;text-align:left}
+@media(max-width:680px){h1,.hero2 h1{font-size:34px}}
+
+.fw{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;cursor:pointer;box-shadow:0 5px 0 var(--blush);transition:.15s}
+.fw:hover{transform:translateY(-3px)}
+.fw .em{font-size:44px;line-height:1.1}
+.fw .ru{font-size:22px;font-weight:800}.fw .en{color:var(--muted);font-size:13.5px}.fw .acc{margin-top:4px;font-size:13.5px;background:var(--blush);border-radius:10px;padding:3px 6px}
+.fw .acc b{color:var(--rose2)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.sc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;cursor:pointer}
+.sc .em{font-size:40px}.sc .ru{font-weight:800;font-size:19px}.sc .en{color:var(--muted);font-size:13px}
+.vchips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.vtab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 14px;font:800 15px 'Nunito',sans-serif;cursor:pointer}
+.vtab.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.vtb{width:100%;border-collapse:collapse}
+.vtb td{padding:8px 10px;border-bottom:1.5px dashed var(--line)}
+.vtb td:first-child{color:var(--muted);font-weight:700;width:110px}
+.vtb .f{font-size:22px;font-weight:800;cursor:pointer}
+.vtb tr.key td{background:var(--blush)}
+.vtb tr.key .f{color:var(--rose2)}
+.vexs .vx{margin:6px 0;padding:8px 12px;background:var(--lav);border-radius:12px;cursor:pointer}
+.vexs .ruex{font-weight:800;font-size:18px}
+.bld select{border:2px solid var(--rose);border-radius:12px;padding:9px 10px;font:700 15px 'Nunito',sans-serif;background:var(--card);color:var(--ink)}
+.bout{font-size:28px;font-weight:800;color:var(--rose2);margin-top:12px;min-height:44px}
+.rulehead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rulehead .n{font-family:'Montserrat',sans-serif;font-weight:800;font-size:26px;color:var(--rose2)}
+.tipbox{background:var(--card);border-radius:12px;padding:8px 12px;margin:8px 0;border:2px dashed var(--line)}
+.sfx{color:var(--rose2);background:var(--blush);border-radius:4px;padding:0 3px;font-weight:800}
+</style><link rel="stylesheet" href="../themes.css"><script>try{const d=document.documentElement;d.dataset.theme=localStorage.getItem('aw_theme')||'teal'}catch(e){}addEventListener('message',e=>{const m=e.data||{};if(m.theme)document.documentElement.dataset.theme=m.theme})</script></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="sk"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+
+<header><div class="logo">Russian · Lesson 2</div></header>
+<nav id="nav"></nav>
+<div class="bar"><i id="bar" style="width:10%"></i></div>
+
+
+<main>
+<!-- 1 -->
+<section class="step on" id="s1">
+ <div class="card hero2">
+  <div class="photo">
+   <img src="artemiy.jpg" alt="Artemiy">
+   <div class="hb">Урок 2</div>
+  </div>
+  <div>
+   <h1>Приве'т, Awab!</h1>
+   <p style="font-size:21px;margin:0 0 6px"><b>Lesson 2.</b> Where you are from, where you live, languages, and what you love, hate and want.</p>
+   <p class="sub" style="margin:0">We go deeper into the rules for <b>из</b> and <b>в</b>, then we start talking about food, drinks and daily life. English and Arabic hints are everywhere. <b>Tap any Russian card to hear it.</b></p>
+  </div>
+ </div>
+ <h2>Plan</h2>
+ <div class="card">
+  <ul class="tl">
+   <li><i>8</i><b>Откуда? Где?</b> Where are you from, where do you live (ты and вы)</li>
+   <li><i>12</i><b>The rules</b> for из and в: countries and cities, 6 patterns</li>
+   <li><i>6</i><b>Languages</b>: Я говорю' по-…</li>
+   <li><i>12</i><b>Люблю · не люблю · ненавижу · обожаю · хочу</b> with simple food and drinks</li>
+   <li><i>6</i><b>Verbs</b>: я · ты · вы, with examples</li>
+   <li><i>6</i><b>Extra phrases</b></li>
+  </ul>
+ </div>
+ <div class="foot"><span></span><button class="btn" data-go="2">Start →</button></div>
+</section>
+
+<!-- 2 -->
+<section class="step" id="s2">
+ <h2>Откуда? Где? · من أين؟ أين؟</h2>
+ <p class="sub">Two questions you will use every day. <b>Откуда</b> = from where. <b>Где</b> = where.</p>
+ <div class="legend"><span class="tag i">ты · informal</span><span class="tag f">вы · formal</span><span class="tag b">Same for both</span></div>
+ <div id="loc"></div>
+ <div class="note"><b>Remember:</b> the question tells you the answer. «Откуда?» → «Я <b>из</b> …». «Где?» → «Я живу' <b>в</b> …».<span class="ar" dir="rtl" style="display:block">السؤال يحدد الجواب: «Откуда؟» ← «Я из …». «Где؟» ← «Я живу в …».</span></div>
+ <h2 style="margin-top:26px">Question and answer</h2>
+ <div class="quiz" id="qa"></div>
+ <div class="foot"><button class="btn ghost" data-go="1">← Back</button><button class="btn" data-go="3">The rules →</button></div>
+</section>
+
+<!-- 3 -->
+<section class="step" id="s3">
+ <h2>The rules · من / في</h2>
+ <p class="sub">After <b>из</b> and <b>в</b>, the ending of the name changes. Look at the <span class="sfx">highlighted</span> part. There are 6 patterns.</p>
+ <div id="rules"></div>
+ <h2 style="margin-top:26px">Game · Я из …</h2>
+ <div class="quiz" id="g1"></div>
+ <h2 style="margin-top:26px">Game · Я живу' в …</h2>
+ <div class="quiz" id="g2"></div>
+ <div class="foot"><button class="btn ghost" data-go="2">← Back</button><button class="btn" data-go="4">Languages →</button></div>
+</section>
+
+<!-- 4 -->
+<section class="step" id="s4">
+ <h2>Languages · Я говорю' по-…</h2>
+ <p class="sub">«I speak …» = <b>Я говорю' по-…</b>. The language ends in <b>-ски</b>.</p>
+ <div class="legend"><span class="tag i">ты · informal</span><span class="tag f">вы · formal</span><span class="tag b">Same for both</span></div>
+ <div id="sp"></div>
+ <h3 style="margin-top:18px">Languages</h3>
+ <div class="card"><div class="cityrow" id="langs"></div></div>
+ <div class="quiz" id="lg"></div>
+ <div class="foot"><button class="btn ghost" data-go="3">← Back</button><button class="btn" data-go="5">Люблю · хочу →</button></div>
+</section>
+
+<!-- 5 -->
+<section class="step" id="s5">
+ <h2>Люблю · не люблю · обожаю · ненавижу</h2>
+ <p class="sub">From «I hate» to «I adore». All with <b>Я … </b> + a noun or a verb.</p>
+ <div class="scale" id="scale"></div>
+ <div class="legend"><span class="tag i">ты · informal</span><span class="tag f">вы · formal</span><span class="tag b">Same for both</span></div>
+ <div id="lv"></div>
+ <div class="card lav"><h3>Two patterns after «люблю»</h3>
+  <p style="margin:0 0 6px">1 · <b>люблю' + noun</b>: Я люблю' чай. Я люблю' ко'фе.<br>2 · <b>люблю' + verb (infinitive)</b>: Я люблю' пить. Я люблю' чита'ть.<br>3 · both together: <b>Я люблю' пить чай.</b> Я люблю' есть рис.</p>
+  <p class="ar" dir="rtl" style="margin:0">بعد «люблю» نستخدم اسماً (чай) أو فعلاً بصيغة المصدر (пить)، أو الاثنين معاً.</p></div>
+ <h2 style="margin-top:26px">Game · say it stronger</h2>
+ <div class="quiz" id="sg"></div>
+ <div class="foot"><button class="btn ghost" data-go="4">← Back</button><button class="btn" data-go="6">Food and drinks →</button></div>
+</section>
+
+<!-- 6 -->
+<section class="step" id="s6">
+ <h2>Drinks and food · الأشربة والأطعمة</h2>
+ <p class="sub">Simple words you can use right away. Tap a card to hear it. The small line shows the form after «люблю» / «хочу».</p>
+ <div class="note"><b>One small rule:</b> words ending in <b>-а</b> change to <b>-у</b> after «люблю» and «хочу»: вода' → во'<b>ду</b>, ку'рица → ку'рицу, ры'ба → ры'бу. All other words stay the same.<span class="ar" dir="rtl" style="display:block">الكلمات المؤنثة التي تنتهي بـ -а تصبح -у بعد «люблю» و«хочу». أما بقية الكلمات فلا تتغير.</span></div>
+ <h3>Drinks</h3><div class="fgrid" id="drinks"></div>
+ <h3 style="margin-top:20px">Food</h3><div class="fgrid" id="foods"></div>
+ <h2 style="margin-top:26px">Game · what is it?</h2>
+ <div class="quiz" id="fq"></div>
+ <h2 style="margin-top:26px">Game · люблю + noun</h2>
+ <div class="quiz" id="fq2"></div>
+ <div class="foot"><button class="btn ghost" data-go="5">← Back</button><button class="btn" data-go="7">Хочу →</button></div>
+</section>
+
+<!-- 7 -->
+<section class="step" id="s7">
+ <h2>Хочу · أريد</h2>
+ <p class="sub"><b>хочу'</b> works with a noun and with a verb. Two patterns, one idea.</p>
+ <div class="legend"><span class="tag i">ты · informal</span><span class="tag f">вы · formal</span><span class="tag b">Same for both</span></div>
+ <div id="wn"></div>
+ <div class="card peach"><h3>Noun or verb?</h3>
+  <p style="margin:0 0 6px"><b>Я хочу' чай.</b> = I want tea. (хочу + noun)<br><b>Я хочу' пить.</b> = I want to drink = I am thirsty. (хочу + verb)<br><b>Я хочу' пить чай.</b> = I want to drink tea. (хочу + verb + noun)<br><b>Я хочу' есть.</b> = I want to eat = I am hungry.</p>
+  <p class="ar" dir="rtl" style="margin:0">«хочу + اسم» = أريد شيئاً. «хочу + فعل» = أريد أن أفعل. وتستخدم «Я хочу пить / есть» بمعنى عطشان / جائع.</p></div>
+ <h2 style="margin-top:26px">Make your own sentence</h2>
+ <div class="card"><div class="bld nm">
+   <select id="b1"></select><select id="b2"></select><select id="b3"></select><label style="display:flex;gap:6px;align-items:center;font-weight:700"><input type="checkbox" id="b4" style="width:18px;height:18px"> не</label>
+   <button class="spk btn ghost sm" id="b5">🔊</button></div>
+   <div class="bout" id="bo"></div></div>
+ <h2 style="margin-top:26px">Game · люблю or хочу</h2>
+ <div class="quiz" id="wq"></div>
+ <div class="foot"><button class="btn ghost" data-go="6">← Back</button><button class="btn" data-go="8">Verbs →</button></div>
+</section>
+
+<!-- 8 -->
+<section class="step" id="s8">
+ <h2>Verbs · я · ты · вы</h2>
+ <p class="sub">Choose a verb. The three most useful forms (я, ты, вы) are highlighted. Tap a form or an example to hear it.</p>
+ <div class="vchips" id="vchips"></div>
+ <div class="card" id="vcard"></div>
+ <h2 style="margin-top:26px">Game · which form?</h2>
+ <div class="quiz" id="vq"></div>
+ <div class="foot"><button class="btn ghost" data-go="7">← Back</button><button class="btn" data-go="9">Extra phrases →</button></div>
+</section>
+
+<!-- 9 -->
+<section class="step" id="s9">
+ <h2>Extra phrases · عبارات إضافية</h2>
+ <p class="sub">Small phrases that make you sound natural. Tap to hear.</p>
+ <div class="legend"><span class="tag i">ты · informal</span><span class="tag f">вы · formal</span><span class="tag b">Same for both</span></div>
+ <div id="ph"></div>
+ <h2 style="margin-top:26px">Phrase game</h2>
+ <div class="quiz" id="pq"></div>
+ <div class="foot"><button class="btn ghost" data-go="8">← Back</button><button class="btn" data-go="10">Finish →</button></div>
+</section>
+
+<!-- 10 -->
+<section class="step" id="s10">
+ <div class="card hero" style="background:linear-gradient(135deg,var(--mint),var(--lav))">
+  <div><h1>Молоде'ц!</h1><p style="font-size:19px;margin:0"><b>Great job!</b></p></div>
+ </div>
+ <div class="card">
+  <h3>Today you learned</h3>
+  <ul class="ck">
+   <li>Откуда ты / вы? · Где ты живёшь / вы живёте?</li>
+   <li>The 6 patterns for из and в (consonant, -й, -ь, -а, -ия, no change)</li>
+   <li>Я говорю по-… (languages)</li>
+   <li>Люблю · не люблю · очень люблю · обожаю · ненавижу · хочу</li>
+   <li>Drinks and food, and the -а → -у rule</li>
+   <li>Verbs: любить, ненавидеть, обожать, хотеть, пить, есть, говорить, жить (я · ты · вы)</li>
+   <li>Extra phrases: Большое спасибо · Ничего · Конечно · Хорошо · Понятно · Очень вкусно</li>
+  </ul>
+ </div>
+ <div class="card lav">
+  <h3>Homework</h3>
+  <ol class="q">
+   <li>Open the <b>Homework</b> tab and do tasks 7, 8 and 9 (about 10 minutes).</li>
+   <li>Say out loud: Я из Ира'ка. Я живу' в Сау'довской Ара'вии. Я говорю' по-ара'бски.</li>
+   <li>Tell your mom or grandma three things you like: Я люблю' чай. Я о'чень люблю' …</li>
+   <li>Open the <b>Verbs</b> tab and listen to любить and хотеть.</li>
+  </ol>
+ </div>
+ <p style="text-align:center;font-size:28px" class="hand">Спаси'бо! До свида'ния!</p>
+ <div class="foot"><button class="btn ghost" data-go="9">← Back</button><button class="btn" data-go="1">Start again ↺</button></div>
+</section>
+</main>
+
+<script src="../audio_map.js"></script>
+<script>
+(function(){const m=document.querySelector('main');m.innerHTML=m.innerHTML.replace(/(?<=[а-яёА-ЯЁ])'/g,'́')})();
+const S=t=>String(t).replace(/(?<=[а-яёА-ЯЁ])'/g,'́');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>[...new Set(a)];
+const AR={"Where are you from?": "من أين أنت؟", "I am from… (and you?)": "أنا من … وأنت؟", "Where do you live?": "أين تسكن؟", "I live in… (and you?)": "أنا أسكن في … وأنت؟", "Do you speak …?": "هل تتحدث …؟", "Yes, I speak …": "نعم، أتحدث …", "I speak a little Russian": "أتحدث القليل من الروسية", "No, I don't speak …": "لا، لا أتحدث …", "I like (noun)": "أنا أحب (اسم)", "Do you like tea?": "هل تحب الشاي؟", "Yes, I like / No, I do not like": "نعم أحب / لا لا أحب", "I like to drink tea": "أحب شرب الشاي", "I like to read": "أحب القراءة", "I like it very much": "أحبه كثيراً", "I adore": "أعشق", "I hate": "أكره", "I want (noun)": "أريد (اسم)", "I want (verb)": "أريد أن (فعل)", "I want to drink tea": "أريد أن أشرب شاياً", "What do you want?": "ماذا تريد؟", "Do you want tea?": "هل تريد شاياً؟", "He / she wants": "هو / هي يريد", "Thank you very much": "شكراً جزيلاً", "It's nothing / no problem": "لا شيء / لا مشكلة", "Of course": "طبعاً", "OK / good": "حسناً / جيد", "I see / understood": "فهمت", "Very tasty": "لذيذ جداً", "I don't know": "لا أعرف", "Wait, please": "انتظر من فضلك", "Once more, please": "مرة أخرى من فضلك", "Help!": "النجدة / ساعدوني", "Bon appétit": "بالهناء والشفاء", "Sorry": "آسف"};
+const VERBS=[{"inf": "жить", "en": "to live", "ar": "يعيش / يسكن", "g": "-ить / -ёшь", "f": ["живу'", "живёшь", "живёт", "живём", "живёте", "живу'т"], "ex": [["Я живу' в Сау'довской Ара'вии.", "I live in Saudi Arabia.", "أنا أسكن في المملكة العربية السعودية."], ["Где ты живёшь?", "Where do you live? (friend)", "أين تسكن؟ (لصديق)"], ["Где вы живёте?", "Where do you live? (polite)", "أين تسكن؟ (بأدب)"]], "n": "Stress jumps: живу́, but живёшь (ё is always stressed)."}, {"inf": "работать", "en": "to work", "ar": "يعمل", "g": "-ать (regular)", "f": ["рабо'таю", "рабо'таешь", "рабо'тает", "рабо'таем", "рабо'таете", "рабо'тают"], "ex": [["Я рабо'таю в больни'це.", "I work in a hospital.", "أنا أعمل في مستشفى."], ["Где ты рабо'таешь?", "Where do you work? (friend)", "أين تعمل؟ (لصديق)"], ["Где вы рабо'таете?", "Where do you work? (polite)", "أين تعمل؟ (بأدب)"]], "n": "The model verb: drop -ть, add -ю, -ешь, -ет, -ем, -ете, -ют."}, {"inf": "говорить", "en": "to speak, to say", "ar": "يتحدث", "g": "-ить (я говорю', они говоря'т)", "f": ["говорю'", "говори'шь", "говори'т", "говори'м", "говори'те", "говоря'т"], "ex": [["Я говорю' по-англи'йски.", "I speak English.", "أتحدث الإنجليزية."], ["Ты говори'шь по-ру'сски?", "Do you speak Russian? (friend)", "هل تتحدث الروسية؟ (لصديق)"], ["Вы говори'те по-ара'бски?", "Do you speak Arabic? (polite)", "هل تتحدث العربية؟ (بأدب)"]], "n": "Second group: -ю/-у, -ишь, -ит, -им, -ите, -ат/-ят."}, {"inf": "любить", "en": "to love, to like", "ar": "يحب", "g": "-ить (л appears: люблю')", "f": ["люблю'", "лю'бишь", "лю'бит", "лю'бим", "лю'бите", "лю'бят"], "ex": [["Я люблю' чай.", "I like tea.", "أنا أحب الشاي."], ["Ты лю'бишь ко'фе?", "Do you like coffee? (friend)", "هل تحب القهوة؟ (لصديق)"], ["Вы лю'бите чита'ть?", "Do you like to read? (polite)", "هل تحب القراءة؟ (بأدب)"]], "n": "In the я-form an extra «л» appears: люблю́. After «люблю» use a noun (чай) or a verb (пить)."}, {"inf": "ненавидеть", "en": "to hate", "ar": "يكره", "g": "-еть (я ненави'жу)", "f": ["ненави'жу", "ненави'дишь", "ненави'дит", "ненави'дим", "ненави'дите", "ненави'дят"], "ex": [["Я ненави'жу ко'фе.", "I hate coffee.", "أنا أكره القهوة."], ["Ты ненави'дишь суп?", "Do you hate soup? (friend)", "هل تكره الشوربة؟ (لصديق)"], ["Вы ненави'дите чита'ть?", "Do you hate reading? (polite)", "هل تكره القراءة؟ (بأدب)"]], "n": "д changes to ж in the я-form: ненави́жу. Strong word: use it for fun."}, {"inf": "обожать", "en": "to adore", "ar": "يعشق", "g": "-ать (regular)", "f": ["обожа'ю", "обожа'ешь", "обожа'ет", "обожа'ем", "обожа'ете", "обожа'ют"], "ex": [["Я обожа'ю чай.", "I adore tea.", "أنا أعشق الشاي."], ["Ты обожа'ешь ко'фе?", "Do you adore coffee? (friend)", "هل تعشق القهوة؟ (لصديق)"], ["Вы обожа'ете чита'ть?", "Do you adore reading? (polite)", "هل تعشق القراءة؟ (بأدب)"]], "n": "Same pattern as работать. Stronger than «люблю»."}, {"inf": "хотеть", "en": "to want", "ar": "يريد", "g": "mixed (я хочу', мы хоти'м)", "f": ["хочу'", "хо'чешь", "хо'чет", "хоти'м", "хоти'те", "хотя'т"], "ex": [["Я хочу' пить.", "I want to drink. (I am thirsty)", "أريد أن أشرب. (أنا عطشان)"], ["Что ты хо'чешь?", "What do you want? (friend)", "ماذا تريد؟ (لصديق)"], ["Вы хоти'те есть?", "Do you want to eat? (polite)", "هل تريد أن تأكل؟ (بأدب)"]], "n": "Irregular: the singular is like group 1, the plural like group 2. «Хочу» + noun (чай) or + verb (пить)."}, {"inf": "пить", "en": "to drink", "ar": "يشرب", "g": "irregular (пью', пьёшь)", "f": ["пью'", "пьёшь", "пьёт", "пьём", "пьёте", "пью'т"], "ex": [["Я пью' чай.", "I drink tea.", "أنا أشرب الشاي."], ["Ты пьёшь ко'фе?", "Do you drink coffee? (friend)", "هل تشرب القهوة؟ (لصديق)"], ["Вы пьёте во'ду?", "Do you drink water? (polite)", "هل تشرب الماء؟ (بأدب)"]], "n": "The stem changes to пь- (пью́, пьёшь). The infinitive is пить."}, {"inf": "есть", "en": "to eat", "ar": "يأكل", "g": "irregular (ем, ешь)", "f": ["ем", "ешь", "ест", "еди'м", "еди'те", "едя'т"], "ex": [["Я ем рис.", "I eat rice.", "أنا آكل الأرز."], ["Ты ешь суп?", "Do you eat soup? (friend)", "هل تأكل الشوربة؟ (لصديق)"], ["Вы еди'те мя'со?", "Do you eat meat? (polite)", "هل تأكل اللحم؟ (بأدب)"]], "n": "Irregular. Careful: «есть» also means «there is» (У меня́ есть … = I have …). Here it is the verb «to eat»."}];
+const RULES=[{"id": "c", "title": "Ends in a consonant", "ar": "ينتهي بحرف ساكن", "rule": "из + <b>-а</b> &nbsp;·&nbsp; в + <b>-е</b>", "tip": "Just add one letter. Ира́к → из Ира́к<b>а</b>, в Ира́к<b>е</b>.", "tipar": "أضف حرفاً واحداً: «а» بعد «из» و«е» بعد «в».", "cls": "", "ex": [["Ира'к", "из Ира'ка", "в Ира'ке", "Iraq"], ["Багда'д", "из Багда'да", "в Багда'де", "Baghdad"], ["Каи'р", "из Каи'ра", "в Каи'ре", "Cairo"], ["Пари'ж", "из Пари'жа", "в Пари'же", "Paris"], ["Берли'н", "из Берли'на", "в Берли'не", "Berlin"], ["Ло'ндон", "из Ло'ндона", "в Ло'ндоне", "London"], ["Стамбу'л", "из Стамбу'ла", "в Стамбу'ле", "Istanbul"], ["Нью-Йо'рк", "из Нью-Йо'рка", "в Нью-Йо'рке", "New York"], ["Еги'пет", "из Еги'пта", "в Еги'пте", "Egypt (the «е» drops)"]]}, {"id": "j", "title": "Ends in -й", "ar": "ينتهي بـ -й", "rule": "из: -й → <b>-я</b> &nbsp;·&nbsp; в: -й → <b>-е</b>", "tip": "The «й» changes. Дуба́й → из Дуба́<b>я</b>, в Дуба́<b>е</b>.", "tipar": "يتغير حرف «й»: الصيغة «я» مع из و«е» مع в.", "cls": "lav", "ex": [["Дуба'й", "из Дуба'я", "в Дуба'е", "Dubai"], ["Кита'й", "из Кита'я", "в Кита'е", "China"]]}, {"id": "soft", "title": "Ends in a soft sign -ь", "ar": "ينتهي بحرف -ь", "rule": "-ь → <b>-и</b> (for из and for в)", "tip": "Most names with «ь» are feminine: Каза́нь → из Каза́н<b>и</b>, в Каза́н<b>и</b>.", "tipar": "معظم الأسماء التي تنتهي بـ «ь» مؤنثة: النهاية «и» مع из ومع в.", "cls": "mint", "ex": [["Каза'нь", "из Казани'", "в Казани'", "Kazan"]]}, {"id": "a", "title": "Ends in -а", "ar": "ينتهي بـ -а", "rule": "из: -а → <b>-ы</b> &nbsp;·&nbsp; в: -а → <b>-е</b>", "tip": "Москва́ → из Москв<b>ы</b>, в Москв<b>е</b>. After к, г, х, ж, ш, ч, щ we write <b>и</b>, not ы: Ме́кка → из Ме́кк<b>и</b>.", "tipar": "بعد الحروف к، г، х، ж، ш، ч، щ نكتب «и» بدل «ы».", "cls": "peach", "ex": [["Ме'кка", "из Ме'кки", "в Ме'кке", "Mecca"], ["Меди'на", "из Меди'ны", "в Меди'не", "Medina"], ["Дже'дда", "из Дже'дды", "в Дже'дде", "Jeddah"], ["Москва'", "из Москвы'", "в Москве'", "Moscow"], ["Пра'га", "из Пра'ги", "в Пра'ге", "Prague"], ["Вена'", "из Вены'", "в Вене'", "Vienna"], ["Украи'на", "из Украи'ны", "в Украи'не", "Ukraine"], ["Кана'да", "из Кана'ды", "в Кана'де", "Canada"], ["По'льша", "из По'льши", "в По'льше", "Poland"]]}, {"id": "iya", "title": "Ends in -ия", "ar": "ينتهي بـ -ия", "rule": "-ия → <b>-ии</b> (for из and for в)", "tip": "The same ending for both. Росси́я → из Росси́<b>и</b>, в Росси́<b>и</b>. The adjective changes too: Сау́довская → Сау́довск<b>ой</b>.", "tipar": "النهاية نفسها مع من وفي. والصفة تتغير أيضاً: Саудовская ← Саудовской.", "cls": "lav", "ex": [["Сау'довская Ара'вия", "из Сау'довской Ара'вии", "в Сау'довской Ара'вии", "Saudi Arabia"], ["Росси'я", "из Росси'и", "в Росси'и", "Russia"], ["Ту'рция", "из Ту'рции", "в Ту'рции", "Turkey"], ["Си'рия", "из Си'рии", "в Си'рии", "Syria"], ["Иорда'ния", "из Иорда'нии", "в Иорда'нии", "Jordan"], ["Герма'ния", "из Герма'нии", "в Герма'нии", "Germany"], ["И'ндия", "из И'ндии", "в И'ндии", "India"], ["Мала'йзия", "из Мала'йзии", "в Мала'йзии", "Malaysia"]]}, {"id": "fixed", "title": "Ends in -о, -и, -у and short names: no change", "ar": "لا تتغير", "rule": "the name <b>stays the same</b>", "tip": "Names ending in -о, -и, -у and abbreviations never change: из То́кио, в То́кио.", "tipar": "الأسماء التي تنتهي بـ -о و-и و-у والاختصارات لا تتغير أبداً.", "cls": "mint", "ex": [["То'кио", "из То'кио", "в То'кио", "Tokyo"], ["Ри'о-де-Жане'йро", "из Ри'о-де-Жане'йро", "в Ри'о-де-Жане'йро", "Rio de Janeiro"], ["Ме'хико", "из Ме'хико", "в Ме'хико", "Mexico City"], ["О'сло", "из О'сло", "в О'сло", "Oslo"], ["Баку'", "из Баку'", "в Баку'", "Baku"], ["Де'ли", "из Де'ли", "в Де'ли", "Delhi"], ["США", "из США", "в США", "USA"], ["ОАЭ", "из ОАЭ", "в ОАЭ", "UAE"]]}, {"id": "na", "title": "A few places use «на» instead of «в»", "ar": "بعض الأماكن تستخدم «на»", "rule": "на + <b>-ах</b> / <b>-ях</b> (plural)", "tip": "Islands and some plural names: на Филиппи́нах (in the Philippines). Just learn it as it is.", "tipar": "الجزر وبعض الأسماء الجمع: на Филиппинах. احفظها كما هي.", "cls": "peach", "ex": [["Филиппи'ны", "из Филиппи'н", "на Филиппи'нах", "Philippines"]]}];
+const LANG=[["ара'бски", "a-RAP-skee", "Arabic", "العربية"], ["англи'йски", "an-GLEE-skee", "English", "الإنجليزية"], ["ру'сски", "ROO-skee", "Russian", "الروسية"], ["ку'рдски", "KOORT-skee", "Kurdish", "الكردية"], ["пе'рсидски", "per-SEED-skee", "Persian (Farsi)", "الفارسية"], ["ту'рецки", "TOO-ryets-kee", "Turkish", "التركية"], ["францу'зски", "fran-TSOOZ-skee", "French", "الفرنسية"], ["неме'цки", "nye-MYET-skee", "German", "الألمانية"], ["испа'нски", "ees-PAN-skee", "Spanish", "الإسبانية"], ["кита'йски", "kee-TAI-skee", "Chinese", "الصينية"]];
+const FOOD=[["🍵", "чай", "чай", "tea", "شاي"], ["☕", "ко'фе", "ко'фе", "coffee", "قهوة"], ["💧", "вода'", "во'ду", "water", "ماء"], ["🥛", "молоко'", "молоко'", "milk", "حليب"], ["🧃", "сок", "сок", "juice", "عصير"], ["🥤", "лимона'д", "лимона'д", "lemonade", "ليموناضة"], ["🍞", "хлеб", "хлеб", "bread", "خبز"], ["🍚", "рис", "рис", "rice", "أرز"], ["🍲", "суп", "суп", "soup", "شوربة"], ["🥩", "мя'со", "мя'со", "meat", "لحم"], ["🍗", "ку'рица", "ку'рицу", "chicken", "دجاج"], ["🐟", "ры'ба", "ры'бу", "fish", "سمك"], ["🍎", "я'блоко", "я'блоко", "apple", "تفاحة"], ["🧀", "сыр", "сыр", "cheese", "جبن"]];
+const INF=[["пить", "drink", "يشرب"], ["есть", "eat", "يأكل"], ["чита'ть", "read", "يقرأ"], ["спать", "sleep", "ينام"], ["рабо'тать", "work", "يعمل"]];
+const PHR=[["Thank you very much", ["Большо'е спаси'бо!", "bal-SHO-ye spa-SEE-ba"]], ["It's nothing / no problem", ["Ничего'.", "nee-chee-VO"]], ["Of course", ["Коне'чно!", "ka-NYESH-na"]], ["OK / good", ["Хорошо'.", "kha-ra-SHO"]], ["I see / understood", ["Поня'тно.", "pa-NYAT-na"]], ["Very tasty", ["О'чень вку'сно!", "O-chen VKOOS-na"]], ["Bon appétit", ["Прия'тного аппети'та!", "pree-YAT-na-va a-pe-TEE-ta"]], ["I don't know", ["Я не зна'ю.", "ya nye ZNA-yu"]], ["Wait, please", ["Подожди'те, пожа'луйста.", "pa-dazh-DEE-tye, pa-ZHAL-sta"]], ["Once more, please", ["Ещё раз, пожа'луйста.", "ye-SHCHO RAS, pa-ZHAL-sta"]], ["Help!", ["Помоги'те!", "pa-ma-GEE-tye"]], ["Sorry", ["Извини'.", "eez-vee-NEE"], ["Извини'те.", "eez-vee-NEE-tye"]]];
+
+/* audio */
+const AUD=window.AUDIO||{};let _au;
+const norm=t=>t.replace(/́/g,'').replace(/[·…]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+function say(t){const f=AUD[norm(t)];if(f){try{_au&&_au.pause()}catch(e){}_au=new Audio('../audio/'+f+'.mp3');_au.play().catch(()=>{});return}
+ try{const u=new SpeechSynthesisUtterance(t.replace(/́/g,'').replace(/…/g,''));u.lang='ru-RU';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('click',e=>{const t=e.target;let el,txt;
+ if(el=t.closest('.bub'))txt=el.querySelector('.ru')?.textContent;
+ else if(el=t.closest('.fw'))txt=el.querySelector('.ru')?.textContent;
+ else if(el=t.closest('.sc'))txt=el.querySelector('.ru')?.textContent;
+ else if(el=t.closest('.city'))txt=el.querySelector('b')?.textContent;
+ else if(el=t.closest('.vtb .f'))txt=el.textContent;
+ else if(el=t.closest('.vx'))txt=el.querySelector('.ruex')?.textContent;
+ if(txt)say(txt)});
+
+/* quiz factory */
+function Quiz(el,items,n,make){
+ let qs,i,sc,done;
+ function start(){qs=shuffle(items).slice(0,n);i=0;sc=0;show()}
+ function show(){
+  if(i>=qs.length){el.innerHTML=`<div class="res"><big>${sc} / ${qs.length}</big>${sc>=qs.length-1?'Excellent!':sc>=qs.length/2?'Good!':'Try again, you can do it!'}<br><br><button class="btn" id="again">Again</button></div>`;el.querySelector('#again').onclick=start;return}
+  const q=make(qs[i]),opts=shuffle([q.ok,...q.bad]);done=false;
+  el.innerHTML=`<div class="qn">${i+1} / ${qs.length}</div>${q.p}<div class="qo">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div>`;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   if(done)return;done=true;const ok=opts[+b.dataset.k]===q.ok;
+   if(ok){b.classList.add('ok');sc++}else{b.classList.add('no');el.querySelectorAll('.opt').forEach(x=>{if(opts[+x.dataset.k]===q.ok)x.classList.add('ok')})}
+   setTimeout(()=>{i++;show()},1200)});
+ }
+ start();
+}
+const bub=(c,x)=>`<div class="bub ${c}"><div class="ru">${S(x[0])}</div><div class="ph">${x[1]}</div></div>`;
+const rowsHtml=R=>R.map(r=>`<div class="gr"><div class="gl">${r[0]}${AR[r[0]]?`<span class="ar" dir="rtl">${AR[r[0]]}</span>`:''}</div>${r.length==2?bub('b',r[1]):bub('i',r[1])+bub('f',r[2])}</div>`).join('');
+
+/* step 2 */
+loc.innerHTML=rowsHtml([
+['Where are you from?',["Ты отку'да?",'ty at-KOO-da'],["Вы отку'да?",'vy at-KOO-da']],
+['I am from… (and you?)',["Я из Ира'ка. А ты?",'ya eez ee-RA-ka a TY'],["Я из Ира'ка. А вы?",'ya eez ee-RA-ka a VY']],
+['Where do you live?',["Где ты живёшь?",'gdye ty zhee-VYOSH'],["Где вы живёте?",'gdye vy zhee-VYO-tye']],
+['I live in… (and you?)',["Я живу' в Сау'довской Ара'вии. А ты?",'ya zhee-VOO f SA-ood-skoy a-RA-vee-ee a TY'],["Я живу' в Сау'довской Ара'вии. А вы?",'ya zhee-VOO f SA-ood-skoy a-RA-vee-ee a VY']]
+]);
+const QA=[["Ты отку'да?","Я из Ира'ка.",["Я живу' в Ира'ке.","Меня' зову'т Ира'к."]],["Где ты живёшь?","Я живу' в Сау'довской Ара'вии.",["Я из Сау'довской Ара'вии.","Да, я живу'."]],["Вы отку'да?","Я из Каи'ра. А вы?",["Я живу' в Каи'ре. А вы?","Я в Каи'ре."]],["Где вы живёте?","Я живу' в Дуба'е. А вы?",["Я из Дуба'я. А вы?","Я живёшь в Дуба'е."]],["Ты отку'да?","Я из Берли'на. А ты?",["Я в Берли'не. А ты?","Я из Берли'не. А ты?"]],["Где ты живёшь?","Я живу' в Москве'.",["Я из Москве'.","Я живу' в Москва'."]]];
+Quiz(qa,QA,6,c=>({p:`<div class="bigq w" style="font-size:30px">${S(c[0])}</div><div class="q2">Choose the answer:</div>`,ok:S(c[1]),bad:c[2].map(S)}));
+
+/* step 3: rules */
+const wd=(nom,form)=>{const a=nom.split(' ');return form.split(' ').map((w,i)=>{const n=a[i]||'';let k=0;while(k<w.length&&k<n.length&&w[k]==n[k])k++;return S(w.slice(0,k))+(w.length>k?`<span class="sfx">${S(w.slice(k))}</span>`:'')}).join(' ')};
+const strip=f=>f.replace(/^(из|в|во|на) /,'');
+rules.innerHTML=RULES.map((g,i)=>`<div class="card ${g.cls}"><div class="rulehead"><span class="n">${i+1}</span><h3 style="margin:0">${g.title}</h3><span class="ar" dir="rtl" style="display:inline">${g.ar}</span></div><p style="margin:6px 0;font-size:19px">${g.rule}</p><div class="tipbox"><div>${S(g.tip)}</div><div class="ar" dir="rtl">${g.tipar}</div></div><div class="cityrow">${g.ex.map(c=>`<div class="city"><b>${S(c[0])}</b><small>${c[3]}</small><small>из: ${wd(c[0],strip(c[1]))}</small><small>в: ${wd(c[0],strip(c[2]))}</small></div>`).join('')}</div></div>`).join('');
+const ALLR=RULES.flatMap(g=>g.ex.map(c=>({nom:c[0],from:c[1],in:c[2],en:c[3],id:g.id})));
+const frm=(c,pre)=>pre=='из'?c.from:c.in;
+function mk(pre){return c=>{const ok=frm(c,pre);const nomF=pre+' '+c.nom;const other=(pre=='из'?c.in:c.from);const o2=other.replace(/^(из|в|во|на) /,'');
+ let bad=uniq([nomF,pre+' '+strip(other),(pre=='из'?'в ':'из ')+strip(ok)]).filter(x=>x!==ok);bad=shuffle(bad).slice(0,2);
+ return {p:`<div class="bigq w" style="font-size:32px">Я ${pre=='из'?'из':'живу\' в'} … <span style="color:var(--rose2)">${S(c.nom)}</span></div><div class="q2">${c.en}. Choose the correct form:</div>`,ok:S(ok),bad:bad.map(S)}}}
+Quiz(g1,ALLR.filter(c=>c.id!='na'&&c.from!=('из '+c.nom)),8,mk('из'));
+Quiz(g2,ALLR.filter(c=>c.id!='na'&&c.in!=('в '+c.nom)),8,mk('в'));
+
+/* step 4: languages */
+sp.innerHTML=rowsHtml([
+['Do you speak …?',["Ты говори'шь по-ара'бски?",'ty ga-va-REESH pa-a-RAP-skee'],["Вы говори'те по-ара'бски?",'vy ga-va-REE-tye pa-a-RAP-skee']],
+['Yes, I speak …',["Да, я говорю' по-англи'йски.",'da, ya ga-va-RYU pa-an-GLEE-skee']],
+['I speak a little Russian',["Я немно'го говорю' по-ру'сски.",'ya nye-MNO-ga ga-va-RYU pa-ROO-skee']],
+["No, I don't speak …",["Нет, я не говорю' по-неме'цки.",'nyet, ya nye ga-va-RYU pa-nye-MYET-skee']]
+]);
+langs.innerHTML=LANG.map(l=>`<div class="city"><b>по-${S(l[0])}</b><small>${l[1]}</small><small>${l[2]}</small><small class="ar" dir="rtl" style="display:block">${l[3]}</small></div>`).join('');
+Quiz(lg,LANG,6,l=>({p:`<div class="bigq w" style="font-size:30px">I speak ${l[2]}</div><div class="q2">How do you say it?</div>`,ok:S("Я говорю' по-"+l[0]),bad:shuffle(LANG.filter(x=>x!==l)).slice(0,2).map(x=>S("Я говорю' по-"+x[0]))}));
+
+/* step 5: love / hate */
+const SC=[['😡',"Я ненави'жу","I hate"],['😕',"Я не люблю'","I do not like"],['🙂',"Я люблю'","I like"],['😊',"Я о'чень люблю'","I like it very much"],['🥰',"Я обожа'ю","I adore"]];
+scale.innerHTML=SC.map(x=>`<div class="sc"><div class="em">${x[0]}</div><div class="ru">${S(x[1])}</div><div class="en">${x[2]}</div></div>`).join('');
+lv.innerHTML=rowsHtml([
+['I like (noun)',["Я люблю' чай.",'ya lyoob-LYOO CHAI']],
+['Do you like tea?',["Ты лю'бишь чай?",'ty LYOO-beesh CHAI'],["Вы лю'бите чай?",'vy LYOO-bee-tye CHAI']],
+['Yes, I like / No, I do not like',["Да, люблю'. / Нет, не люблю'.",'da, lyoob-LYOO / nyet, nye lyoob-LYOO']],
+['I like to drink tea',["Я люблю' пить чай.",'ya lyoob-LYOO PEET CHAI']],
+['I like to read',["Я люблю' чита'ть.",'ya lyoob-LYOO chee-TAT']],
+['I like it very much',["Я о'чень люблю' ко'фе.",'ya O-chen lyoob-LYOO KO-fye']],
+['I adore',["Я обожа'ю ко'фе.",'ya a-ba-ZHA-yu KO-fye']],
+['I hate',["Я ненави'жу суп.",'ya nye-na-VEE-zhoo SOOP']]
+]);
+const DEG=[["Я ненави'жу","I hate"],["Я не люблю'","I do not like"],["Я люблю'","I like"],["Я о'чень люблю'","I like it very much"],["Я обожа'ю","I adore"]];
+Quiz(sg,DEG,5,d=>({p:`<div class="bigq w" style="font-size:30px">${d[1]} tea</div><div class="q2">Choose the Russian sentence:</div>`,ok:S(d[0]+' чай.'),bad:shuffle(DEG.filter(x=>x!==d)).slice(0,2).map(x=>S(x[0]+' чай.'))}));
+
+/* step 6: food */
+const card=f=>`<div class="fw"><div class="em">${f[0]}</div><div class="ru">${S(f[1])}</div><div class="en">${f[3]} · <span dir="rtl">${f[4]}</span></div><div class="acc">${S("люблю' / хочу'")} <b>${S(f[2])}</b></div></div>`;
+drinks.innerHTML=FOOD.slice(0,6).map(card).join('');
+foods.innerHTML=FOOD.slice(6).map(card).join('');
+Quiz(fq,FOOD,8,f=>({p:`<div class="bigq" style="font-size:80px;text-align:center">${f[0]}</div><div class="q2">What is it in Russian?</div>`,ok:S(f[1]),bad:shuffle(FOOD.filter(x=>x!==f)).slice(0,2).map(x=>S(x[1]))}));
+const FA=FOOD.filter(f=>f[1]!=f[2]||f[1].endsWith('а')||f[1].endsWith("а'"));
+Quiz(fq2,FOOD,8,f=>{const ok=S('Я люблю\' '+f[2]+'.');const bad=uniq([S('Я люблю\' '+f[1]+'.'),S('Я люблю\' '+f[1].replace(/а'?$/,'ы')+'.'),S('Я люблю\' '+f[1].replace(/а'?$/,'е')+'.'),S('Я люблю\' '+f[1]+'у.'),S('Я люблю\' '+f[1]+'а.')]).filter(x=>x!==ok);return {p:`<div class="bigq" style="font-size:60px;text-align:center">${f[0]}</div><div class="q2">${f[3]}. Choose the correct sentence:</div>`,ok:ok,bad:shuffle(bad).slice(0,2)}});
+
+/* step 7: want */
+wn.innerHTML=rowsHtml([
+['I want (noun)',["Я хочу' чай.",'ya kha-CHOO CHAI']],
+['I want (verb)',["Я хочу' пить. · Я хочу' есть.",'ya kha-CHOO PEET · ya kha-CHOO YEST']],
+['I want to drink tea',["Я хочу' пить чай.",'ya kha-CHOO PEET CHAI']],
+['What do you want?',["Что ты хо'чешь?",'shto ty KHO-chesh'],["Что вы хоти'те?",'shto vy kha-TEE-tye']],
+['Do you want tea?',["Ты хо'чешь чай?",'ty KHO-chesh CHAI'],["Вы хоти'те чай?",'vy kha-TEE-tye CHAI']],
+['He / she wants',["Он хо'чет пить. · Она' хо'чет есть.",'on KHO-chet PEET · a-NA KHO-chet YEST']]
+]);
+const PRN=[['я',0],['ты',1],['он',2],['она',2],['мы',3],['вы',4],['они',5]];
+const VB=['любить','хотеть','ненавидеть','обожать'].map(i=>VERBS.find(v=>v.inf==i));
+b1.innerHTML=PRN.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+b2.innerHTML=VB.map((v,i)=>`<option value="${i}">${v.inf}</option>`).join('');
+const OBJ=[...FOOD.map(f=>[S(f[2]),f[3]]),...INF.map(f=>[S(f[0]),'to '+f[1]]),['пить чай','to drink tea'],['есть рис','to eat rice'],['пить во\'ду','to drink water']].map(o=>[S(o[0]).replace(/'/g,'́'),o[1]]);
+b3.innerHTML=OBJ.map((o,i)=>`<option value="${i}">${o[0]} · ${o[1]}</option>`).join('');
+b3.value=0;b1.value=0;b2.value=0;
+function upd(){const p=PRN[+b1.value],v=VB[+b2.value],o=OBJ[+b3.value];const neg=b4.checked;const form=S(v.f[p[1]]);const s=(p[0][0].toUpperCase()+p[0].slice(1))+' '+(neg?'не ':'')+form+' '+o[0]+'.';bo.textContent=s;window._bs=s}
+[b1,b2,b3,b4].forEach(e=>e.onchange=upd);upd();b5.onclick=()=>say(window._bs||'');
+const WQ=[["I want tea.","Я хочу' чай.",["Я люблю' чай.","Я хочу' пить."]],["I am thirsty.","Я хочу' пить.",["Я хочу' чай.","Я люблю' пить."]],["I am hungry.","Я хочу' есть.",["Я хочу' рис.","Я ем есть."]],["I like to read.","Я люблю' чита'ть.",["Я хочу' чита'ть.","Я люблю' чита'ю."]],["I want to drink water.","Я хочу' пить во'ду.",["Я хочу' во'да.","Я люблю' пить во'ду."]],["I adore coffee.","Я обожа'ю ко'фе.",["Я хочу' ко'фе.","Я ненави'жу ко'фе."]],["Do you want tea? (polite)","Вы хоти'те чай?",["Ты хо'чешь чай?","Вы хо'чет чай?"]],["Do you like soup? (friend)","Ты лю'бишь суп?",["Ты лю'бите суп?","Ты хо'чешь суп?"]]];
+Quiz(wq,WQ,8,c=>({p:`<div class="bigq w" style="font-size:30px">${c[0]}</div><div class="q2">Choose the Russian sentence:</div>`,ok:S(c[1]),bad:c[2].map(S)}));
+
+/* step 8: verbs */
+const PR=[['я','I',1],['ты','you (friend)',1],['он / она','he / she',0],['мы','we',0],['вы','you (polite / plural)',1],['они','they',0]];
+vchips.innerHTML=VERBS.map((v,i)=>`<button class="vtab ${i?'':'on'}" data-i="${i}">${S(v.inf)}</button>`).join('');
+function drawV(i){const v=VERBS[i];vcard.innerHTML=`<h3 style="margin:0 0 2px;font-size:26px">${S(v.inf)}</h3><div class="sub" style="margin:0 0 10px">${v.en} · <span class="ar" dir="rtl" style="display:inline">${v.ar}</span> · <i>${v.g}</i></div><table class="vtb">${PR.map((p,k)=>`<tr class="${p[2]?'key':''}"><td>${p[0]}<small style="display:block;font-weight:600">${p[1]}</small></td><td class="f">${S(v.f[k])}</td></tr>`).join('')}</table><div class="vexs" style="margin-top:12px">${v.ex.map(x=>`<div class="vx"><div class="ruex">${S(x[0])}</div><div>${x[1]}</div><div class="ar" dir="rtl">${x[2]}</div></div>`).join('')}</div><p class="sub" style="margin:10px 0 0">${S(v.n)}</p>`}
+vchips.onclick=e=>{const b=e.target.closest('.vtab');if(!b)return;vchips.querySelectorAll('.vtab').forEach(x=>x.classList.toggle('on',x===b));drawV(+b.dataset.i)};drawV(0);
+const VQ=VERBS.flatMap(v=>[0,1,4].map(k=>({v,k})));
+Quiz(vq,VQ,8,c=>({p:`<div class="bigq w" style="font-size:32px">${PR[c.k][0]} · ${S(c.v.inf)}</div><div class="q2">${c.v.en}. Choose the form:</div>`,ok:S(c.v.f[c.k]),bad:shuffle(uniq(c.v.f.filter((x,i)=>i!=c.k&&x!=c.v.f[c.k]))).slice(0,2).map(S)}));
+
+/* step 9: phrases */
+ph.innerHTML=rowsHtml(PHR.map(r=>[r[0],...r.slice(1)]));
+const PQ=PHR.map(r=>[r[1][0],r[0]]);
+Quiz(pq,PQ,8,p=>({p:`<div class="bigq w" style="font-size:30px">${S(p[0])}</div><div class="q2">What does it mean?</div>`,ok:p[1],bad:shuffle(PQ.filter(x=>x[1]!=p[1])).slice(0,2).map(x=>x[1])}));
+
+/* nav */
+const NV=['Welcome','Откуда · Где','The rules','Languages','Люблю · не люблю','Food','Хочу','Verbs','Phrases','Done'];
+nav.innerHTML=NV.map((t,i)=>`<button class="pill ${i?'':'on'}" data-go="${i+1}"><b>${i+1}</b>${t}</button>`).join('');
+function go(n){document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i+1==n));document.querySelectorAll('.pill').forEach((p,i)=>p.classList.toggle('on',i+1==n));bar.style.width=(n/NV.length*100)+'%';window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+</script>
+</body></html>
