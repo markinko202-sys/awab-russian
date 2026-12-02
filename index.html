@@ -281,6 +281,11 @@ header h1{font-size:26px}.lcard .num{font-size:40px}.bigq.big{font-size:56px}.mh
 .hwd summary::-webkit-details-marker{display:none}.hwd summary b{font-size:18px;display:block}.hwd summary small{color:var(--muted);display:block}
 .hwd summary em{font-style:normal;font-weight:800;color:var(--rose2);background:var(--card);border-radius:10px;padding:4px 10px;white-space:nowrap;font-size:13px}
 .hwd>div{padding:0 14px 16px}
+.hwtabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 16px}
+.hwtab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 10px;cursor:pointer;font-family:'Nunito',sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px}
+.hwtab b{font-size:20px}.hwtab small{color:var(--muted);font-weight:700}
+.hwtab i{font-style:normal;font-size:11px;font-weight:900;background:#E5533D;color:#fff;border-radius:8px;padding:2px 7px;vertical-align:middle;margin-left:4px}
+.hwtab.on{border-color:var(--rose);background:var(--blush);box-shadow:0 5px 0 var(--rose)}
 .hwck label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1.5px dashed var(--line);cursor:pointer}
 .hwck input{width:20px;height:20px;margin-top:2px;accent-color:var(--rose)}
 .tier{margin:22px 0 10px;font-size:20px}
@@ -351,7 +356,7 @@ header h1{font-size:26px}.lcard .num{font-size:40px}.bigq.big{font-size:56px}.mh
 <!-- HOMEWORK -->
 <section class="view" id="v-homework">
  <h2>Homework · الواجب</h2>
- <p class="sub">Lesson 2 tasks are first, then revision. Do a few every day: tap a task to open it. After every answer you see a short explanation in English and in Arabic. Press 🔊 to hear the Russian.</p>
+ <p class="sub">Choose a lesson, then tap a task to open it. Do a few every day. After every answer you see a short explanation in English and in Arabic. Press 🔊 to hear the Russian.</p>
  <div id="hwwrap"></div>
 </section>
 
@@ -519,8 +524,13 @@ function HQuiz(el,items,key){
  }
  draw();
 }
-const GR={"n01": "Lesson 2 · new words and constructions · الدرس الثاني", "r1": "Revision · مراجعة", "q1": "Lesson 1 homework · واجب الدرس الأول"};
-hwwrap.innerHTML=HWS.map(h=>{const r=store.get('hw_'+h[0],null);return (GR[h[0]]?`<h3 class="tier">${GR[h[0]]}</h3>`:'')+`<details class="card hwd ${h[3]}"><summary><span><b>${h[1]}</b><small>${h[2]}</small></span><em id="hs_${h[0]}">${r?'✓ '+r.score+' / '+r.total:h[4].length+' questions'}</em></summary><div id="hw_${h[0]}" style="text-align:center"></div></details>`}).join('');
+const GR={"n01": "New words and constructions · الجديد", "r1": "Revision · مراجعة"};
+const LH=[{"id": "l2", "title": "Lesson 2", "ar": "الدرس الثاني", "keys": ["n01", "n02", "n03", "n04", "n05", "n06", "n07", "n08", "n09", "n10", "n11", "n12", "n13", "n14", "n15", "n16", "n17", "n18", "n19", "n20", "n21", "r1", "r2", "r3", "r4", "r5"]}, {"id": "l1", "title": "Lesson 1", "ar": "الدرس الأول", "keys": ["q1", "q2", "q3", "q4", "q5", "q6"]}];
+const hwCard=h=>{const r=store.get('hw_'+h[0],null);return (GR[h[0]]?`<h3 class="tier">${GR[h[0]]}</h3>`:'')+`<details class="card hwd ${h[3]}"><summary><span><b>${h[1].replace(/^Lesson \d · /,'')}</b><small>${h[2]}</small></span><em id="hs_${h[0]}">${r?'✓ '+r.score+' / '+r.total:h[4].length+' questions'}</em></summary><div id="hw_${h[0]}" style="text-align:center"></div></details>`};
+const doneIn=l=>l.keys.filter(k=>store.get('hw_'+k,null)).length;
+hwwrap.innerHTML=`<div class="hwtabs">${LH.map((l,i)=>`<button class="hwtab ${i?'':'on'}" data-l="${l.id}"><b>${l.title}${i?'':' <i>NEW</i>'}</b><span class="ar" dir="rtl">${l.ar}</span><small>${doneIn(l)} / ${l.keys.length} tasks done</small></button>`).join('')}</div>`+
+ LH.map((l,i)=>`<div class="hwpane" id="pane_${l.id}" ${i?'hidden':''}>${(i?'':'<p class="sub">Your latest homework. · آخر واجب</p>')}${l.keys.map(k=>hwCard(HWS.find(h=>h[0]==k))).join('')}</div>`).join('');
+hwwrap.querySelectorAll('.hwtab').forEach(t=>t.onclick=()=>{hwwrap.querySelectorAll('.hwtab').forEach(x=>x.classList.toggle('on',x==t));LH.forEach(l=>document.getElementById('pane_'+l.id).hidden=l.id!=t.dataset.l)});
 HWS.forEach(h=>HQuiz(document.getElementById('hw_'+h[0]),h[4],h[0]));
 
 /* ---------- verbs ---------- */
