@@ -264,7 +264,7 @@ header .logo{font-size:20px;letter-spacing:.08em;text-transform:uppercase;font-w
 <!-- 2 -->
 <section class="step" id="s2">
  <h2>Revision 1 · The alphabet</h2>
- <p class="sub">Do you remember all 33 letters? Look at the letter and pick the right sound. Then match pictures to words.</p>
+ <p class="sub">Do you remember all 33 letters? Look at the letter and pick the right sound.</p>
  <div class="note"><b>Tip:</b> «ы» sounds like a deep «i», «ь» and «ъ» are silent signs. · «ы» صوت عميق، و«ь» و«ъ» علامتان صامتتان.</div>
  <div class="tasks"></div>
  <div class="foot"><button class="btn ghost" data-go="1">← Back</button><button class="btn" data-go="3">Revision 2 →</button></div>
@@ -660,7 +660,7 @@ const gExtra=()=>{const p=pick(PQ);return {p:`<div class="bigq w" style="font-si
 const gExtraRu=()=>{const p=pick(PQ);return {p:`<div class="bigq w" style="font-size:28px">${p[1]}</div><div class="q2">Choose the Russian phrase:</div>`,ok:S(p[0]),bad:sample(PQ,2,p).map(x=>S(x[0]))}};
 
 /* pools, in the order of the pages (so every mix task only uses what was already taught) */
-const POOL=[[gAlpha,gPic],[gSit,gRuEn,gEnRu,gTyVy],[gLoc],[gIz,gV],[gLangForm,gLangSay,gLangAdj],[gVerbPic,gLikeVerb,gForm],[gWordPic,gAcc,gComb],[gQuest,gAns],[gDegFace,gDeg],[gWant,gWantQ],[gExtra,gExtraRu]];
+const POOL=[[gAlpha],[gSit,gRuEn,gEnRu,gTyVy],[gLoc],[gIz,gV],[gLangForm,gLangSay,gLangAdj],[gVerbPic,gLikeVerb,gForm],[gWordPic,gAcc,gComb],[gQuest,gAns],[gDegFace,gDeg],[gWant,gWantQ],[gExtra,gExtraRu]];
 const mixUpTo=k=>POOL.slice(0,k).flat();
 function tasks(step,list){const host=document.querySelector('#s'+step+' .tasks');
  list.forEach((t,i)=>{const d=document.createElement('div');d.innerHTML=`<h2 class="tasktitle">${t[0]}</h2><div class="quiz"></div>`;host.appendChild(d);
@@ -668,7 +668,7 @@ function tasks(step,list){const host=document.querySelector('#s'+step+' .tasks')
 
 /* ---- step 2: alphabet (all 33 letters) ---- */
 (()=>{const host=document.querySelector('#s2 .tasks');const d=document.createElement('div');d.innerHTML=`<h2 class="tasktitle">Task 1 · All 33 letters: which sound?</h2><div class="quiz" id="qall"></div>`;host.appendChild(d);Quiz(d.querySelector('#qall'),L,L.length,mkAlpha)})();
-tasks(2,[['Task 2 · Picture to word',[gPic],12],['Task 3 · Mix: letters and pictures',[gAlpha,gPic],10]]);
+tasks(2,[['Task 2 · Letters again (random order)',[gAlpha],15]]);
 
 /* ---- step 3: phrases ---- */
 tasks(3,[['Task 1 · Situations: how do you say it?',[gSit],10],['Task 2 · From Russian to English',[gRuEn],10],['Task 3 · From English to Russian',[gEnRu],10],['Task 4 · ты or вы?',[gTyVy],8],['Task 5 · Mix: letters, situations, translations',mixUpTo(2),12]]);
