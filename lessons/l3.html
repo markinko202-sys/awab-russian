@@ -270,7 +270,7 @@ header .logo{font-size:20px;letter-spacing:.08em;text-transform:uppercase;font-w
 
 <section class="step" data-t="Alphabet">
  <h2>Revision · The alphabet</h2>
- <p class="sub">All 33 letters once more. Then words with pictures.</p>
+ <p class="sub">All 33 letters once more.</p>
  <div class="tasks"></div>
 </section>
 
@@ -713,8 +713,7 @@ const gFace=()=>{const d=pick(D3.DEG);return {p:`<div class="pic">${dr(face(d[3]
 const ALLF=D3.NEWFOOD.concat(D3.NEWDRINK);
 const gNew=()=>{const w=pick(ALLF);return {p:`<div class="pic">${dr(ICON[w[4]])}</div><div class="q2">${w[2]}. What is it in Russian?</div>`,ok:S(w[0]),bad:shuffle(uniq(ALLF.map(x=>x[0]).filter(x=>x!=w[0]))).slice(0,2).map(S)}};
 
-(()=>{add('Alphabet','Task 1 · All 33 letters: which sound?',L,L.length,mkAlpha)})();
-mix('Alphabet','Task 2 · Picture to word',[gPic],10);
+(()=>{add('Alphabet','All 33 letters: which sound?',L,L.length,mkAlpha)})();
 mix('Lesson 1','Task 1 · Situations: how do you say it?',[gSit],12);
 mix('Lesson 1','Task 2 · What does it mean?',[gRuEn],10);
 mix('Lesson 1','Task 3 · Say it in Russian',[gEnRu],10);
