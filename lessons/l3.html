@@ -237,6 +237,7 @@ header .logo{font-size:20px;letter-spacing:.08em;text-transform:uppercase;font-w
 .exl .vx{margin:6px 0;padding:8px 12px;background:var(--lav);border-radius:12px;cursor:pointer}
 .exl .ruex{font-weight:800;font-size:19px}
 .ar.blk{display:block}
+.vc2 .ru{font-size:19px}
 </style><link rel="stylesheet" href="../themes.css"><script>try{const d=document.documentElement;d.dataset.theme=localStorage.getItem('aw_theme')||'teal'}catch(e){}addEventListener('message',e=>{const m=e.data||{};if(m.theme)document.documentElement.dataset.theme=m.theme})</script></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="sk"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
 
@@ -297,8 +298,11 @@ header .logo{font-size:20px;letter-spacing:.08em;text-transform:uppercase;font-w
  <h2>Revision · The verbs · الأفعال</h2>
  <p class="sub">First test yourself. Then look at the list below and listen.</p>
  <div class="tasks"></div>
- <h2 style="margin-top:28px">The list again</h2>
+ <h2 style="margin-top:28px">The list again · Verbs · الأفعال</h2>
  <div class="vgrid2" id="vgrid"></div>
+ <h2 style="margin-top:28px">The list again · Nouns · الأسماء</h2>
+ <p class="sub">All the words we use with these verbs. Tap a card to hear it. Words ending in <b>-а</b> change to <b>-у</b> after the verb.</p>
+ <div id="nouns"></div>
 </section>
 
 <section class="step" data-t="How much?">
@@ -690,6 +694,8 @@ const vpic=p=>p[0]=='@'?ICON[p.slice(1)]:SCN[p];
 vgrid.innerHTML=D3.VR.map(v=>`<div class="vc2">${dr(vpic(v[4]))}<div class="ru">${S(v[1])}</div><div class="en">${v[2]} · <span dir="rtl">${v[3]}</span></div><div class="en">я ${S(VBY[v[0]]?VBY[v[0]].f[0]:D3.FORMS[v[0]][0])} · ты ${S(VBY[v[0]]?VBY[v[0]].f[1]:D3.FORMS[v[0]][1])}</div></div>`).join('');
 scale.innerHTML=D3.DEG.map(d=>`<div class="sc">${dr(face(d[3]))}<div class="ru">${S(d[0])}</div><div class="en">${d[1]}</div><div class="en" dir="rtl">${d[2]}</div></div>`).join('');
 const card=(pic,ru,en,ar,extra)=>`<div class="fw">${dr(ICON[pic])}<div class="ru">${S(ru)}</div><div class="en">${en} · <span dir="rtl">${ar}</span></div>${extra?`<div class="acc">${extra}</div>`:''}</div>`;
+const NH={'пить':["пить",'to drink'],'есть':["есть",'to eat'],'смотреть':["смотре'ть",'to watch'],'слушать':["слу'шать",'to listen to'],'читать':["чита'ть",'to read']};
+nouns.innerHTML=Object.entries(WORDS).map(([vb,list])=>`<h3 style="margin:18px 0 8px">${S(NH[vb][0])} … · ${NH[vb][1]}</h3><div class="fgrid">${list.map(w=>card(w[4],w[0],w[2],w[3],w[0]!=w[1]?S("люблю'")+' <b>'+S(w[1])+'</b>':'')).join('')}</div>`).join('');
 plur.innerHTML=D3.PLUR.map(w=>card(w[4],w[1],w[2],w[3],'1: '+S(w[0]))).join('');
 mass.innerHTML=D3.MASS.map(w=>card(w[4],w[0],w[2],w[3],w[0]!=w[1]?'-у: <b>'+S(w[1])+'</b>':'')).join('');
 food.innerHTML=D3.NEWFOOD.map(w=>card(w[4],w[0],w[2],w[3],'я ем <b>'+S(w[1])+'</b>')).join('');
