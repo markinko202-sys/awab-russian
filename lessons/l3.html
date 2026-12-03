@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lesson 3 · Awab</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Montserrat:wght@700;800&family=Noto+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7F2;--ink:#4B3A48;--muted:#8D7A89;--rose:#E58FA6;--rose2:#C95F7D;--blush:#FCE4EA;--lav:#EBE3F8;--lav2:#8A74BF;--mint:#DDF2E8;--mint2:#3F8F6D;--peach:#FFE6D2;--peach2:#C97A3F;--line:#EBD9DF;--ok:#DDF2E8;--bad:#FCE0E0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 0,var(--g1) 0,transparent 40%),radial-gradient(circle at 95% 15%,var(--g2) 0,transparent 38%),radial-gradient(circle at 50% 100%,var(--g3) 0,transparent 40%),var(--bg);min-height:100vh;line-height:1.5}
+.hand{font-family:'Caveat','Nunito',cursive}
+header{text-align:center;padding:22px 16px 6px}
+header .logo{font-family:'Caveat',cursive;font-size:30px;color:var(--rose2);font-weight:700}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:var(--navbg);backdrop-filter:blur(8px);border-bottom:2px dashed var(--line)}
+.pill{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;font:700 14px 'Nunito','PingFang SC',sans-serif;cursor:pointer;transition:.15s}
+.pill b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blush);color:var(--rose2);margin-right:6px;font-size:12px}
+.pill:hover{transform:translateY(-2px)}
+.pill.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.pill.on b{background:var(--card);color:var(--rose2)}
+.bar{height:6px;background:var(--line);max-width:760px;margin:12px auto 0;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:16%;background:linear-gradient(90deg,var(--rose),var(--lav2));border-radius:6px;transition:width .4s}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 70px}
+.step{display:none;animation:in .4s}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-family:'Caveat',cursive;font-size:56px;line-height:1.05;margin:6px 0;color:var(--rose2)}
+h2{font-family:'Caveat',cursive;font-size:38px;margin:4px 0 2px;color:var(--ink)}
+h3{margin:0 0 6px;font-size:18px}
+.sub{color:var(--muted);margin:0 0 16px}
+.zh{font-family:'Nunito','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
+.card{background:var(--card);border:2px solid var(--line);border-radius:28px 32px 26px 34px/32px 26px 34px 28px;padding:20px;box-shadow:0 7px 0 var(--blush);margin:0 0 22px}
+.card.lav{background:var(--lav);border-color:var(--bdlav);box-shadow:0 7px 0 var(--shlav)}
+.card.mint{background:var(--mint);border-color:var(--bdmint);box-shadow:0 7px 0 var(--shmint)}
+.card.peach{background:var(--peach);border-color:var(--bdpeach);box-shadow:0 7px 0 var(--shpeach)}
+.hero{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
+.av{width:150px;height:150px;background:var(--blush);border-radius:50% 46% 52% 48%;display:grid;place-items:center}
+.dr svg{display:block;width:100%;height:100%;filter:url(#sk)}
+.av svg{width:110px;height:110px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.mini{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:22px;background:var(--card);border:2px dashed var(--line)}
+.mini .dr{flex:0 0 46px;height:46px}
+.mini span{font-size:14.5px}
+.mini small{display:block;color:var(--muted)}
+ol.q{margin:8px 0 0;padding-left:0;list-style:none;counter-reset:q}
+ol.q li{counter-increment:q;padding:10px 12px 10px 48px;position:relative;background:var(--card);border-radius:18px;margin-bottom:9px;border:2px solid var(--line)}
+ol.q li:before{content:counter(q);position:absolute;left:10px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:800}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tab{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:8px 14px;font:700 14px 'Nunito','PingFang SC',sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.tab small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.tab.on{background:var(--lav);border-color:var(--lav2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.lc{background:var(--card);border:2px solid var(--line);border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:12px 10px 12px;text-align:center;transition:.18s;box-shadow:0 5px 0 var(--blush)}
+.lc:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 9px 0 var(--blush)}
+
+.lc .dr{width:74px;height:74px;margin:0 auto}
+.lc .big{font-family:'Caveat',cursive;font-size:46px;line-height:1;margin:2px 0;color:var(--rose2);font-weight:700}
+.lc .w{font-weight:800;font-size:19px}
+.lc .m{font-size:13px;color:var(--muted)}
+.lc .snd{display:inline-block;margin-top:7px;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:3px 9px;font-size:12.5px;font-weight:700;color:var(--lav2)}
+.btn{border:0;background:var(--rose);color:#fff;border-radius:999px;padding:11px 22px;font:800 15px 'Nunito','PingFang SC',sans-serif;cursor:pointer;box-shadow:0 5px 0 var(--rose2);transition:.12s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--rose2)}
+.btn.ghost{background:var(--card);color:var(--rose2);border:2px solid var(--rose);box-shadow:none}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.tag{padding:5px 14px;border-radius:999px;font-weight:800;font-size:13.5px}
+.tag.i{background:var(--peach);color:var(--peach2)}.tag.f{background:var(--lav);color:var(--lav2)}.tag.b{background:var(--mint);color:var(--mint2)}
+.gr{display:grid;grid-template-columns:130px 1fr 1fr;gap:12px;align-items:stretch;margin-bottom:14px}
+.gl{display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:15px}
+.gl small{color:var(--muted);font-weight:600}
+.bub{border-radius:22px 26px 22px 6px;padding:12px 14px;cursor:pointer;transition:.15s;border:2px solid transparent}
+.bub:hover{transform:translateY(-3px)}
+.bub.i{background:var(--peach);border-color:var(--bdpeach)}
+.bub.f{background:var(--lav);border-color:var(--bdlav)}
+.bub.b{grid-column:span 2;background:var(--mint);border-color:var(--bdmint)}
+.bub .ru{font-size:22px;font-weight:800}
+.bub .ph{font-size:12.5px;color:var(--muted);font-weight:700}
+.bub .tr{font-size:14px}
+.dl{display:flex;flex-direction:column;gap:9px;max-width:620px}
+.dl .b{max-width:78%;padding:10px 14px;border-radius:20px;background:var(--card);border:2px solid var(--line);cursor:pointer}
+.dl .b.me{align-self:flex-end;background:var(--blush);border-color:var(--bdme);border-radius:20px 20px 6px 20px}
+.dl .b:not(.me){border-radius:20px 20px 20px 6px}
+.dl .ru{font-weight:800;font-size:18px}.dl .tr{font-size:13px;color:var(--muted)}
+.dl .who{font-size:11.5px;font-weight:800;color:var(--rose2);text-transform:uppercase;letter-spacing:.06em}
+.nm{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nm input{border:2px solid var(--rose);border-radius:16px;padding:10px 14px;font:700 17px 'Nunito',sans-serif;width:230px;max-width:100%;background:var(--card);color:var(--ink)}
+.nmo{font-size:26px;font-weight:800;margin-top:12px}
+.nmo b{color:var(--rose2)}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rc{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 10px;text-align:center;cursor:pointer;min-height:112px;box-shadow:0 5px 0 var(--lav);transition:.15s}
+.rc:hover{transform:translateY(-3px)}
+.rc .w{font-size:28px;font-weight:800}
+.rc .sp{font-size:13px;color:var(--lav2);font-weight:700;letter-spacing:.12em}
+.rc .mn{display:none;font-size:14px;margin-top:4px}
+.rc.on{background:var(--mint);border-color:var(--bdmint)}
+.rc.on .mn{display:block}
+.quiz{background:var(--card);border:2px dashed var(--rose);border-radius:28px;padding:20px;text-align:center}
+.qn{font-weight:800;color:var(--muted);font-size:13px}
+.bigq{font-family:'Caveat',cursive;font-size:80px;line-height:1;color:var(--rose2);font-weight:700}
+.bigq.w{font-family:'Nunito',sans-serif;font-size:44px;font-weight:800}
+.q2{color:var(--muted);margin-bottom:12px}
+.qo{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px 20px;font:800 17px 'Nunito','PingFang SC',sans-serif;color:var(--ink);cursor:pointer;min-width:90px;transition:.12s}
+.opt:hover{border-color:var(--rose)}
+.opt.ok{background:var(--ok);border-color:var(--mint2)}
+.opt.no{background:var(--bad);border-color:#E58B8B}
+.res{font-size:22px;font-weight:800}
+.res big{display:block;font-family:'Caveat',cursive;font-size:64px;color:var(--rose2)}
+.fact{display:flex;gap:14px;align-items:center}
+.fact .dr{flex:0 0 70px;height:70px}
+ul.ck{list-style:none;margin:8px 0 0;padding:0}
+ul.ck li{padding:8px 0 8px 36px;position:relative;border-bottom:1.5px dashed var(--line)}
+ul.ck li:before{content:"";position:absolute;left:2px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--mint);border:2px solid var(--mint2)}
+ul.ck li:after{content:"";position:absolute;left:9px;top:13px;width:6px;height:10px;border:solid var(--mint2);border-width:0 3px 3px 0;transform:rotate(40deg)}
+.lc.g1{background:var(--lg1)}.lc.g2{background:var(--lg2)}.lc.g4{background:var(--lg4)}
+.lc{position:relative}.lc .no{position:absolute;left:10px;top:8px;font-size:12px;font-weight:800;color:var(--muted)}
+.lc .nmz{font-size:11.5px;color:var(--muted);margin-top:5px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1.5px dashed var(--line)}
+.tl li:last-child{border:0}
+.tl i{font-style:normal;flex:0 0 auto;min-width:50px;text-align:center;background:var(--blush);color:var(--rose2);border-radius:999px;padding:3px 0;font-weight:800;font-size:13px}
+.tl i:after{content:" min"}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.vp{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px;text-align:center;cursor:pointer}
+.vp.wide{grid-column:1/-1;cursor:default}
+.vp .lt{font-family:'Caveat',cursive;font-size:38px;font-weight:700;color:var(--rose2);display:flex;gap:10px;justify-content:center;align-items:center}
+.vp .lt em{font-style:normal;color:var(--muted);font-size:24px}
+.vp .lt span{cursor:pointer}
+.vp .sd{font-weight:700;font-size:14px;color:var(--lav2)}
+.vp .ex{margin-top:4px;font-size:15px;font-weight:700}.vp .ex span{cursor:pointer}
+.chip{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:2px 12px;margin:3px 4px 3px 0;font-weight:800;cursor:pointer}
+.chip.big{font-size:17px;padding:6px 16px}
+.pn{text-align:center}.pn .dr{width:84px;height:84px;margin:0 auto}
+.pn .big{font-family:'Caveat',cursive;font-size:60px;line-height:1;color:var(--rose2);font-weight:700}
+.moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:14px}
+.mood{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:14px;text-align:center;cursor:pointer;box-shadow:0 5px 0 var(--blush);transition:.15s}
+.mood:hover{transform:translateY(-4px)}
+.mood .dr{width:78px;height:78px;margin:0 auto 4px}.moods.small .dr{width:60px;height:60px}
+.mood .ru{font-size:25px;font-weight:800}.mood .ph{font-size:12.5px;color:var(--muted);font-weight:700}
+.nm select{border:2px solid var(--rose);border-radius:16px;padding:10px 12px;font:700 15px 'Nunito','PingFang SC',sans-serif;background:var(--card);color:var(--ink)}
+@media(max-width:680px){h1{font-size:44px}.hero{grid-template-columns:1fr;text-align:center}.av{margin:auto}.gr{grid-template-columns:1fr}.bub.b{grid-column:auto}.dl .b{max-width:92%}}
+
+.hero2{display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,var(--lg1),var(--lg2))}
+.hero2 h1,.hero2 h2{font-family:'Caveat',cursive;font-size:56px;line-height:1.05;margin:0 0 6px;color:var(--rose2)}
+.photo{position:relative;width:210px;height:260px;margin:6px auto}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;border:4px solid #22344d;border-radius:47% 53% 45% 55%/36% 40% 60% 64%;box-shadow:9px 9px 0 var(--rose);display:block;background:var(--card)}
+.photo .dd{position:absolute;width:54px;height:54px}
+.photo .dd svg{width:100%;height:100%;filter:url(#sk)}
+.hb{position:absolute;right:-34px;top:-12px;background:var(--card);border:3px solid #22344d;border-radius:24px 24px 24px 5px;padding:2px 18px 6px;font-family:'Caveat',cursive;font-size:38px;font-weight:700;color:var(--rose2);transform:rotate(6deg);box-shadow:3px 4px 0 var(--blush)}
+.dl .b{display:flex;gap:10px;align-items:center;max-width:86%}
+.dl .b.me{flex-direction:row-reverse}
+.dl .b .pa{flex:0 0 46px;height:46px}
+.dl .b .pa svg{width:46px;height:46px;display:block;filter:url(#sk)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:14px}
+.cc{background:var(--card);border:2px solid var(--line);border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:10px 10px 12px;text-align:center;box-shadow:0 5px 0 var(--shlav);transition:.18s}
+.cc:hover{transform:translateY(-4px) rotate(-1deg)}
+.cc .dr{width:84px;height:84px;margin:0 auto}
+.cc .dr svg{width:100%;height:100%;display:block;filter:url(#sk)}
+.cc .cn{font-weight:800;font-size:22px}
+.cc .ph{font-size:12.5px;color:var(--muted);font-weight:700}
+.cc .fm{margin-top:6px;font-size:14px;text-align:left;background:var(--blush);border-radius:12px;padding:5px 9px}
+.cc .fm b{color:var(--rose2)}
+.cc .fm.in{background:var(--mint)}.cc .fm.in b{color:var(--mint2)}
+.cc .en{font-size:13px;color:var(--muted)}
+.cityrow{display:flex;gap:10px;flex-wrap:wrap}
+.city{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 14px;text-align:center;box-shadow:0 4px 0 var(--shpeach)}
+.city b{font-size:19px;display:block}.city small{color:var(--muted);display:block;font-size:13px}
+.tr2{font-size:40px;font-weight:800;color:var(--rose2);margin-top:10px;min-height:54px}
+.note{background:var(--peach);border:2px dashed var(--bdpeach);border-radius:20px;padding:12px 16px;margin:0 0 16px}
+.heart{display:inline-block;width:30px;height:30px;vertical-align:middle}
+.heart svg{width:30px;height:30px;display:block}
+.fl .dr svg{width:100%;height:100%;display:block;filter:url(#sk)}
+.bub .tr,.dl .tr{color:var(--muted)}
+@media(max-width:680px){.hero2{grid-template-columns:1fr;text-align:center}.hb{right:-6px}.dl .b{max-width:96%}}
+
+/* masculine override */
+body,.pill,.opt,.nm select,.zh{font-family:'Nunito',system-ui,sans-serif}
+.hero2 h1,.hb,header h1,.mhero h1,.tr2,.bigq,.nmo{font-family:'Nunito',sans-serif;font-weight:900;letter-spacing:0}
+h1,h2,header .logo,.hand,.lc .big,.bigq,.res big,.vp .lt,.pn .big,.hero2 h1,.hero2 h2,.hb{font-family:'Montserrat','Inter',sans-serif;font-weight:800;letter-spacing:-.02em}
+h1,.hero2 h1,.hero2 h2{font-size:42px;line-height:1.1}
+h2{font-size:28px}
+header .logo{font-size:20px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+.lc .big{font-size:34px}.bigq{font-size:64px}.res big{font-size:48px}.vp .lt{font-size:30px}.pn .big{font-size:46px}
+.hb{font-size:24px;border-radius:14px 14px 14px 3px;padding:4px 16px 6px}
+.card{border-radius:16px;box-shadow:0 5px 0 var(--blush)}
+.card.lav{box-shadow:0 5px 0 var(--shlav)}.card.mint{box-shadow:0 5px 0 var(--shmint)}.card.peach{box-shadow:0 5px 0 var(--shpeach)}
+.cc{border-radius:16px}.vp,.mood,.city,.opt{border-radius:12px}.note{border-radius:12px}
+.photo img{border-radius:18px;box-shadow:8px 8px 0 var(--rose)}
+.pill{border-radius:10px}
+.sfx{color:var(--rose2);background:var(--blush);border-radius:4px;padding:0 3px;font-weight:800}
+.de{color:var(--rose2);font-weight:800;font-size:.8em;margin-left:4px}
+.ar{display:block;font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;color:var(--rose2);font-weight:700;font-size:15px;margin-top:2px;text-align:left}
+@media(max-width:680px){h1,.hero2 h1{font-size:34px}}
+
+.fw{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;cursor:pointer;box-shadow:0 5px 0 var(--blush);transition:.15s}
+.fw:hover{transform:translateY(-3px)}
+.fw .dr{width:78px;height:78px;margin:0 auto}
+.fw .dr svg,.vc2 .dr svg,.sc .dr svg{width:100%;height:100%;display:block;filter:url(#sk)}
+.fw .ru{font-size:21px;font-weight:800}.fw .en{color:var(--muted);font-size:13.5px}.fw .acc{margin-top:4px;font-size:13px;background:var(--blush);border-radius:10px;padding:3px 6px}
+.fw .acc b{color:var(--rose2)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.vgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.vc2{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;cursor:pointer;box-shadow:0 5px 0 var(--blush);transition:.15s}
+.vc2:hover{transform:translateY(-3px)}.vc2.on{border-color:var(--rose);box-shadow:0 5px 0 var(--rose)}
+.vc2 .dr{width:120px;height:78px;margin:0 auto}
+.vc2 .ru{font-size:22px;font-weight:800}.vc2 .en{color:var(--muted);font-size:13.5px}.vc2 .tap{font-size:11.5px;color:var(--rose2);font-weight:800;margin-top:2px}
+.scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.sc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;cursor:pointer}
+.sc .dr{width:64px;height:64px;margin:0 auto}.sc .ru{font-weight:800;font-size:19px}.sc .en{color:var(--muted);font-size:13px}
+.vtb{width:100%;border-collapse:collapse}
+.vtb td{padding:8px 10px;border-bottom:1.5px dashed var(--line)}
+.vtb td:first-child{color:var(--muted);font-weight:700;width:110px}
+.vtb .f{font-size:22px;font-weight:800;cursor:pointer}
+.vtb tr.key td{background:var(--blush)}.vtb tr.key .f{color:var(--rose2)}
+.vexs .vx{margin:6px 0;padding:8px 12px;background:var(--lav);border-radius:12px;cursor:pointer}
+.vexs .ruex{font-weight:800;font-size:18px}
+.bld select{border:2px solid var(--rose);border-radius:12px;padding:9px 10px;font:700 15px 'Nunito',sans-serif;background:var(--card);color:var(--ink)}
+.bout{font-size:28px;font-weight:800;color:var(--rose2);margin-top:12px;min-height:44px}
+.rulehead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rulehead .n{font-family:'Montserrat',sans-serif;font-weight:800;font-size:26px;color:var(--rose2)}
+.tipbox{background:var(--card);border-radius:12px;padding:8px 12px;margin:8px 0;border:2px dashed var(--line)}
+.sfx{color:var(--rose2);background:var(--blush);border-radius:4px;padding:0 3px;font-weight:800}
+.cut{text-decoration:line-through;color:var(--muted)}
+.lf{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:30px;font-weight:800;margin:6px 0}
+.lf .arr{color:var(--rose2)}
+.sit{background:var(--lav);border-radius:14px;padding:12px 16px;margin:8px 0 12px;text-align:left;font-weight:700}
+.sit .spk,.spk2{border:0;background:var(--blush);color:var(--rose2);border-radius:50%;width:34px;height:34px;cursor:pointer;margin-left:8px}
+.tasktitle{margin-top:28px}
+.pic .dr{width:100px;height:100px;margin:0 auto}
+.pic .dr svg{width:100%;height:100%;display:block;filter:url(#sk)}
+.pic.wide .dr{width:150px;height:96px}
+
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.forms .card{margin:0}
+.forms .vtb td:first-child{width:90px}
+.two{margin-bottom:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.two .card{margin:0}
+.exl .vx{margin:6px 0;padding:8px 12px;background:var(--lav);border-radius:12px;cursor:pointer}
+.exl .ruex{font-weight:800;font-size:19px}
+.ar.blk{display:block}
+</style><link rel="stylesheet" href="../themes.css"><script>try{const d=document.documentElement;d.dataset.theme=localStorage.getItem('aw_theme')||'teal'}catch(e){}addEventListener('message',e=>{const m=e.data||{};if(m.theme)document.documentElement.dataset.theme=m.theme})</script></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="sk"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+
+<header><div class="logo">Russian · Lesson 3</div></header>
+<nav id="nav"></nav>
+<div class="bar"><i id="bar" style="width:7%"></i></div>
+
+
+<main>
+<section class="step on" id="s1">
+ <div class="card hero2">
+  <div class="photo"><img src="artemiy.jpg" alt="Artemiy"><div class="hb">Урок 3</div></div>
+  <div>
+   <h1>Приве'т, Awab!</h1>
+   <p style="font-size:21px;margin:0 0 6px"><b>Lesson 3.</b> First a big revision, then «I like», «I want», food and meals.</p>
+   <p class="sub" style="margin:0">Short explanations in English and Arabic, pictures and practice on every page. <b>Tap any Russian card to hear it.</b></p>
+  </div>
+ </div>
+ <h2>Plan</h2>
+ <div class="card"><ul class="ck">
+  <li><b>Revision:</b> the alphabet, phrases from lesson 1, lesson 2 and all the verbs</li>
+  <li><b>How much?</b> ненави'жу · не люблю' · люблю' · о'чень люблю' · обожа'ю</li>
+  <li><b>I want:</b> я хочу' · я не хочу'</li>
+  <li><b>Questions and answers</b> with ты and вы</li>
+  <li><b>One and many:</b> я'блоко → я'блоки</li>
+  <li><b>Food:</b> я ем · я пью' · new words · за'втрак, обе'д, у'жин</li>
+  <li><b>Вку'сно</b> and <b>Мне нра'вится</b></li>
+ </ul></div>
+ <div class="foot"><span></span><button class="btn" data-next>Start the revision →</button></div>
+</section>
+
+<section class="step" data-t="Alphabet">
+ <h2>Revision · The alphabet</h2>
+ <p class="sub">All 33 letters once more. Then words with pictures.</p>
+ <div class="tasks"></div>
+</section>
+
+<section class="step" data-t="Lesson 1">
+ <h2>Revision · Phrases from lesson 1</h2>
+ <p class="sub">First say them aloud, then do the tasks.</p>
+ <div class="legend"><span class="tag i">ты · informal</span><span class="tag f">вы · formal</span><span class="tag b">Same for both</span></div>
+ <div id="ref1"></div>
+ <div class="tasks"></div>
+</section>
+
+<section class="step" data-t="Lesson 2">
+ <h2>Revision · Where from, where, languages</h2>
+ <div class="two">
+  <div class="card"><h3>Отку'да? → из…</h3><p style="margin:0">Я из Ира'ка. Я из Сау'довской Ара'вии.</p></div>
+  <div class="card lav"><h3>Где? → в…</h3><p style="margin:0">Я живу' в Ира'ке. Я живу' в Сау'довской Ара'вии.</p></div>
+  <div class="card mint"><h3>Languages</h3><p style="margin:0">Я говорю' по-ара'бски и по-англи'йски.</p></div>
+  <div class="card peach"><h3>Polite</h3><p style="margin:0">Повтори'те. Извини'те. Прости'те. Ме'дленнее, пожа'луйста.</p></div>
+ </div>
+ <div class="tasks"></div>
+</section>
+
+<section class="step" data-t="Verbs">
+ <h2>Revision · The verbs · الأفعال</h2>
+ <p class="sub">First test yourself. Then look at the list below and listen.</p>
+ <div class="tasks"></div>
+ <h2 style="margin-top:28px">The list again</h2>
+ <div class="vgrid2" id="vgrid"></div>
+</section>
+
+<section class="step" data-t="How much?">
+ <h2>How much do you like it? · كم تحب؟</h2>
+ <p class="sub">Six levels, from «hate» to «adore». Tap a face.</p>
+ <div class="scale" id="scale"></div>
+ <div class="card">
+  <h3>How to build it</h3>
+  <ol class="q">
+   <li><b>не</b> goes <b>before</b> the verb: я <b>не</b> люблю'.</li>
+   <li><b>о'чень</b> (very) also goes before the verb: я <b>о'чень</b> люблю'.</li>
+   <li><b>не о'чень</b> = not really. It is soft and polite: я <b>не о'чень</b> люблю' суп.</li>
+   <li><b>ненави'жу</b> (I hate) is very strong. In daily speech «не люблю'» is better.</li>
+   <li>After the verb you can put a <b>word</b> (чай), a <b>verb</b> (спать) or <b>both</b> (пить чай).</li>
+  </ol>
+  <p class="ar blk" dir="rtl">«не» و«очень» قبل الفعل. «не очень» = ليس كثيراً. «ненавижу» قوية جداً. بعد الفعل: اسم، أو فعل، أو الاثنان.</p>
+ </div>
+ <div class="exl" data-ex="deg"></div>
+ <h2 style="margin-top:22px">All forms</h2>
+ <div class="forms" data-forms="любить,ненавидеть,обожать"></div>
+ <div class="note"><b>Look:</b> я люб<span class="sfx">л</span>ю' has an extra «л». я ненави'<span class="sfx">ж</span>у: «д» changes to «ж». Only in the я form.<span class="ar blk" dir="rtl">في صيغة «я» فقط: تظهر «л» في люблю، وتتحول «д» إلى «ж» في ненавижу.</span></div>
+ <div class="tasks"></div>
+</section>
+
+<section class="step" data-t="Хочу">
+ <h2>Я хочу' · I want · أريد</h2>
+ <p class="sub">Same construction as «я люблю'», but it means <b>now</b>.</p>
+ <div class="two">
+  <div class="card"><h3>Я люблю' пить чай.</h3><p style="margin:0">I like drinking tea (in general, always).</p><p class="ar blk" dir="rtl">أحب شرب الشاي (دائماً).</p></div>
+  <div class="card peach"><h3>Я хочу' пить чай.</h3><p style="margin:0">I want to drink tea (now).</p><p class="ar blk" dir="rtl">أريد أن أشرب الشاي (الآن).</p></div>
+ </div>
+ <div class="note"><b>Two useful phrases:</b> Я хочу' есть. = I am hungry. · Я хочу' пить. = I am thirsty.<span class="ar blk" dir="rtl">«Я хочу есть» = أنا جائع. «Я хочу пить» = أنا عطشان.</span></div>
+ <div class="exl" data-ex="want"></div>
+ <div class="forms" data-forms="хотеть"></div>
+ <div class="note"><b>Look:</b> one person: х<span class="sfx">о'ч</span>… (хочу', хо'чешь, хо'чет). Many: х<span class="sfx">от</span>… (хоти'м, хоти'те, хотя'т).<span class="ar blk" dir="rtl">المفرد بحرف «ч»، والجمع بحرف «т».</span></div>
+ <h2 style="margin-top:22px">Make your own sentence</h2>
+ <div class="card"><div class="bld nm"><select id="b1"></select><select id="b2"></select><select id="b3"></select><button class="spk2" id="b5">🔊</button></div><div class="bout" id="bo"></div></div>
+ <div class="tasks"></div>
+</section>
+
+<section class="step" data-t="Questions">
+ <h2>Questions and answers · أسئلة وأجوبة</h2>
+ <p class="sub">The word order does not change. Only your voice goes up.</p>
+ <div class="legend"><span class="tag i">ты · informal</span><span class="tag f">вы · formal</span><span class="tag b">Same for both</span></div>
+ <div data-rows="q"></div>
+ <div class="note"><b>де'лать</b> = to do. «Что ты лю'бишь де'лать?» → answer with a verb: Я люблю' чита'ть.<span class="ar blk" dir="rtl">«делать» = يفعل. أجب بفعل.</span></div>
+ <h2 style="margin-top:22px">Answers: short, medium, long</h2>
+ <div data-rows="ans"></div>
+ <div class="tasks"></div>
+</section>
+
+<section class="step" data-t="One and many">
+ <h2>One and many · المفرد والجمع</h2>
+ <p class="sub">When we speak about things we like <b>in general</b>, we use the plural.</p>
+ <div class="two">
+  <div class="card"><h3>Я люблю' я'блоки.</h3><p style="margin:0">I like apples. ✔</p></div>
+  <div class="card lav"><h3>Я люблю' есть я'блоки.</h3><p style="margin:0">I like eating apples. ✔ The verb says what you do with them.</p></div>
+  <div class="card peach"><h3><span class="cut">Я люблю' я'блоко.</span></h3><p style="margin:0">Nobody says this: it sounds like you love one apple.</p></div>
+ </div>
+ <p class="ar blk" dir="rtl">عند الكلام عن الأشياء بشكل عام نستخدم الجمع: «я люблю яблоки». ويمكن إضافة الفعل: «я люблю есть яблоки». لا نقول «я люблю яблоко».</p>
+ <div class="card"><h3>How to make the plural</h3>
+  <ol class="q">
+   <li>Most words: add <b>-ы</b>: сериа'л → сериа'л<span class="sfx">ы</span>.</li>
+   <li>Words ending in <b>-а</b>, change it to <b>-ы</b>.</li>
+   <li>After <b>к, г, х, ж, ш, ч, щ</b> write <b>-и</b>: фи'ник → фи'ник<span class="sfx">и</span>, кни'га → кни'г<span class="sfx">и</span>.</li>
+   <li>Special: я'блоко → я'блоки, яйцо' → я'йца, огуре'ц → огурцы', фильм → фи'льмы.</li>
+  </ol>
+  <p class="ar blk" dir="rtl">غالباً نضيف «-ы»، وبعد к، г، х، ж، ш، ч، щ نكتب «-и».</p></div>
+ <div class="fgrid" id="plur"></div>
+ <h2 style="margin-top:22px">These usually stay singular · تبقى مفردة</h2>
+ <p class="sub">Drinks, food as a substance, and music. Remember: <b>-а → -у</b> after the verb.</p>
+ <div class="fgrid" id="mass"></div>
+ <div class="tasks"></div>
+</section>
+
+<section class="step" data-t="Я ем, я пью">
+ <h2>Я ем · Я пью' · آكل وأشرب</h2>
+ <p class="sub">«I like to eat» uses <b>есть</b>. «I am eating / I eat» uses <b>я ем</b>. Both verbs are irregular, so learn the forms by heart.</p>
+ <div class="forms" data-forms="есть,пить"></div>
+ <div data-rows="eat"></div>
+ <h2 style="margin-top:22px">New food · طعام جديد</h2>
+ <div class="fgrid" id="food"></div>
+ <h2 style="margin-top:22px">New drinks · مشروبات جديدة</h2>
+ <div class="fgrid" id="drink"></div>
+ <div class="note"><b>Remember:</b> ка'ша → я ем ка'ш<span class="sfx">у</span>, карто'шка → карто'шк<span class="sfx">у</span>. The others do not change.<span class="ar blk" dir="rtl">الكلمات المنتهية بـ «-а» تصبح «-у»، والباقي لا يتغير.</span></div>
+ <div class="tasks"></div>
+</section>
+
+<section class="step" data-t="Meals">
+ <h2>За'втрак · обе'д · у'жин</h2>
+ <p class="sub">Three meals. Each one has a noun (the meal) and a verb (to have it).</p>
+ <div class="fgrid" id="meals"></div>
+ <div class="note"><b>на за'втрак</b> = for breakfast · <b>на обе'д</b> = for lunch · <b>на у'жин</b> = for dinner.<br><b>у'тром</b> = in the morning · <b>днём</b> = in the daytime · <b>ве'чером</b> = in the evening.<span class="ar blk" dir="rtl">«на завтрак» = على الفطور. «утром» = صباحاً، «днём» = نهاراً، «вечером» = مساءً.</span></div>
+ <div class="forms" data-forms="завтракать,обедать,ужинать"></div>
+ <div class="exl" data-ex="meal"></div>
+ <div class="tasks"></div>
+</section>
+
+<section class="step" data-t="Вкусно">
+ <h2>Вку'сно · لذيذ</h2>
+ <p class="sub"><b>вку'сно</b> = tasty · <b>невку'сно</b> = not tasty (one word).</p>
+ <div class="exl" data-ex="tasty"></div>
+ <div data-rows="tasty"></div>
+ <div class="tasks"></div>
+</section>
+
+<section class="step" data-t="Мне нравится">
+ <h2>Мне нра'вится · يعجبني</h2>
+ <p class="sub">A second way to say «I like». Word for word: «to me it is pleasing».</p>
+ <div class="two">
+  <div class="card"><h3>Мне нра'вится</h3><p style="margin:0"><b>I like it.</b> Your impression: this food, this movie, this city. Softer.</p><p class="ar blk" dir="rtl">يعجبني: انطباعك عن شيء معين.</p></div>
+  <div class="card peach"><h3>Я люблю'</h3><p style="margin:0"><b>I love it / I really like it.</b> Deeper and permanent: family, favorite things, habits.</p><p class="ar blk" dir="rtl">أحب: شعور أقوى ودائم.</p></div>
+ </div>
+ <div class="card"><h3>Three rules</h3>
+  <ol class="q">
+   <li>Start with <b>мне</b>, not «я».</li>
+   <li>One thing or a verb: <b>нра'вится</b>. Many things: <b>нра'вятся</b>.</li>
+   <li>The word does <b>not</b> change: мне нра'вится му'зык<span class="sfx">а</span>, but я люблю' му'зык<span class="sfx">у</span>.</li>
+  </ol>
+  <p class="ar blk" dir="rtl">نبدأ بـ «мне» وليس «я». للمفرد والفعل «нравится»، وللجمع «нравятся». الاسم لا يتغير.</p></div>
+ <div class="exl" data-ex="like"></div>
+ <div data-rows="like"></div>
+ <div class="tasks"></div>
+</section>
+
+<section class="step" data-t="Done">
+ <div class="card hero" style="background:linear-gradient(135deg,var(--mint),var(--lav))"><div><h1>Молоде'ц!</h1><p style="font-size:19px;margin:0"><b>Great job!</b></p></div></div>
+ <div class="card"><h3>Now tell me about yourself</h3>
+  <ol class="q">
+   <li>What do you really like? (Я о'чень люблю' …)</li>
+   <li>What don't you like? (Я не люблю' …)</li>
+   <li>What do you want now? (Я хочу' …)</li>
+   <li>What do you eat for breakfast? (На за'втрак я ем …)</li>
+   <li>What food do you like? (Мне нра'вится …)</li>
+  </ol></div>
+ <p style="text-align:center;font-size:28px" class="hand">Спаси'бо! До свида'ния!</p>
+</section>
+</main>
+
+<script src="../audio_map.js"></script>
+<script>
+(function(){const m=document.querySelector('main');m.innerHTML=m.innerHTML.replace(/(?<=[а-яёА-ЯЁ])'/g,'́')})();
+const S=t=>String(t).replace(/(?<=[а-яёА-ЯЁ])'/g,'́');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>[...new Set(a)];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sample=(a,n,ex)=>shuffle(a.filter(x=>x!==ex)).slice(0,n);
+const sv=x=>`<svg viewBox="0 0 64 64"><g stroke="#22344d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">${x}</g></svg>`;
+
+const D={
+'А':sv('<path d="M8 30a24 24 0 0 0 48 0z" fill="#F6A6B7"/><path d="M8 30a24 24 0 0 0 48 0" stroke="#8ccb9b" stroke-width="5"/><path d="M8 30h48"/><circle cx="24" cy="38" r="1.6" fill="#22344d"/><circle cx="32" cy="45" r="1.6" fill="#22344d"/><circle cx="40" cy="38" r="1.6" fill="#22344d"/>'),
+'Б':sv('<path d="M12 16c2 24 22 36 44 28-16 2-30-6-34-26z" fill="#FBE08A"/><path d="M12 16l-3-5"/>'),
+'В':sv('<path d="M32 6C22 24 16 32 16 40a16 16 0 0 0 32 0c0-8-6-16-16-32z" fill="#BFE3F5"/><path d="M23 42a8 8 0 0 0 6 8"/>'),
+'Г':sv('<path d="M10 32a22 20 0 0 1 44 0z" fill="#F4A9A0"/><path d="M26 32h12v18a6 6 0 0 1-12 0z" fill="#FFF3E0"/><circle cx="22" cy="24" r="3" fill="#fff"/><circle cx="38" cy="20" r="3" fill="#fff"/><circle cx="45" cy="28" r="2" fill="#fff"/>'),
+'Д':sv('<path d="M8 30L32 10l24 20z" fill="#F4A9A0"/><rect x="14" y="30" width="36" height="26" fill="#FFF3E0"/><rect x="28" y="40" width="9" height="16" fill="#F8D7B0"/><rect x="18" y="35" width="7" height="7" fill="#BFE3F5"/><rect x="40" y="35" width="6" height="7" fill="#BFE3F5"/>'),
+'Е':sv('<path d="M32 4L18 24h8L13 40h10L9 56h46L41 40h10L38 24h8z" fill="#A9DDB9"/><path d="M32 56v6"/>'),
+'Ё':sv('<ellipse cx="30" cy="40" rx="22" ry="15" fill="#E8C9A8"/><path d="M9 38l3-14 6 8 5-15 6 12 6-14 4 12 6-9 3 12" fill="#C9A47E"/><path d="M48 34l12 8-12 6z" fill="#F6E3CF"/><circle cx="52" cy="40" r="1.6" fill="#22344d"/><path d="M22 54v5M38 54v5"/>'),
+'Ж':sv('<ellipse cx="32" cy="40" rx="16" ry="18" fill="#F4A9A0"/><path d="M32 22v36"/><circle cx="32" cy="16" r="7" fill="#EBE3F8"/><circle cx="25" cy="36" r="2.5" fill="#22344d"/><circle cx="39" cy="36" r="2.5" fill="#22344d"/><circle cx="25" cy="47" r="2.5" fill="#22344d"/><circle cx="39" cy="47" r="2.5" fill="#22344d"/><path d="M27 10l-5-6M37 10l5-6M16 34l-9-4M16 46l-9 4M48 34l9-4M48 46l9 4"/>'),
+'З':sv('<path d="M5 32a27 22 0 0 1 54 0c-5-5-10-5-13.5 0-3.5-5-10-5-13.5 0-3.5-5-10-5-13.5 0-3.5-5-9-5-13.5 0z" fill="#D9C8F2"/><path d="M32 10v40a6 6 0 0 1-12 0"/>'),
+'И':sv('<path d="M10 56L50 12" stroke-width="3"/><ellipse cx="50" cy="12" rx="2.5" ry="5" transform="rotate(42 50 12)" fill="#fff"/><path d="M52 14C62 24 38 32 52 46s-8 14-18 10" stroke="#E58FA6"/>'),
+'Й':sv('<path d="M14 24h36l-4 34H18z" fill="#fff"/><path d="M14 24h36l-1.5 12h-33z" fill="#F4A9A0"/><ellipse cx="32" cy="24" rx="18" ry="4.5" fill="#FFF3E0"/><path d="M36 20l10-14"/>'),
+'К':sv('<path d="M12 28l2-18 12 8h12l12-8 2 18c2 20-10 28-20 28S10 48 12 28z" fill="#F8D7B0"/><circle cx="25" cy="32" r="2" fill="#22344d"/><circle cx="39" cy="32" r="2" fill="#22344d"/><path d="M30 38l2 2 2-2M32 40v3M28 45q4 3 8 0"/><path d="M8 38l10 2M8 46l10-2M56 38l-10 2M56 46l-10-2"/>'),
+'Л':sv('<ellipse cx="32" cy="36" rx="23" ry="15" fill="#FBE98A" transform="rotate(-18 32 36)"/><path d="M52 26l6-4M12 46l-6 4"/><path d="M28 20c6-8 14-8 19-6-2 8-11 10-19 6z" fill="#A9DDB9"/>'),
+'М':sv('<path d="M32 56C8 40 6 20 19 14c6-3 11 0 13 6 2-6 7-9 13-6 13 6 11 26-13 42z" fill="#F4A3B8"/><path d="M18 24q2-4 6-4" stroke="#fff"/>'),
+'Н':sv('<path d="M30 8c0 14-2 26-8 34-3 4 0 8 6 8h14c6 0 9-4 6-8" fill="#F8D7B0"/><circle cx="29" cy="46" r="1.6" fill="#22344d"/><circle cx="41" cy="46" r="1.6" fill="#22344d"/>'),
+'О':sv('<path d="M14 46a10 10 0 0 1 2-20 14 14 0 0 1 26-3 11 11 0 0 1 6 23z" fill="#E7F3FB"/><path d="M20 54v4M32 54v6M44 54v4" stroke="#8FC6E8"/>'),
+'П':sv('<path d="M6 16q26-12 52 0L32 60z" fill="#FBE0A0"/><path d="M6 16q26-12 52 0" stroke="#E8B26A" stroke-width="5"/><circle cx="23" cy="26" r="4" fill="#F28B82"/><circle cx="40" cy="27" r="4" fill="#F28B82"/><circle cx="31" cy="40" r="3.5" fill="#F28B82"/>'),
+'Р':sv('<path d="M6 32c10-14 28-14 40 0-12 14-30 14-40 0z" fill="#BFE3F5"/><path d="M46 32l12-11v22z" fill="#9CCDE8"/><circle cx="16" cy="29" r="2" fill="#22344d"/><path d="M26 27q3 5 0 10"/>'),
+'С':sv('<circle cx="32" cy="32" r="12" fill="#FBE08A"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6"/><circle cx="28" cy="30" r="1.4" fill="#22344d"/><circle cx="36" cy="30" r="1.4" fill="#22344d"/><path d="M27 35q5 4 10 0"/>'),
+'Т':sv('<rect x="8" y="30" width="48" height="26" rx="5" fill="#F9D5DC"/><path d="M8 38q6 6 12 0t12 0 12 0 12 0"/><rect x="29" y="16" width="6" height="14" fill="#EBE3F8"/><path d="M32 6q-5 6 0 9 5-3 0-9z" fill="#FBE08A"/>'),
+'У':sv('<ellipse cx="28" cy="44" rx="23" ry="14" fill="#FBE98A"/><circle cx="44" cy="24" r="11" fill="#FBE98A"/><path d="M53 23h9l-7 7z" fill="#F6B26B"/><circle cx="46" cy="21" r="1.7" fill="#22344d"/><path d="M14 44q9 9 20 0"/>'),
+'Ф':sv('<path d="M14 6v54"/><path d="M14 8h38l-9 11 9 11H14z" fill="#F4A9A0"/>'),
+'Х':sv('<path d="M6 36c0-16 12-22 26-22s26 6 26 22v16H6z" fill="#F0C58D"/><path d="M20 26l4 9M33 23l4 9M45 27l3 8"/>'),
+'Ц':sv('<path d="M32 28v32"/><path d="M32 48c-9-2-13-8-13-15 9 0 13 6 13 15z" fill="#A9DDB9"/><g fill="#F4A3B8"><circle cx="32" cy="12" r="8"/><circle cx="43" cy="20" r="8"/><circle cx="39" cy="32" r="8"/><circle cx="25" cy="32" r="8"/><circle cx="21" cy="20" r="8"/></g><circle cx="32" cy="23" r="7" fill="#FBE08A"/>'),
+'Ч':sv('<path d="M8 24h38v10a19 19 0 0 1-38 0z" fill="#fff"/><path d="M46 28h4a6.5 6.5 0 0 1 0 13h-6"/><path d="M17 20c-4-5 3-7-1-13M30 20c-4-5 3-7-1-13" stroke="#E58FA6"/><path d="M6 56h46"/>'),
+'Ш':sv('<ellipse cx="32" cy="26" rx="18" ry="21" fill="#EBE3F8"/><path d="M32 47l-4 6h8z" fill="#E58FA6"/><path d="M32 53q-9 4 0 9"/><path d="M22 18q2-5 8-6" stroke="#fff"/>'),
+'Щ':sv('<rect x="8" y="30" width="48" height="12" rx="4" fill="#F8D7B0"/><path d="M14 42v12M22 42v12M30 42v12M38 42v12M46 42v12M54 42v10"/><rect x="22" y="12" width="28" height="9" rx="4" fill="#F4A3B8"/><path d="M36 21v9"/>'),
+'Ы':sv('<path d="M6 30L58 14v36H6z" fill="#FBE08A"/><circle cx="20" cy="40" r="5" fill="#fff"/><circle cx="40" cy="34" r="4" fill="#fff"/><circle cx="48" cy="44" r="3" fill="#fff"/>'),
+'Э':sv('<path d="M8 22v20l12-4V26z" fill="#EBE3F8"/><path d="M20 26l8-10v32l-8-10"/><path d="M36 24q7 8 0 16M44 17q14 15 0 30M52 10q20 22 0 44"/>'),
+'Ю':sv('<path d="M20 10h24l14 44H6z" fill="#EBE3F8"/><path d="M20 10h24v7H20z" fill="#F4A3B8"/><path d="M22 28l-4 22M32 28v22M42 28l4 22"/>'),
+'Я':sv('<path d="M32 22c-9-9-23-4-23 12s12 24 23 20c11 4 23-4 23-20S41 13 32 22z" fill="#F28B82"/><path d="M32 22c0-6 2-10 6-14"/><path d="M36 14c4-4 10-4 12-2-2 6-8 7-12 2z" fill="#A9DDB9"/><path d="M20 32q-2 5 0 9" stroke="#fff"/>'),
+'Ъ':sv('<circle cx="32" cy="32" r="22" fill="#F6E6EC"/><circle cx="24" cy="27" r="2" fill="#22344d"/><circle cx="40" cy="27" r="2" fill="#22344d"/><path d="M23 40h18"/>'),
+'Ь':sv('<circle cx="32" cy="32" r="22" fill="#F6E6EC"/><circle cx="24" cy="27" r="2" fill="#22344d"/><circle cx="40" cy="27" r="2" fill="#22344d"/><path d="M23 40q9 4 18 0"/>')
+};
+const L=[
+['А',1,"арбу'з",'watermelon','a','like "a" in father'],
+['Б',2,"бана'н",'banana','b','like "b" in bat'],
+['В',2,"вода'",'water','v','like "v" in van'],
+['Г',2,'гриб','mushroom','g','like "g" in go'],
+['Д',2,'дом','house','d','like "d" in dog'],
+['Е',1,"е'ль",'fir tree','ye','like "ye" in yes'],
+['Ё',1,'ёж','hedgehog','yo','like "yo" in yolk'],
+['Ж',2,'жук','beetle','zh','like "s" in measure'],
+['З',2,'зонт','umbrella','z','like "z" in zoo'],
+['И',1,"игла'",'needle','ee','like "ee" in see'],
+['Й',2,"йо'гурт",'yogurt','y','short "y", like boy'],
+['К',2,'кот','cat','k','like "k" in kite'],
+['Л',2,"лимо'н",'lemon','l','like "l" in love'],
+['М',2,"ма'ма",'mom','m','like "m" in mom'],
+['Н',2,'нос','nose','n','like "n" in no'],
+['О',1,"о'блако",'cloud','o','like "o" in more'],
+['П',2,"пи'цца",'pizza','p','like "p" in pen'],
+['Р',2,"ры'ба",'fish','r','rolled r, like Spanish'],
+['С',2,"со'лнце",'sun','s','like "s" in sun'],
+['Т',2,'торт','cake','t','like "t" in top'],
+['У',1,"у'тка",'duck','oo','like "oo" in moon'],
+['Ф',2,'флаг','flag','f','like "f" in fan'],
+['Х',2,'хлеб','bread','kh','rough h, like loch'],
+['Ц',2,"цвето'к",'flower','ts','like "ts" in cats'],
+['Ч',2,'чай','tea','ch','like "ch" in chair'],
+['Ш',2,'шар','balloon','sh','like "sh" in shop'],
+['Щ',2,'щётка','brush','shch','long soft "sh", fresh cheese'],
+['Ъ',4,'','','—','hard sign, silent'],
+['Ы',1,'сыр','cheese','ih','deep "i", like bit'],
+['Ь',4,"де'нь",'day','—','soft sign, silent'],
+['Э',1,"э'хо",'echo','e','like "e" in bed'],
+['Ю',1,"ю'бка",'skirt','yu','like "you"'],
+['Я',1,"я'блоко",'apple','ya','like "ya" in yard']
+];
+
+const stk=x=>`<svg viewBox="0 0 64 64"><g stroke="#22344d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">${x}</g></svg>`;
+const stw=x=>`<svg viewBox="0 0 100 64"><g stroke="#22344d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">${x}</g></svg>`;
+const PE=(x,extra='')=>`<circle cx="${x}" cy="24" r="10" fill="#FFE6D2"/><path d="M${x-10} 22c0-10 6-14 10-14s11 4 10 14c-3-4-6-5-10-5s-7 1-10 5z" fill="#6B4F3A"/><circle cx="${x-4}" cy="25" r="1.3" fill="#22344d" stroke="none"/><circle cx="${x+4}" cy="25" r="1.3" fill="#22344d" stroke="none"/><path d="M${x-3} 30q3 3 6 0"/><path d="M${x-16} 62c0-14 8-20 16-20s16 6 16 20z" fill="#7FB0E6"/>${extra}`;
+const NOTE=`<path d="M0 0"/>`;
+const ICON={
+ coffee:stk('<path d="M10 28h34v8a17 15 0 0 1-34 0z" fill="#fff"/><path d="M44 31h4a6 6 0 0 1 0 12h-5"/><ellipse cx="27" cy="28" rx="17" ry="4" fill="#9A6A4A"/><path d="M20 20c-3-4 3-6 0-10M30 20c-3-4 3-6 0-10" stroke="#9aa6b8"/>'),
+ milk:stk('<path d="M16 24h32v30H16z" fill="#fff"/><path d="M16 24l8-12h16l8 12z" fill="#BFE3F5"/><path d="M24 12v12M40 12v12"/><circle cx="32" cy="40" r="6" fill="#BFE3F5"/>'),
+ juice:stk('<rect x="16" y="20" width="28" height="36" rx="3" fill="#FBE08A"/><circle cx="30" cy="38" r="8" fill="#F6B26B"/><path d="M36 20l6-12h8"/>'),
+ lemonade:stk('<path d="M14 18h32l-4 38H18z" fill="#FFF3C0"/><path d="M16 28h28"/><circle cx="46" cy="22" r="8" fill="#E5EE8A"/><path d="M46 14v16M38 22h16"/><path d="M30 8l8 14"/>'),
+ rice:stk('<path d="M8 32h48a24 20 0 0 1-48 0z" fill="#fff"/><path d="M12 32c4-10 14-12 20-12s16 2 20 12" fill="#FFF8E6"/><path d="M22 26l3 1M32 22l3 1M40 26l3 1M27 30l3 0"/><path d="M24 54h16"/>'),
+ soup:stk('<path d="M8 30h48a24 22 0 0 1-48 0z" fill="#F4A9A0"/><path d="M22 22c-3-4 3-6 0-10M34 22c-3-4 3-6 0-10M44 22c-3-4 3-6 0-10" stroke="#9aa6b8"/>'),
+ meat:stk('<path d="M10 34c0-14 14-20 28-18s16 12 14 22-18 14-30 8S10 44 10 34z" fill="#E8998D"/><circle cx="36" cy="32" r="6" fill="#fff"/>'),
+ chicken:stk('<path d="M44 10c8 0 12 8 8 14s-12 6-16 2l-8 8-6-6 8-8c-2-4-2-10 4-12s8 2 10 2z" fill="#E6A15F"/><path d="M22 36l-8 8" stroke-width="3"/><circle cx="12" cy="42" r="4" fill="#fff"/><circle cx="16" cy="48" r="4" fill="#fff"/>'),
+ tv:stk('<rect x="6" y="14" width="46" height="32" rx="4" fill="#BFE3F5"/><path d="M20 54h18M29 46v8"/><path d="M18 8l8 6 8-6"/><path d="M12 22l8-4" stroke="#fff"/>'),
+ film:stk('<rect x="8" y="26" width="48" height="28" rx="3" fill="#fff"/><path d="M8 26l-2-12 46-6 4 14z" fill="#F4A3B8"/><path d="M16 24l-2-12M28 22l-2-12M40 20l-2-12"/>'),
+ youtube:stk('<rect x="6" y="14" width="52" height="36" rx="10" fill="#F28B82"/><path d="M26 24l16 8-16 8z" fill="#fff"/>'),
+ cinema:stk('<path d="M14 28h36l-4 28H18z" fill="#fff"/><path d="M22 28l2 28M32 28v28M42 28l-2 28" stroke="#F28B82" stroke-width="5"/><circle cx="18" cy="24" r="6" fill="#FFF3C0"/><circle cx="28" cy="18" r="7" fill="#FFF3C0"/><circle cx="40" cy="20" r="7" fill="#FFF3C0"/><circle cx="48" cy="26" r="5" fill="#FFF3C0"/>'),
+ series:stk('<rect x="22" y="8" width="38" height="26" rx="3" fill="#EBE3F8"/><rect x="14" y="16" width="38" height="26" rx="3" fill="#BFE3F5"/><rect x="6" y="24" width="38" height="26" rx="3" fill="#FBE08A"/><path d="M20 30l10 6-10 6z" fill="#fff"/>'),
+ music:stk('<path d="M24 46V14l26-6v32"/><circle cx="18" cy="46" r="7" fill="#F4A3B8"/><circle cx="44" cy="40" r="7" fill="#F4A3B8"/>'),
+ podcast:stk('<rect x="24" y="8" width="16" height="28" rx="8" fill="#BFE3F5"/><path d="M16 30a16 16 0 0 0 32 0M32 46v10M22 56h20"/>'),
+ book:stk('<path d="M6 12q13-5 26 4 13-9 26-4v38q-13-5-26 4-13-9-26-4z" fill="#EBE3F8"/><path d="M32 16v38"/>'),
+ water:D['В'], tea:D['Ч'], bread:D['Х'], fish:D['Р'], apple:D['Я'], cheese:D['Ы'], house:D['Д'], heart:D['М'],
+ laptop:stk('<rect x="12" y="12" width="40" height="30" rx="3" fill="#EBE3F8"/><path d="M6 48h52l-5 7H11z" fill="#F9D5DC"/>'),
+ bubble:stk('<path d="M8 12h48v28H30l-12 12V40H8z" fill="#FBE08A"/><path d="M18 22h28M18 30h18"/>'),
+};
+const SCN={
+ смотреть:stw(PE(26)+'<rect x="52" y="18" width="42" height="30" rx="3" fill="#BFE3F5"/><path d="M64 56h18M73 48v8"/><path d="M60 26l-2-2" stroke="#fff"/>'),
+ слушать:stw(PE(26)+'<path d="M15 24a11 11 0 0 1 22 0"/><rect x="12" y="22" width="5" height="9" rx="2" fill="#F4A3B8"/><rect x="35" y="22" width="5" height="9" rx="2" fill="#F4A3B8"/><path d="M66 40V14l16-4v22"/><circle cx="62" cy="40" r="5" fill="#F4A3B8"/><circle cx="78" cy="36" r="5" fill="#F4A3B8"/>'),
+ читать:stw(PE(26)+'<path d="M34 46q10-5 22 2 12-7 22-2v14q-10-5-22 2-12-7-22-2z" fill="#EBE3F8"/><path d="M56 48v14"/>'),
+ пить:stw(PE(26)+'<path d="M58 22h18l-2 26H60z" fill="#BFE3F5"/><path d="M60 30h14"/><path d="M68 14l6 8"/>'),
+ есть:stw(PE(26)+'<path d="M52 42h38a19 14 0 0 1-38 0z" fill="#fff"/><path d="M60 42c2-9 12-9 14 0" fill="#FFF8E6"/><path d="M82 38l8-16"/>'),
+ спать:stw('<rect x="4" y="40" width="92" height="18" rx="4" fill="#BFE3F5"/><rect x="6" y="30" width="28" height="14" rx="7" fill="#fff"/><circle cx="22" cy="34" r="9" fill="#FFE6D2"/><path d="M18 35q3 2 6 0"/><path d="M62 14h10l-10 10h10M78 6h8l-8 8h8"/>'),
+ путешествовать:stw(PE(26)+'<rect x="56" y="38" width="28" height="22" rx="3" fill="#F6B26B"/><path d="M64 38v-6h12v6"/><path d="M62 10l24-4c3 0 4 3 1 4l-12 6-4 8-4-1 2-8-12-1z" fill="#EBE3F8"/>'),
+ жить:stw(PE(26)+'<path d="M52 30L70 12l20 18z" fill="#F4A9A0"/><rect x="56" y="30" width="30" height="26" fill="#FFF3E0"/><rect x="66" y="40" width="9" height="16" fill="#F8D7B0"/>'),
+};
+const faceK=(k)=>{const f={hate:'#F4A9A0',dis:'#DDD2F2',like:'#FBE98A',very:'#FBE98A',adore:'#FBE98A'}[k];
+ const eyes=k=='adore'?'<path d="M17 27c-3-4 1-8 4-5 3-3 7 1 4 5l-4 4z" fill="#F28B82"/><path d="M39 27c-3-4 1-8 4-5 3-3 7 1 4 5l-4 4z" fill="#F28B82"/>':'<circle cx="24" cy="28" r="2.2" fill="#22344d" stroke="none"/><circle cx="40" cy="28" r="2.2" fill="#22344d" stroke="none"/>';
+ const m={hate:'<path d="M22 46q10-10 20 0"/><path d="M17 20l9 4M47 20l-9 4"/>',dis:'<path d="M23 44q9-6 18 0"/>',like:'<path d="M21 38q11 10 22 0"/>',very:'<path d="M20 37q12 14 24 0z" fill="#fff"/><circle cx="17" cy="38" r="3" fill="#F4A3B8" stroke="none"/><circle cx="47" cy="38" r="3" fill="#F4A3B8" stroke="none"/>',adore:'<path d="M20 37q12 14 24 0z" fill="#fff"/><circle cx="17" cy="38" r="3" fill="#F4A3B8" stroke="none"/><circle cx="47" cy="38" r="3" fill="#F4A3B8" stroke="none"/>'}[k];
+ return stk(`<circle cx="32" cy="32" r="24" fill="${f}"/>${eyes}${m}`)};
+
+Object.assign(ICON,{
+ egg:stk('<path d="M32 8c11 0 18 18 18 29a18 18 0 0 1-36 0C14 26 21 8 32 8z" fill="#FFF6E0"/><path d="M24 26q2-6 6-9" stroke="#fff"/>'),
+ porridge:stk('<path d="M8 32h48a24 20 0 0 1-48 0z" fill="#BFE3F5"/><path d="M12 32c6-9 34-9 40 0" fill="#F5DFAE"/><circle cx="30" cy="27" r="3" fill="#F6B26B"/><path d="M42 26l12-14"/>'),
+ salad:stk('<path d="M8 32h48a24 20 0 0 1-48 0z" fill="#fff"/><path d="M12 32c-2-9 8-14 13-8 2-9 14-9 15 0 6-6 15-1 12 8z" fill="#A8D88A"/><circle cx="24" cy="27" r="4" fill="#F28B82"/><circle cx="42" cy="28" r="4" fill="#F28B82"/>'),
+ dates:stk('<ellipse cx="22" cy="40" rx="9" ry="15" transform="rotate(-20 22 40)" fill="#8B5A34"/><ellipse cx="42" cy="38" rx="9" ry="15" transform="rotate(18 42 38)" fill="#A0673C"/><path d="M26 26l6-12 6 10M32 14v-6"/>'),
+ honey:stk('<path d="M16 22h32v28a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6z" fill="#FBD46A"/><rect x="14" y="14" width="36" height="9" rx="3" fill="#C98A4B"/><rect x="22" y="32" width="20" height="14" rx="3" fill="#fff"/>'),
+ yogurt:stk('<path d="M16 22h32l-4 34H20z" fill="#fff"/><path d="M14 16h36v7H14z" fill="#F4A3B8"/><circle cx="32" cy="40" r="6" fill="#F4A9A0"/>'),
+ orange:stk('<circle cx="32" cy="36" r="20" fill="#F8A84B"/><path d="M32 16c2-8 10-9 14-7-1 6-7 9-14 7z" fill="#A8D88A"/><path d="M22 32q2-6 8-8" stroke="#fff"/>'),
+ tomato:stk('<circle cx="32" cy="38" r="19" fill="#F07167"/><path d="M32 20l-9-3 6 8-3 5 6-4 6 4-2-6 7-6-9 2-1-8z" fill="#7DB86A"/>'),
+ cucumber:stk('<path d="M12 48c-6-8 22-36 34-36s12 10 4 20-30 24-38 16z" fill="#8CC67A"/><path d="M24 40l1 1M34 32l1 1M42 24l1 1" stroke-width="3"/>'),
+ potato:stk('<path d="M12 36c0-14 12-22 24-20s18 12 16 22-12 18-24 16S12 46 12 36z" fill="#E3C08A"/><path d="M24 30l2 1M38 28l2 1M32 44l2 1" stroke-width="3"/>'),
+ cocoa:stk('<path d="M14 26h30v24a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#C98A6B"/><path d="M44 32h5a6 6 0 0 1 0 14h-5"/><path d="M22 18c-3-4 3-6 0-10M34 18c-3-4 3-6 0-10" stroke="#9aa6b8"/>'),
+ ayran:stk('<path d="M18 14h28l-4 42H22z" fill="#fff"/><path d="M20 24h24"/><path d="M38 14l6-10"/><path d="M26 34l2 2M34 42l2 2" stroke="#9aa6b8"/>'),
+ veg:stk('<path d="M10 34h44l-5 22H15z" fill="#E3C08A"/><circle cx="22" cy="30" r="9" fill="#F07167"/><path d="M30 34c0-14 6-24 14-22s0 18-8 24z" fill="#8CC67A"/><path d="M42 34l12-12-4 16z" fill="#F8A84B"/>'),
+ fruit:stk('<path d="M8 38h48a24 18 0 0 1-48 0z" fill="#fff"/><circle cx="22" cy="30" r="10" fill="#F07167"/><circle cx="40" cy="30" r="10" fill="#F8A84B"/><path d="M26 18q14-10 26 2-14 6-26-2z" fill="#FBE08A"/>'),
+ morning:stk('<path d="M6 46h52"/><path d="M16 46a16 16 0 0 1 32 0z" fill="#FBE08A"/><path d="M32 20v-8M14 28l-6-5M50 28l6-5"/>'),
+ day:stk('<circle cx="32" cy="32" r="13" fill="#F8C24B"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l6 6M44 44l6 6M50 14l-6 6M20 44l-6 6"/>'),
+ night:stk('<path d="M40 8a24 24 0 1 0 16 38 20 20 0 0 1-16-38z" fill="#B9C6F2"/><path d="M50 14v8M46 18h8"/>'),
+});
+ICON.banana=D['Б'];
+const face=k=>k!='meh'?faceK(k):stk('<circle cx="32" cy="32" r="24" fill="#E7E9F0"/><circle cx="24" cy="28" r="2.2" fill="#22344d" stroke="none"/><circle cx="40" cy="28" r="2.2" fill="#22344d" stroke="none"/><path d="M22 42h20"/>');
+
+const AR={"Where are you from?": "من أين أنت؟", "I am from… (and you?)": "أنا من … وأنت؟", "Where do you live?": "أين تسكن؟", "I live in… (and you?)": "أنا أسكن في … وأنت؟", "Do you speak …?": "هل تتحدث …؟", "Yes, I speak …": "نعم، أتحدث …", "I speak a little Russian": "أتحدث القليل من الروسية", "No, I don't speak …": "لا، لا أتحدث …", "I like (verb)": "أحب (فعل)", "I like (verb + word)": "أحب (فعل + اسم)", "I want (noun)": "أريد (اسم)", "I want (verb)": "أريد أن (فعل)", "I want (verb + word)": "أريد أن (فعل + اسم)", "Do you like to watch?": "هل تحب المشاهدة؟", "Do you drink tea?": "هل تشرب الشاي؟", "Do you eat soup?": "هل تأكل الشوربة؟", "Do you listen to music?": "هل تستمع إلى الموسيقى؟", "Do you read a book?": "هل تقرأ كتاباً؟", "Do you watch movies?": "هل تشاهد أفلاماً؟", "Do you sleep?": "هل تنام؟", "What do you want?": "ماذا تريد؟", "Do you want tea?": "هل تريد شاياً؟", "He / she wants": "هو / هي يريد", "Thank you very much": "شكراً جزيلاً", "It's nothing / no problem": "لا شيء / لا مشكلة", "Of course": "طبعاً", "OK / good": "حسناً / جيد", "I see / understood": "فهمت", "Very tasty": "لذيذ جداً", "I don't know": "لا أعرف", "Wait, please": "انتظر من فضلك", "Once more, please": "مرة أخرى من فضلك", "Help!": "النجدة / ساعدوني", "Bon appétit": "بالهناء والشفاء", "Sorry": "آسف / سامحني", "Repeat, please": "أعد من فضلك", "Excuse me": "عذراً / لو سمحت", "Slowly, please": "ببطء من فضلك", "Slower, please": "أبطأ من فضلك", "Yes (short)": "نعم (قصير)", "Yes (medium)": "نعم (متوسط)", "Yes (long)": "نعم (طويل)", "No (short)": "لا (قصير)", "No (medium)": "لا (متوسط)", "No (long)": "لا (طويل)", "Hello": "مرحباً", "Bye": "مع السلامة", "Thank you": "شكراً", "You're welcome": "عفواً", "Yes / No": "نعم / لا", "How are you?": "كيف حالك؟", "Fine, and you?": "بخير، وأنت؟", "What is your name?": "ما اسمك؟", "My name is …": "اسمي …", "Nice to meet you": "تشرفنا", "Excuse me / Sorry": "عذراً / آسف", "I don't understand": "لا أفهم", "Do you like tea?": "هل تحب الشاي؟", "What do you like?": "ماذا تحب؟", "What do you like to do?": "ماذا تحب أن تفعل؟", "What do you like to eat?": "ماذا تحب أن تأكل؟", "What do you eat?": "ماذا تأكل؟", "What do you drink?": "ماذا تشرب؟", "What do you eat for breakfast?": "ماذا تأكل على الفطور؟", "Is it tasty?": "هل هو لذيذ؟", "Do you like it?": "هل يعجبك؟"},VERBS=[{"inf": "жить", "en": "to live", "ar": "يعيش / يسكن", "g": "-ить / -ёшь", "f": ["живу'", "живёшь", "живёт", "живём", "живёте", "живу'т"], "ex": [["Я живу' в Сау'довской Ара'вии.", "I live in Saudi Arabia.", "أنا أسكن في المملكة العربية السعودية."], ["Где ты живёшь?", "Where do you live? (friend)", "أين تسكن؟ (لصديق)"], ["Где вы живёте?", "Where do you live? (polite)", "أين تسكن؟ (بأدب)"]], "n": "Stress jumps: живу́, but живёшь (ё is always stressed)."}, {"inf": "работать", "en": "to work", "ar": "يعمل", "g": "-ать (regular)", "f": ["рабо'таю", "рабо'таешь", "рабо'тает", "рабо'таем", "рабо'таете", "рабо'тают"], "ex": [["Я рабо'таю в больни'це.", "I work in a hospital.", "أنا أعمل في مستشفى."], ["Где ты рабо'таешь?", "Where do you work? (friend)", "أين تعمل؟ (لصديق)"], ["Где вы рабо'таете?", "Where do you work? (polite)", "أين تعمل؟ (بأدب)"]], "n": "The model verb: drop -ть, add -ю, -ешь, -ет, -ем, -ете, -ют."}, {"inf": "говорить", "en": "to speak, to say", "ar": "يتحدث", "g": "-ить (я говорю', они говоря'т)", "f": ["говорю'", "говори'шь", "говори'т", "говори'м", "говори'те", "говоря'т"], "ex": [["Я говорю' по-англи'йски.", "I speak English.", "أتحدث الإنجليزية."], ["Ты говори'шь по-ру'сски?", "Do you speak Russian? (friend)", "هل تتحدث الروسية؟ (لصديق)"], ["Вы говори'те по-ара'бски?", "Do you speak Arabic? (polite)", "هل تتحدث العربية؟ (بأدب)"]], "n": "Second group: -ю/-у, -ишь, -ит, -им, -ите, -ат/-ят."}, {"inf": "любить", "en": "to love, to like", "ar": "يحب", "g": "-ить (л appears: люблю')", "f": ["люблю'", "лю'бишь", "лю'бит", "лю'бим", "лю'бите", "лю'бят"], "ex": [["Я люблю' чай.", "I like tea.", "أنا أحب الشاي."], ["Ты лю'бишь ко'фе?", "Do you like coffee? (friend)", "هل تحب القهوة؟ (لصديق)"], ["Вы лю'бите чита'ть?", "Do you like to read? (polite)", "هل تحب القراءة؟ (بأدب)"]], "n": "In the я-form an extra «л» appears: люблю́. After «люблю» use a noun (чай) or a verb (пить)."}, {"inf": "пить", "en": "to drink", "ar": "يشرب", "g": "irregular (пью', пьёшь)", "f": ["пью'", "пьёшь", "пьёт", "пьём", "пьёте", "пью'т"], "ex": [["Я пью' чай.", "I drink tea.", "أنا أشرب الشاي."], ["Ты пьёшь ко'фе?", "Do you drink coffee? (friend)", "هل تشرب القهوة؟ (لصديق)"], ["Вы пьёте во'ду?", "Do you drink water? (polite)", "هل تشرب الماء؟ (بأدب)"]], "n": "The stem changes to пь- (пью́, пьёшь). The infinitive is пить."}, {"inf": "есть", "en": "to eat", "ar": "يأكل", "g": "irregular (ем, ешь)", "f": ["ем", "ешь", "ест", "еди'м", "еди'те", "едя'т"], "ex": [["Я ем рис.", "I eat rice.", "أنا آكل الأرز."], ["Ты ешь суп?", "Do you eat soup? (friend)", "هل تأكل الشوربة؟ (لصديق)"], ["Вы еди'те мя'со?", "Do you eat meat? (polite)", "هل تأكل اللحم؟ (بأدب)"]], "n": "Irregular. Careful: «есть» also means «there is» (У меня́ есть … = I have …). Here it is the verb «to eat»."}, {"inf": "смотреть", "en": "to watch, to look", "ar": "يشاهد / ينظر", "g": "-еть (я смотрю')", "f": ["смотрю'", "смо'тришь", "смо'трит", "смо'трим", "смо'трите", "смо'трят"], "ex": [["Я смотрю' фильм.", "I watch a movie.", "أنا أشاهد فيلماً."], ["Ты смо'тришь телеви'зор?", "Do you watch TV? (friend)", "هل تشاهد التلفاز؟ (لصديق)"], ["Вы смо'трите сериа'л?", "Do you watch a series? (polite)", "هل تشاهد مسلسلاً؟ (بأدب)"]], "n": "Stress jumps: смотрю́, but смо́тришь. Use it for TV, movies, YouTube."}, {"inf": "слушать", "en": "to listen", "ar": "يستمع", "g": "-ать (regular)", "f": ["слу'шаю", "слу'шаешь", "слу'шает", "слу'шаем", "слу'шаете", "слу'шают"], "ex": [["Я слу'шаю му'зыку.", "I listen to music.", "أنا أستمع إلى الموسيقى."], ["Ты слу'шаешь подка'ст?", "Do you listen to a podcast? (friend)", "هل تستمع إلى بودكاست؟ (لصديق)"], ["Вы слу'шаете му'зыку?", "Do you listen to music? (polite)", "هل تستمع إلى الموسيقى؟ (بأدب)"]], "n": "Same pattern as работать."}, {"inf": "читать", "en": "to read", "ar": "يقرأ", "g": "-ать (regular)", "f": ["чита'ю", "чита'ешь", "чита'ет", "чита'ем", "чита'ете", "чита'ют"], "ex": [["Я чита'ю кни'гу.", "I read a book.", "أنا أقرأ كتاباً."], ["Ты чита'ешь кни'гу?", "Do you read a book? (friend)", "هل تقرأ كتاباً؟ (لصديق)"], ["Вы чита'ете?", "Do you read? (polite)", "هل تقرأ؟ (بأدب)"]], "n": "Same pattern as работать."}, {"inf": "спать", "en": "to sleep", "ar": "ينام", "g": "irregular (сплю', спишь)", "f": ["сплю'", "спишь", "спит", "спим", "спите", "спят"], "ex": [["Я сплю'.", "I sleep.", "أنا أنام."], ["Ты спишь?", "Are you sleeping? (friend)", "هل أنت نائم؟ (لصديق)"], ["Вы спите?", "Are you sleeping? (polite)", "هل أنت نائم؟ (بأدب)"]], "n": "Irregular: a letter «л» appears in the я-form: сплю́."}, {"inf": "путешествовать", "en": "to travel", "ar": "يسافر", "g": "-овать (я путеше'ствую)", "f": ["путеше'ствую", "путеше'ствуешь", "путеше'ствует", "путеше'ствуем", "путеше'ствуете", "путеше'ствуют"], "ex": [["Я люблю' путеше'ствовать.", "I like to travel.", "أحب السفر."], ["Ты путеше'ствуешь?", "Do you travel? (friend)", "هل تسافر؟ (لصديق)"], ["Вы путеше'ствуете?", "Do you travel? (polite)", "هل تسافر؟ (بأدب)"]], "n": "-овать verbs: -ую, -уешь, -ует, -уем, -уете, -уют."}],RULES=[{"id": "c", "title": "Ends in a consonant", "ar": "ينتهي بحرف ساكن", "rule": "из + <b>-а</b> &nbsp;·&nbsp; в + <b>-е</b>", "tip": "Just add one letter. Ира́к → из Ира́к<b>а</b>, в Ира́к<b>е</b>.", "tipar": "أضف حرفاً واحداً: «а» بعد «из» و«е» بعد «в».", "cls": "", "ex": [["Ира'к", "из Ира'ка", "в Ира'ке", "Iraq"], ["Багда'д", "из Багда'да", "в Багда'де", "Baghdad"], ["Каи'р", "из Каи'ра", "в Каи'ре", "Cairo"], ["Пари'ж", "из Пари'жа", "в Пари'же", "Paris"], ["Берли'н", "из Берли'на", "в Берли'не", "Berlin"], ["Ло'ндон", "из Ло'ндона", "в Ло'ндоне", "London"], ["Стамбу'л", "из Стамбу'ла", "в Стамбу'ле", "Istanbul"], ["Нью-Йо'рк", "из Нью-Йо'рка", "в Нью-Йо'рке", "New York"], ["Еги'пет", "из Еги'пта", "в Еги'пте", "Egypt (the «е» drops)"]]}, {"id": "j", "title": "Ends in -й", "ar": "ينتهي بـ -й", "rule": "из: -й → <b>-я</b> &nbsp;·&nbsp; в: -й → <b>-е</b>", "tip": "The «й» changes. Дуба́й → из Дуба́<b>я</b>, в Дуба́<b>е</b>.", "tipar": "يتغير حرف «й»: الصيغة «я» مع из و«е» مع в.", "cls": "lav", "ex": [["Дуба'й", "из Дуба'я", "в Дуба'е", "Dubai"], ["Кита'й", "из Кита'я", "в Кита'е", "China"]]}, {"id": "soft", "title": "Ends in a soft sign -ь", "ar": "ينتهي بحرف -ь", "rule": "-ь → <b>-и</b> (for из and for в)", "tip": "Most names with «ь» are feminine: Каза́нь → из Каза́н<b>и</b>, в Каза́н<b>и</b>.", "tipar": "معظم الأسماء التي تنتهي بـ «ь» مؤنثة: النهاية «и» مع из ومع в.", "cls": "mint", "ex": [["Каза'нь", "из Казани'", "в Казани'", "Kazan"]]}, {"id": "a", "title": "Ends in -а", "ar": "ينتهي بـ -а", "rule": "из: -а → <b>-ы</b> &nbsp;·&nbsp; в: -а → <b>-е</b>", "tip": "Москва́ → из Москв<b>ы</b>, в Москв<b>е</b>. After к, г, х, ж, ш, ч, щ we write <b>и</b>, not ы: Ме́кка → из Ме́кк<b>и</b>.", "tipar": "بعد الحروف к، г، х، ж، ш، ч، щ نكتب «и» بدل «ы».", "cls": "peach", "ex": [["Ме'кка", "из Ме'кки", "в Ме'кке", "Mecca"], ["Меди'на", "из Меди'ны", "в Меди'не", "Medina"], ["Дже'дда", "из Дже'дды", "в Дже'дде", "Jeddah"], ["Москва'", "из Москвы'", "в Москве'", "Moscow"], ["Пра'га", "из Пра'ги", "в Пра'ге", "Prague"], ["Вена'", "из Вены'", "в Вене'", "Vienna"], ["Украи'на", "из Украи'ны", "в Украи'не", "Ukraine"], ["Кана'да", "из Кана'ды", "в Кана'де", "Canada"], ["По'льша", "из По'льши", "в По'льше", "Poland"]]}, {"id": "iya", "title": "Ends in -ия", "ar": "ينتهي بـ -ия", "rule": "-ия → <b>-ии</b> (for из and for в)", "tip": "The same ending for both. Росси́я → из Росси́<b>и</b>, в Росси́<b>и</b>. The adjective changes too: Сау́довская → Сау́довск<b>ой</b>.", "tipar": "النهاية نفسها مع من وفي. والصفة تتغير أيضاً: Саудовская ← Саудовской.", "cls": "lav", "ex": [["Сау'довская Ара'вия", "из Сау'довской Ара'вии", "в Сау'довской Ара'вии", "Saudi Arabia"], ["Росси'я", "из Росси'и", "в Росси'и", "Russia"], ["Ту'рция", "из Ту'рции", "в Ту'рции", "Turkey"], ["Си'рия", "из Си'рии", "в Си'рии", "Syria"], ["Иорда'ния", "из Иорда'нии", "в Иорда'нии", "Jordan"], ["Герма'ния", "из Герма'нии", "в Герма'нии", "Germany"], ["И'ндия", "из И'ндии", "в И'ндии", "India"], ["Мала'йзия", "из Мала'йзии", "в Мала'йзии", "Malaysia"]]}, {"id": "fixed", "title": "Ends in -о, -и, -у and short names: no change", "ar": "لا تتغير", "rule": "the name <b>stays the same</b>", "tip": "Names ending in -о, -и, -у and abbreviations never change: из То́кио, в То́кио.", "tipar": "الأسماء التي تنتهي بـ -о و-и و-у والاختصارات لا تتغير أبداً.", "cls": "mint", "ex": [["То'кио", "из То'кио", "в То'кио", "Tokyo"], ["Ри'о-де-Жане'йро", "из Ри'о-де-Жане'йро", "в Ри'о-де-Жане'йро", "Rio de Janeiro"], ["Ме'хико", "из Ме'хико", "в Ме'хико", "Mexico City"], ["О'сло", "из О'сло", "в О'сло", "Oslo"], ["Баку'", "из Баку'", "в Баку'", "Baku"], ["Де'ли", "из Де'ли", "в Де'ли", "Delhi"], ["США", "из США", "в США", "USA"], ["ОАЭ", "из ОАЭ", "в ОАЭ", "UAE"]]}, {"id": "na", "title": "A few places use «на» instead of «в»", "ar": "بعض الأماكن تستخدم «на»", "rule": "на + <b>-ах</b> / <b>-ях</b> (plural)", "tip": "Islands and some plural names: на Филиппи́нах (in the Philippines). Just learn it as it is.", "tipar": "الجزر وبعض الأسماء الجمع: на Филиппинах. احفظها كما هي.", "cls": "peach", "ex": [["Филиппи'ны", "из Филиппи'н", "на Филиппи'нах", "Philippines"]]}],LANGF=[["англи'йский", "англи'йски", "English", "الإنجليزية"], ["ру'сский", "ру'сски", "Russian", "الروسية"], ["ара'бский", "ара'бски", "Arabic", "العربية"], ["неме'цкий", "неме'цки", "German", "الألمانية"], ["францу'зский", "францу'зски", "French", "الفرنسية"], ["испа'нский", "испа'нски", "Spanish", "الإسبانية"], ["италья'нский", "италья'нски", "Italian", "الإيطالية"], ["ту'рецкий", "ту'рецки", "Turkish", "التركية"], ["кита'йский", "кита'йски", "Chinese", "الصينية"], ["ку'рдский", "ку'рдски", "Kurdish", "الكردية"], ["пе'рсидский", "пе'рсидски", "Persian", "الفارسية"]],WORDS={"пить": [["чай", "чай", "tea", "شاي", "tea"], ["ко'фе", "ко'фе", "coffee", "قهوة", "coffee"], ["вода'", "во'ду", "water", "ماء", "water"], ["молоко'", "молоко'", "milk", "حليب", "milk"], ["сок", "сок", "juice", "عصير", "juice"], ["лимона'д", "лимона'д", "lemonade", "ليموناضة", "lemonade"]], "есть": [["хлеб", "хлеб", "bread", "خبز", "bread"], ["рис", "рис", "rice", "أرز", "rice"], ["суп", "суп", "soup", "شوربة", "soup"], ["мя'со", "мя'со", "meat", "لحم", "meat"], ["ку'рица", "ку'рицу", "chicken", "دجاج", "chicken"], ["ры'ба", "ры'бу", "fish", "سمك", "fish"], ["я'блоко", "я'блоко", "apple", "تفاحة", "apple"], ["сыр", "сыр", "cheese", "جبن", "cheese"]], "смотреть": [["телеви'зор", "телеви'зор", "TV", "تلفاز", "tv"], ["фильм", "фильм", "movie", "فيلم", "film"], ["сериа'л", "сериа'л", "series", "مسلسل", "series"], ["кино'", "кино'", "cinema", "سينما", "cinema"], ["ю'туб", "ю'туб", "YouTube", "يوتيوب", "youtube"]], "слушать": [["му'зыка", "му'зыку", "music", "موسيقى", "music"], ["подка'ст", "подка'ст", "podcast", "بودكاست", "podcast"]], "читать": [["кни'га", "кни'гу", "book", "كتاب", "book"]]},PHR=[["Repeat, please", ["Повтори', пожа'луйста.", "pav-ta-REE, pa-ZHAL-sta"], ["Повтори'те, пожа'луйста.", "pav-ta-REE-tye, pa-ZHAL-sta"]], ["Excuse me", ["Извини'.", "eez-vee-NEE"], ["Извини'те.", "eez-vee-NEE-tye"]], ["Sorry", ["Прости'.", "pras-TEE"], ["Прости'те.", "pras-TEE-tye"]], ["Slowly, please", ["Ме'дленно, пожа'луйста.", "MYED-lyen-na, pa-ZHAL-sta"]], ["Slower, please", ["Ме'дленнее, пожа'луйста.", "MYED-lyen-nye-ye, pa-ZHAL-sta"]]],REVP=[["Приве'т!", "Hello (informal)", "You meet a friend and want to say hello."], ["Здра'вствуйте!", "Hello (polite)", "You meet your teacher, a doctor or a stranger and want to say hello politely."], ["До'брое у'тро!", "Good morning", "It is 8 am and you meet a neighbor."], ["До'брый день!", "Good afternoon", "It is 2 pm and you enter a shop."], ["До'брый ве'чер!", "Good evening", "It is 7 pm and you meet a friend's parents."], ["Споко'йной но'чи!", "Good night", "It is late and you go to sleep."], ["До за'втра!", "See you tomorrow", "You leave class and you will see the teacher tomorrow."], ["Как дела'?", "How are you?", "You meet a friend and want to ask how things are."], ["Как у вас дела'?", "How are you? (polite)", "You ask an older neighbor politely how he is."], ["А у тебя'?", "And you? (friend)", "A friend asked how you are. You answered. Now you ask him back."], ["А у вас?", "And you? (polite)", "An older man asked how you are. You answered. Now you ask him back politely."], ["Хорошо'.", "Good / fine", "Someone asks how you are and you feel good."], ["Норма'льно.", "OK / normal", "Someone asks how you are and you feel okay."], ["Пло'хо.", "Bad", "Someone asks how you are and you feel bad."], ["Отли'чно.", "Great", "Someone asks how you are and you feel great."], ["Так себе'.", "So-so", "Someone asks how you are and you feel so-so."], ["Как тебя' зову'т?", "What is your name? (friend)", "You meet a boy your age and want to know his name."], ["Как вас зову'т?", "What is your name? (polite)", "You meet an older patient and want to know her name."], ["Меня' зову'т Аваб.", "My name is Awab.", "Someone asks your name."], ["О'чень прия'тно!", "Nice to meet you", "Someone tells you his name and you are happy to meet him."], ["Прия'тно познако'миться!", "Nice to meet you (longer)", "You meet the mother of your friend and want to say it a bit longer."], ["Мне то'же.", "Me too", "Someone says «nice to meet you». You say it back."], ["Спаси'бо!", "Thank you", "Someone holds the door for you."], ["Пожа'луйста.", "You're welcome / please", "Someone says «thank you» to you."], ["Извини'те.", "Excuse me / sorry (polite)", "You bump into an older stranger."], ["Да.", "Yes", "Someone asks «Do you understand?» and you do."], ["Нет.", "No", "Someone asks «Do you understand?» and you don't."], ["Я не понима'ю.", "I don't understand", "Someone speaks fast Russian and you don't follow."], ["Повтори'те, пожа'луйста.", "Repeat, please", "You did not hear what the teacher said. You ask politely."], ["Ме'дленно, пожа'луйста.", "Slowly, please", "Someone speaks too fast. You ask politely."], ["Что э'то?", "What is this?", "You point at an object and ask what it is."], ["Как по-ру'сски …?", "How do you say … in Russian?", "You do not know a Russian word and want to ask."], ["Пока'!", "Bye (informal)", "You leave your friend."], ["До свида'ния!", "Goodbye (polite)", "You leave a doctor's office politely."], ["Не за что.", "You're welcome / don't mention it", "A friend says «Спасибо!» for a small help."]],SCEN=[["Your best friend", "ты"], ["Your Russian teacher", "вы"], ["A shop assistant", "вы"], ["Your little brother", "ты"], ["Your boss", "вы"], ["A classmate", "ты"], ["An older stranger", "вы"], ["Two friends at once", "вы"], ["Your grandmother", "ты"], ["A patient you just met", "вы"]],VORDER=["смотреть", "слушать", "читать", "пить", "есть", "спать", "путешествовать"];
+const VBY=Object.fromEntries(VERBS.map(v=>[v.inf,v]));
+const INFA={'смотреть':"смотре'ть",'слушать':"слу'шать",'читать':"чита'ть",'пить':'пить','есть':'есть','спать':'спать','путешествовать':"путеше'ствовать"};
+const IA=v=>INFA[v]||v;
+
+/* audio */
+const AUD=window.AUDIO||{};let _au;
+const norm=t=>t.replace(/́/g,'').replace(/[·…]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+function say(t){const f=AUD[norm(t)];if(f){try{_au&&_au.pause()}catch(e){}_au=new Audio('../audio/'+f+'.mp3');_au.play().catch(()=>{});return}
+ try{const u=new SpeechSynthesisUtterance(t.replace(/́/g,'').replace(/…/g,''));u.lang='ru-RU';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('click',e=>{const t=e.target;let el,txt;
+ if(t.closest('.spk2')){const b=t.closest('.spk2');if(b.dataset.say)say(b.dataset.say);return}
+ if(el=t.closest('.bub'))txt=el.querySelector('.ru')?.textContent;
+ else if(el=t.closest('.fw'))txt=el.querySelector('.ru')?.textContent;
+ else if(el=t.closest('.sc'))txt=el.querySelector('.ru')?.textContent;
+ else if(el=t.closest('.vc2'))txt=el.querySelector('.ru')?.textContent;
+ else if(el=t.closest('.city'))txt=el.querySelector('b')?.textContent;
+ else if(el=t.closest('.vtb .f'))txt=el.textContent;
+ else if(el=t.closest('.vx'))txt=el.querySelector('.ruex')?.textContent;
+ if(txt)say(txt)});
+
+/* quiz factory (items can be generator functions) */
+function Quiz(el,items,n,make){
+ let qs,i,sc,done;
+ function start(){qs=shuffle(items).slice(0,n);i=0;sc=0;show()}
+ function show(){
+  if(i>=qs.length){el.innerHTML=`<div class="res"><big>${sc} / ${qs.length}</big>${sc>=qs.length-1?'Excellent!':sc>=qs.length/2?'Good!':'Try again, you can do it!'}<br><br><button class="btn" id="again">Again</button></div>`;el.querySelector('#again').onclick=start;return}
+  const q=make(qs[i]),opts=shuffle([q.ok,...q.bad]);done=false;
+  el.innerHTML=`<div class="qn">${i+1} / ${qs.length}</div>${q.p}<div class="qo">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div>`;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   if(done)return;done=true;const ok=opts[+b.dataset.k]===q.ok;
+   if(ok){b.classList.add('ok');sc++}else{b.classList.add('no');el.querySelectorAll('.opt').forEach(x=>{if(opts[+x.dataset.k]===q.ok)x.classList.add('ok')})}
+   setTimeout(()=>{i++;show()},1100)});
+ }
+ start();
+}
+const bub=(c,x)=>`<div class="bub ${c}"><div class="ru">${S(x[0])}</div><div class="ph">${x[1]}</div></div>`;
+const rowsHtml=R=>R.map(r=>`<div class="gr"><div class="gl">${r[0]}${AR[r[0]]?`<span class="ar" dir="rtl">${AR[r[0]]}</span>`:''}</div>${r.length==2?bub('b',r[1]):bub('i',r[1])+bub('f',r[2])}</div>`).join('');
+const dr=svg=>`<div class="dr">${svg}</div>`;
+const BQ=(t,sz)=>`<div class="bigq w" style="font-size:${sz||30}px">${t}</div>`;
+
+/* ===== generators: each returns {p,ok,bad}. They are collected into pools used by the practice tasks ===== */
+const snd=c=>c[4]=='—'?'silent sign':c[4];
+const LS=uniq(L.map(snd));
+const mkAlpha=c=>({p:`<div class="bigq">${c[0]}${c[0].toLowerCase()}</div><div class="q2">Which sound?</div>`,ok:snd(c),bad:shuffle(LS.filter(s=>s!=snd(c))).slice(0,2)});
+const LW=L.filter(x=>x[2]);
+const mkPic=c=>({p:`<div class="pic">${dr(D[c[0]])}</div><div class="q2">Which Russian word is this?</div>`,ok:S(c[2]),bad:sample(LW,2,c).map(x=>S(x[2]))});
+const gAlpha=()=>mkAlpha(pick(L)),gPic=()=>mkPic(pick(LW));
+
+const gSit=()=>{const r=pick(REVP);return {p:`<div class="sit">${r[2]}</div><div class="q2">How do you say it in Russian?</div>`,ok:S(r[0]),bad:sample(REVP,2,r).map(x=>S(x[0]))}};
+const gRuEn=()=>{const r=pick(REVP);return {p:`<div class="bigq w" style="font-size:30px">${S(r[0])}<button class="spk2" data-say="${r[0].replace(/"/g,'')}">🔊</button></div><div class="q2">What does it mean?</div>`,ok:r[1],bad:sample(REVP,2,r).map(x=>x[1])}};
+const gEnRu=()=>{const r=pick(REVP);return {p:`<div class="bigq w" style="font-size:28px">${r[1]}</div><div class="q2">Choose the Russian phrase:</div>`,ok:S(r[0]),bad:sample(REVP,2,r).map(x=>S(x[0]))}};
+const TV={'ты':'ты · informal','вы':'вы · formal'};
+const gTyVy=()=>{const s=pick(SCEN);return {p:`<div class="bigq w" style="font-size:28px">${s[0]}</div><div class="q2">You say…</div>`,ok:TV[s[1]],bad:[TV[s[1]=='ты'?'вы':'ты']]}};
+
+const QA=[["Ты отку'да?","Я из Ира'ка.",["Я живу' в Ира'ке.","Меня' зову'т Ира'к."]],["Где ты живёшь?","Я живу' в Сау'довской Ара'вии.",["Я из Сау'довской Ара'вии.","Да, я живу'."]],["Вы отку'да?","Я из Каи'ра. А вы?",["Я живу' в Каи'ре. А вы?","Я в Каи'ре."]],["Где вы живёте?","Я живу' в Дуба'е. А вы?",["Я из Дуба'я. А вы?","Я живёшь в Дуба'е."]],["Ты отку'да?","Я из Берли'на. А ты?",["Я в Берли'не. А ты?","Я из Берли'не. А ты?"]],["Где ты живёшь?","Я живу' в Москве'.",["Я из Москве'.","Я живу' в Москва'."]]];
+const gLoc=()=>{const c=pick(QA);return {p:`<div class="bigq w" style="font-size:30px">${S(c[0])}<button class="spk2" data-say="${c[0]}">🔊</button></div><div class="q2">Choose the answer:</div>`,ok:S(c[1]),bad:c[2].map(S)}};
+
+const ALLR=RULES.flatMap(g=>g.ex.map(c=>({nom:c[0],from:c[1],in:c[2],en:c[3],id:g.id})));
+const strip=f=>f.replace(/^(из|в|во|на) /,'');
+const mkRule=pre=>()=>{const c=pick(ALLR.filter(c=>c.id!='na'&&(pre=='из'?c.from!=('из '+c.nom):c.in!=('в '+c.nom))));const ok=pre=='из'?c.from:c.in;const other=pre=='из'?c.in:c.from;
+ let bad=uniq([pre+' '+c.nom,pre+' '+strip(other),(pre=='из'?'в ':'из ')+strip(ok)]).filter(x=>x!==ok);bad=shuffle(bad).slice(0,2);
+ return {p:`<div class="bigq w" style="font-size:32px">Я ${pre=='из'?'из':S("живу' в")} … <span style="color:var(--rose2)">${S(c.nom)}</span></div><div class="q2">${c.en}. Choose the correct form:</div>`,ok:S(ok),bad:bad.map(S)}};
+const gIz=mkRule('из'),gV=mkRule('в');
+
+const gLangForm=()=>{const l=pick(LANGF);const stem=l[0].slice(0,-2);const bad=uniq(["по-"+l[0],"по-"+stem+"ая","по-"+stem,"по-"+l[0].slice(0,-2)+"ий"]).filter(x=>x!="по-"+l[1]);return {p:`<div class="lf"><span>${S(l[0])}</span><span class="arr">→</span><span>?</span></div><div class="q2">Make the «по-» form (remove -ий, add по- and -и)</div>`,ok:S("по-"+l[1]),bad:shuffle(bad).slice(0,2).map(S)}};
+const gLangSay=()=>{const l=pick(LANGF);return {p:`<div class="bigq w" style="font-size:30px">I speak ${l[2]}</div><div class="q2">How do you say it?</div>`,ok:S("Я говорю' по-"+l[1].replace(/^по-/,'')),bad:sample(LANGF,2,l).map(x=>S("Я говорю' по-"+x[1]))}};
+const gLangAdj=()=>{const l=pick(LANGF);return {p:`<div class="bigq w" style="font-size:32px">по-${S(l[1])}</div><div class="q2">Which language is it?</div>`,ok:l[2],bad:sample(LANGF,2,l).map(x=>x[2])}};
+
+const INFS=VORDER;
+const gVerbPic=()=>{const v=pick(INFS);return {p:`<div class="pic wide">${dr(SCN[v])}</div><div class="q2">Which verb is it?</div>`,ok:S(IA(v)),bad:sample(INFS,2,v).map(x=>S(IA(x)))}};
+const gLikeVerb=()=>{const v=pick(INFS);const en={'смотреть':'watch','слушать':'listen','читать':'read','пить':'drink','есть':'eat','спать':'sleep','путешествовать':'travel'}[v];return {p:`<div class="bigq w" style="font-size:28px">I like to ${en}</div><div class="q2">Choose the Russian sentence:</div>`,ok:S("Я люблю' "+IA(v)+'.'),bad:sample(INFS,2,v).map(x=>S("Я люблю' "+IA(x)+'.'))}};
+const PRN=[['я',0],['ты',1],['он',2],['она',2],['мы',3],['вы',4],['они',5]];
+const gForm=()=>{const v=VBY[pick(INFS.concat(['жить','работать','говорить','любить']))];const k=pick([0,1,4]);const pn=PRN.find(p=>p[1]==k);return {p:`<div class="bigq w" style="font-size:32px">${pn[0]} · ${S(v.inf)}</div><div class="q2">${v.en}. Choose the form:</div>`,ok:S(v.f[k]),bad:shuffle(uniq(v.f.filter(x=>x!=v.f[k]))).slice(0,2).map(S)}};
+
+const ALLW=Object.entries(WORDS).flatMap(([vb,list])=>list.map(w=>({vb,va:IA(vb),w})));
+const gWordPic=()=>{const x=pick(ALLW);return {p:`<div class="pic">${dr(ICON[x.w[4]])}</div><div class="q2">What is it in Russian?</div>`,ok:S(x.w[0]),bad:sample(ALLW,2,x).map(y=>S(y.w[0]))}};
+const gAcc=()=>{const x=pick(ALLW);const w=x.w;const ok=S("Я люблю' "+x.va+' '+w[1]+'.');const nomOnly=S("Я люблю' "+x.va+' '+w[0]+'.');const wrong=S("Я люблю' "+x.va+' '+w[0].replace(/а'?$/,'ы')+'.');const wrong2=S("Я люблю' "+x.va+' '+w[0]+'а.');
+ const bad=uniq([nomOnly,wrong,wrong2,S("Я люблю' "+pick(Object.keys(WORDS).filter(k=>k!=x.vb))+' '+w[1]+'.')]).filter(b=>b!==ok);
+ return {p:`<div class="pic">${dr(ICON[w[4]])}</div><div class="q2">${w[2]}. Choose the correct sentence:</div>`,ok:ok,bad:shuffle(bad).slice(0,2)}};
+const gComb=()=>{const x=pick(ALLW);const w=x.w;const en={'пить':'drink','есть':'eat','смотреть':'watch','слушать':'listen to','читать':'read'}[x.vb];return {p:`<div class="bigq w" style="font-size:26px">I like to ${en} ${w[2]}</div><div class="q2">Choose the Russian sentence:</div>`,ok:S("Я люблю' "+x.va+' '+w[1]+'.'),bad:sample(ALLW,2,x).map(y=>S("Я люблю' "+y.vb+' '+y.w[1]+'.'))}};
+
+const PQ=PHR.flatMap(r=>r.slice(1).map((v,i)=>[v[0],r[0]+(r.length>2?(i?' (вы)':' (ты)'):'')]));
+const gExtra=()=>{const p=pick(PQ);return {p:`<div class="bigq w" style="font-size:30px">${S(p[0])}<button class="spk2" data-say="${p[0]}">🔊</button></div><div class="q2">What does it mean?</div>`,ok:p[1],bad:sample(PQ,2,p).map(x=>x[1])}};
+const gExtraRu=()=>{const p=pick(PQ);return {p:`<div class="bigq w" style="font-size:28px">${p[1]}</div><div class="q2">Choose the Russian phrase:</div>`,ok:S(p[0]),bad:sample(PQ,2,p).map(x=>S(x[0]))}};
+
+
+const D3={"REF1": [["Hello", ["Приве'т!", "pree-VYET"], ["Здра'вствуйте!", "ZDRAST-vooy-tye"]], ["How are you?", ["Как дела'?", "kak dye-LA"], ["Как у вас дела'?", "kak oo VAS dye-LA"]], ["Fine, and you?", ["Хорошо'. А у тебя'?", "kha-ra-SHO. a oo tee-BYA"], ["Хорошо'. А у вас?", "kha-ra-SHO. a oo VAS"]], ["What is your name?", ["Как тебя' зову'т?", "kak tee-BYA za-VOOT"], ["Как вас зову'т?", "kak VAS za-VOOT"]], ["My name is …", ["Меня' зову'т Аваб.", "mee-NYA za-VOOT a-VAB"]], ["Nice to meet you", ["О'чень прия'тно!", "O-chen pree-YAT-na"]], ["Thank you", ["Спаси'бо!", "spa-SEE-ba"]], ["You're welcome", ["Пожа'луйста. · Не за что.", "pa-ZHAL-sta · NYE za shta"]], ["Yes / No", ["Да. · Нет.", "da · nyet"]], ["I don't understand", ["Я не понима'ю.", "ya nye pa-nee-MA-yu"]], ["Repeat, please", ["Повтори', пожа'луйста.", "pav-ta-REE"], ["Повтори'те, пожа'луйста.", "pav-ta-REE-tye"]], ["Slowly, please", ["Ме'дленно, пожа'луйста.", "MYED-lyen-na"]], ["Excuse me / Sorry", ["Извини'. · Прости'.", "eez-vee-NEE · pras-TEE"], ["Извини'те. · Прости'те.", "eez-vee-NEE-tye · pras-TEE-tye"]], ["Bye", ["Пока'!", "pa-KA"], ["До свида'ния!", "da svee-DA-nya"]]], "ROWS": {"q": [["Do you like tea?", ["Ты лю'бишь чай?", "ty LYOO-beesh CHAI"], ["Вы лю'бите чай?", "vy LYOO-bee-tye CHAI"]], ["What do you like?", ["Что ты лю'бишь?", "shto ty LYOO-beesh"], ["Что вы лю'бите?", "shto vy LYOO-bee-tye"]], ["What do you like to do?", ["Что ты лю'бишь де'лать?", "shto ty LYOO-beesh DYE-lat"], ["Что вы лю'бите де'лать?", "shto vy LYOO-bee-tye DYE-lat"]], ["What do you like to eat?", ["Что ты лю'бишь есть?", "shto ty LYOO-beesh YEST"], ["Что вы лю'бите есть?", "shto vy LYOO-bee-tye YEST"]], ["What do you want?", ["Что ты хо'чешь?", "shto ty KHO-chesh"], ["Что вы хоти'те?", "shto vy kha-TEE-tye"]], ["Do you want tea?", ["Ты хо'чешь чай?", "ty KHO-chesh CHAI"], ["Вы хоти'те чай?", "vy kha-TEE-tye CHAI"]]], "ans": [["Yes (short)", ["Да.", "da"]], ["Yes (medium)", ["Да, люблю'.", "da, lyoob-LYOO"]], ["Yes (long)", ["Да, я о'чень люблю' чай.", "da, ya O-chen lyoob-LYOO CHAI"]], ["No (short)", ["Нет.", "nyet"]], ["No (medium)", ["Нет, не люблю'.", "nyet, nye lyoob-LYOO"]], ["No (long)", ["Нет, я не люблю' чай.", "nyet, ya nye lyoob-LYOO CHAI"]]], "eat": [["What do you eat?", ["Что ты ешь?", "shto ty YESH"], ["Что вы еди'те?", "shto vy ye-DEE-tye"]], ["What do you drink?", ["Что ты пьёшь?", "shto ty PYOSH"], ["Что вы пьёте?", "shto vy PYO-tye"]], ["What do you eat for breakfast?", ["Что ты ешь на за'втрак?", "shto ty YESH na ZAF-trak"], ["Что вы еди'те на за'втрак?", "shto vy ye-DEE-tye na ZAF-trak"]]], "tasty": [["Is it tasty?", ["Тебе' вку'сно?", "tee-BYE FKOOS-na"], ["Вам вку'сно?", "vam FKOOS-na"]]], "like": [["Do you like it?", ["Тебе' нра'вится?", "tee-BYE NRA-veet-sa"], ["Вам нра'вится?", "vam NRA-veet-sa"]]]}, "EX": {"deg": [["Я о'чень люблю' пить чай.", "I really like drinking tea.", "أحب شرب الشاي كثيراً."], ["Я не люблю' смотре'ть телеви'зор.", "I don't like watching TV.", "لا أحب مشاهدة التلفاز."], ["Я не о'чень люблю' ры'бу.", "I don't really like fish.", "لا أحب السمك كثيراً."], ["Я обожа'ю фи'ники.", "I adore dates.", "أعشق التمر."], ["Я ненави'жу спать днём.", "I hate sleeping in the daytime.", "أكره النوم في النهار."]], "want": [["Я хочу' чай.", "I want tea.", "أريد شاياً."], ["Я хочу' пить чай.", "I want to drink tea.", "أريد أن أشرب الشاي."], ["Я не хочу' спать.", "I don't want to sleep.", "لا أريد أن أنام."], ["Я о'чень хочу' есть.", "I am very hungry.", "أنا جائع جداً."], ["Я хочу' смотре'ть фильм.", "I want to watch a movie.", "أريد مشاهدة فيلم."]], "meal": [["У'тром я за'втракаю.", "In the morning I have breakfast.", "في الصباح أفطر."], ["На за'втрак я ем ка'шу.", "For breakfast I eat porridge.", "على الفطور آكل العصيدة."], ["Днём я обе'даю.", "In the daytime I have lunch.", "في النهار أتغدى."], ["На обе'д я ем суп и хлеб.", "For lunch I eat soup and bread.", "على الغداء آكل الشوربة والخبز."], ["Ве'чером я у'жинаю.", "In the evening I have dinner.", "في المساء أتعشى."], ["На у'жин я ем ры'бу и сала'т.", "For dinner I eat fish and salad.", "على العشاء آكل السمك والسلطة."]], "tasty": [["Э'то вку'сно!", "It is tasty!", "هذا لذيذ!"], ["Э'то о'чень вку'сно!", "It is very tasty!", "هذا لذيذ جداً!"], ["Э'то невку'сно.", "It is not tasty.", "هذا ليس لذيذاً."], ["Э'то не о'чень вку'сно.", "It is not very tasty.", "هذا ليس لذيذاً جداً."], ["Прия'тного аппети'та!", "Enjoy your meal!", "بالهناء والشفاء!"], ["Э'то халя'ль?", "Is it halal?", "هل هذا حلال؟"]], "like": [["Мне нра'вится чай.", "I like the tea.", "يعجبني الشاي."], ["Мне о'чень нра'вится му'зыка.", "I like the music very much.", "تعجبني الموسيقى كثيراً."], ["Мне не нра'вится суп.", "I don't like the soup.", "لا تعجبني الشوربة."], ["Мне не о'чень нра'вится сериа'л.", "I don't really like the series.", "لا يعجبني المسلسل كثيراً."], ["Мне нра'вятся фи'льмы.", "I like the movies.", "تعجبني الأفلام."], ["Мне нра'вится чита'ть.", "I like reading.", "تعجبني القراءة."]]}, "FORMS": {"любить": ["люблю'", "лю'бишь", "лю'бит", "лю'бим", "лю'бите", "лю'бят"], "ненавидеть": ["ненави'жу", "ненави'дишь", "ненави'дит", "ненави'дим", "ненави'дите", "ненави'дят"], "обожать": ["обожа'ю", "обожа'ешь", "обожа'ет", "обожа'ем", "обожа'ете", "обожа'ют"], "хотеть": ["хочу'", "хо'чешь", "хо'чет", "хоти'м", "хоти'те", "хотя'т"], "есть": ["ем", "ешь", "ест", "еди'м", "еди'те", "едя'т"], "пить": ["пью'", "пьёшь", "пьёт", "пьём", "пьёте", "пью'т"], "завтракать": ["за'втракаю", "за'втракаешь", "за'втракает", "за'втракаем", "за'втракаете", "за'втракают"], "обедать": ["обе'даю", "обе'даешь", "обе'дает", "обе'даем", "обе'даете", "обе'дают"], "ужинать": ["у'жинаю", "у'жинаешь", "у'жинает", "у'жинаем", "у'жинаете", "у'жинают"]}, "FLABEL": {"любить": ["люби'ть", "to love, to like", "يحب"], "ненавидеть": ["ненави'деть", "to hate", "يكره"], "обожать": ["обожа'ть", "to adore", "يعشق"], "хотеть": ["хоте'ть", "to want", "يريد"], "есть": ["есть", "to eat", "يأكل"], "пить": ["пить", "to drink", "يشرب"], "завтракать": ["за'втракать", "to have breakfast", "يفطر"], "обедать": ["обе'дать", "to have lunch", "يتغدى"], "ужинать": ["у'жинать", "to have dinner", "يتعشى"]}, "VR": [["жить", "жить", "to live", "يسكن", "жить"], ["работать", "рабо'тать", "to work", "يعمل", "@laptop"], ["говорить", "говори'ть", "to speak", "يتحدث", "@bubble"], ["любить", "люби'ть", "to love, to like", "يحب", "@heart"], ["пить", "пить", "to drink", "يشرب", "пить"], ["есть", "есть", "to eat", "يأكل", "есть"], ["смотреть", "смотре'ть", "to watch", "يشاهد", "смотреть"], ["слушать", "слу'шать", "to listen", "يستمع", "слушать"], ["читать", "чита'ть", "to read", "يقرأ", "читать"], ["спать", "спать", "to sleep", "ينام", "спать"], ["путешествовать", "путеше'ствовать", "to travel", "يسافر", "путешествовать"]], "DEG": [["Я ненави'жу", "I hate", "أكره", "hate"], ["Я не люблю'", "I don't like", "لا أحب", "dis"], ["Я не о'чень люблю'", "I don't really like", "لا أحب كثيراً", "meh"], ["Я люблю'", "I like / I love", "أحب", "like"], ["Я о'чень люблю'", "I like very much", "أحب كثيراً", "very"], ["Я обожа'ю", "I adore", "أعشق", "adore"]], "PLUR": [["фильм", "фи'льмы", "movies", "أفلام", "film"], ["сериа'л", "сериа'лы", "series", "مسلسلات", "series"], ["подка'ст", "подка'сты", "podcasts", "بودكاست", "podcast"], ["кни'га", "кни'ги", "books", "كتب", "book"], ["я'блоко", "я'блоки", "apples", "تفاح", "apple"], ["бана'н", "бана'ны", "bananas", "موز", "banana"], ["апельси'н", "апельси'ны", "oranges", "برتقال", "orange"], ["фи'ник", "фи'ники", "dates", "تمر", "dates"], ["яйцо'", "я'йца", "eggs", "بيض", "egg"], ["помидо'р", "помидо'ры", "tomatoes", "طماطم", "tomato"], ["огуре'ц", "огурцы'", "cucumbers", "خيار", "cucumber"], ["фрукт", "фру'кты", "fruit", "فواكه", "fruit"], ["о'вощ", "о'вощи", "vegetables", "خضروات", "veg"]], "MASS": [["чай", "чай", "tea", "شاي", "tea"], ["ко'фе", "ко'фе", "coffee", "قهوة", "coffee"], ["вода'", "во'ду", "water", "ماء", "water"], ["молоко'", "молоко'", "milk", "حليب", "milk"], ["хлеб", "хлеб", "bread", "خبز", "bread"], ["рис", "рис", "rice", "أرز", "rice"], ["мя'со", "мя'со", "meat", "لحم", "meat"], ["ры'ба", "ры'бу", "fish", "سمك", "fish"], ["ку'рица", "ку'рицу", "chicken", "دجاج", "chicken"], ["сыр", "сыр", "cheese", "جبن", "cheese"], ["му'зыка", "му'зыку", "music", "موسيقى", "music"]], "NEWFOOD": [["ка'ша", "ка'шу", "porridge", "عصيدة", "porridge"], ["яйцо'", "яйцо'", "egg", "بيضة", "egg"], ["сала'т", "сала'т", "salad", "سلطة", "salad"], ["йо'гурт", "йо'гурт", "yogurt", "زبادي", "yogurt"], ["мёд", "мёд", "honey", "عسل", "honey"], ["фи'ники", "фи'ники", "dates", "تمر", "dates"], ["карто'шка", "карто'шку", "potatoes", "بطاطا", "potato"], ["помидо'ры", "помидо'ры", "tomatoes", "طماطم", "tomato"], ["огурцы'", "огурцы'", "cucumbers", "خيار", "cucumber"], ["апельси'н", "апельси'н", "orange", "برتقالة", "orange"], ["бана'н", "бана'н", "banana", "موزة", "banana"], ["о'вощи", "о'вощи", "vegetables", "خضروات", "veg"]], "NEWDRINK": [["айра'н", "айра'н", "ayran", "عيران", "ayran"], ["кака'о", "кака'о", "cocoa", "كاكاو", "cocoa"], ["апельси'новый сок", "апельси'новый сок", "orange juice", "عصير برتقال", "juice"], ["зелёный чай", "зелёный чай", "green tea", "شاي أخضر", "tea"]], "MEALS": [["за'втрак", "за'втракать", "на за'втрак", "у'тром", "breakfast", "الفطور", "morning"], ["обе'д", "обе'дать", "на обе'д", "днём", "lunch", "الغداء", "day"], ["у'жин", "у'жинать", "на у'жин", "ве'чером", "dinner", "العشاء", "night"]], "B": {"plural": [["фильм → мно'го …", "фи'льмы", ["фи'льма", "фи'льми"]], ["кни'га → …", "кни'ги", ["кни'гы", "кни'гу"]], ["я'блоко → …", "я'блоки", ["я'блока", "я'блокы"]], ["сериа'л → …", "сериа'лы", ["сериа'ли", "сериа'ла"]], ["фи'ник → …", "фи'ники", ["фи'никы", "фи'ника"]], ["яйцо' → …", "я'йца", ["яйцы'", "я'йци"]], ["бана'н → …", "бана'ны", ["бана'ни", "бана'на"]], ["огуре'ц → …", "огурцы'", ["огуре'цы", "огурци'"]], ["помидо'р → …", "помидо'ры", ["помидо'ри", "помидо'ра"]], ["фрукт → …", "фру'кты", ["фру'кти", "фру'кта"]]], "apple": [["I like apples.", "Я люблю' я'блоки.", ["Я люблю' я'блоко.", "Я люблю' я'блока."]], ["I like eating apples.", "Я люблю' есть я'блоки.", ["Я люблю' есть я'блоко.", "Я люблю' ем я'блоки."]], ["I like watching movies.", "Я люблю' смотре'ть фи'льмы.", ["Я люблю' смотре'ть фильма.", "Я люблю' смотрю' фи'льмы."]], ["I like reading books.", "Я люблю' чита'ть кни'ги.", ["Я люблю' чита'ть кни'гы.", "Я люблю' чита'ю кни'ги."]], ["I like drinking water.", "Я люблю' пить во'ду.", ["Я люблю' пить вода'.", "Я люблю' пью во'ду."]], ["I like listening to music.", "Я люблю' слу'шать му'зыку.", ["Я люблю' слу'шать му'зыка.", "Я люблю' слу'шаю му'зыку."]], ["I like eating dates.", "Я люблю' есть фи'ники.", ["Я люблю' есть фи'ник.", "Я люблю' ем фи'ники."]], ["I like eating chicken.", "Я люблю' есть ку'рицу.", ["Я люблю' есть ку'рица.", "Я люблю' есть ку'рицы."]]], "degt": [["I hate coffee.", "Я ненави'жу ко'фе.", ["Я не люблю' ко'фе.", "Я обожа'ю ко'фе."]], ["I really like tea.", "Я о'чень люблю' чай.", ["Я не о'чень люблю' чай.", "Я люблю' о'чень не чай."]], ["I don't really like soup.", "Я не о'чень люблю' суп.", ["Я о'чень не пью суп.", "Я о'чень люблю' суп."]], ["I adore music.", "Я обожа'ю му'зыку.", ["Я обожа'ю му'зыка.", "Я ненави'жу му'зыку."]], ["I don't like fish.", "Я не люблю' ры'бу.", ["Я люблю' не ры'ба.", "Я нет люблю' ры'бу."]], ["I like to sleep.", "Я люблю' спать.", ["Я люблю' сплю.", "Я хочу' спать."]]], "degf": [["ты · люби'ть", "лю'бишь", ["люблю'", "лю'бите"]], ["вы · люби'ть", "лю'бите", ["лю'бишь", "лю'бят"]], ["я · ненави'деть", "ненави'жу", ["ненави'дю", "ненави'дишь"]], ["ты · обожа'ть", "обожа'ешь", ["обожа'ю", "обожа'ете"]], ["он · люби'ть", "лю'бит", ["лю'бишь", "люблю'"]], ["они' · люби'ть", "лю'бят", ["лю'бим", "лю'бит"]]], "want": [["I want water.", "Я хочу' во'ду.", ["Я хочу' вода'.", "Я люблю' во'ду."]], ["I don't want to eat.", "Я не хочу' есть.", ["Я не хочу' ем.", "Я хочу' не есть."]], ["I want to watch a movie.", "Я хочу' смотре'ть фильм.", ["Я хочу' смотрю' фильм.", "Я люблю' смотре'ть фильм."]], ["I am thirsty.", "Я хочу' пить.", ["Я хочу' есть.", "Я люблю' пить."]], ["I am hungry.", "Я хочу' есть.", ["Я хочу' пить.", "Я ем."]], ["ты · хоте'ть", "хо'чешь", ["хочу'", "хоти'те"], "Choose the right form:"], ["вы · хоте'ть", "хоти'те", ["хо'чете", "хо'чешь"], "Choose the right form:"], ["мы · хоте'ть", "хоти'м", ["хо'чем", "хотя'т"], "Choose the right form:"], ["I like tea (always).", "Я люблю' чай.", ["Я хочу' чай.", "Я пью' хочу'."]], ["I want tea (now).", "Я хочу' чай.", ["Я люблю' чай.", "Мне нра'вится пить."]]], "quest": [["Ask a friend: Do you like coffee?", "Ты лю'бишь ко'фе?", ["Вы лю'бите ко'фе?", "Ты люблю' ко'фе?"]], ["Ask politely: Do you like to read?", "Вы лю'бите чита'ть?", ["Ты лю'бишь чита'ть?", "Вы лю'бишь чита'ть?"]], ["Что ты лю'бишь пить?", "Я люблю' пить чай.", ["Я люблю' смотре'ть фи'льмы.", "Да, пью'."], "Choose the answer:"], ["Что вы лю'бите де'лать?", "Я люблю' путеше'ствовать.", ["Я люблю' чай.", "Нет, спаси'бо."], "Choose the answer:"], ["Ты хо'чешь есть?", "Да, о'чень хочу'.", ["Да, о'чень хо'чешь.", "Нет, не хоти'те."], "Choose the answer:"], ["Ты лю'бишь суп?", "Нет, не люблю'.", ["Нет, не лю'бишь.", "Нет, не хоти'м."], "Choose the answer:"], ["Ask a friend: What do you want?", "Что ты хо'чешь?", ["Что вы хоти'те?", "Что ты хочу'?"]], ["Ask politely: Do you want water?", "Вы хоти'те во'ду?", ["Вы хо'чешь во'ду?", "Ты хо'чешь во'ду?"]]], "eatf": [["я · есть", "ем", ["ешь", "ест"]], ["ты · есть", "ешь", ["ем", "еди'те"]], ["вы · есть", "еди'те", ["ешь", "едя'т"]], ["он · есть", "ест", ["ешь", "ем"]], ["мы · есть", "еди'м", ["ем", "едя'т"]], ["они' · есть", "едя'т", ["ест", "еди'м"]], ["я · пить", "пью'", ["пьёшь", "пьёт"]], ["ты · пить", "пьёшь", ["пью'", "пьёте"]], ["вы · пить", "пьёте", ["пьёшь", "пью'т"]], ["она' · пить", "пьёт", ["пьём", "пью'"]], ["мы · пить", "пьём", ["пьёт", "пьёте"]], ["они' · пить", "пью'т", ["пьёт", "пьёте"]]], "eats": [["I eat rice.", "Я ем рис.", ["Я пью' рис.", "Я есть рис."]], ["I drink water.", "Я пью' во'ду.", ["Я пью' вода'.", "Я ем во'ду."]], ["Do you eat meat? (polite)", "Вы еди'те мя'со?", ["Вы ешь мя'со?", "Ты еди'те мя'со?"]], ["Do you drink milk? (friend)", "Ты пьёшь молоко'?", ["Ты пью' молоко'?", "Вы пьёшь молоко'?"]], ["I eat porridge.", "Я ем ка'шу.", ["Я ем ка'ша.", "Я пью' ка'шу."]], ["I drink green tea.", "Я пью' зелёный чай.", ["Я ем зелёный чай.", "Я пить зелёный чай."]], ["I am eating chicken and salad.", "Я ем ку'рицу и сала'т.", ["Я ем ку'рица и сала'т.", "Я пью' ку'рицу и сала'т."]]], "meal": [["breakfast", "за'втрак", ["обе'д", "у'жин"], "How do you say it?"], ["lunch", "обе'д", ["у'жин", "за'втрак"], "How do you say it?"], ["dinner", "у'жин", ["за'втрак", "обе'д"], "How do you say it?"], ["I have breakfast.", "Я за'втракаю.", ["Я за'втрак.", "Я за'втракать."]], ["Do you have lunch? (friend)", "Ты обе'даешь?", ["Ты обе'даю?", "Ты обе'д?"]], ["We have dinner.", "Мы у'жинаем.", ["Мы у'жинаю.", "Мы у'жинаете."]], ["For breakfast I eat eggs.", "На за'втрак я ем я'йца.", ["За'втракать я ем я'йца.", "На обе'д я ем я'йца."]], ["For dinner I drink ayran.", "На у'жин я пью' айра'н.", ["На у'жин я ем айра'н.", "У'жин на я пью' айра'н."]], ["What do you do in the morning?", "У'тром я за'втракаю.", ["Ве'чером я у'жинаю.", "Днём я обе'даю."]], ["For lunch I want soup.", "На обе'д я хочу' суп.", ["На за'втрак я хочу' суп.", "На обе'д я хо'чешь суп."]]], "tasty": [["Very tasty!", "О'чень вку'сно!", ["Невку'сно.", "Не о'чень вку'сно."], "How do you say it?"], ["Not tasty.", "Невку'сно.", ["Вку'сно!", "О'чень вку'сно!"], "How do you say it?"], ["Not very tasty.", "Не о'чень вку'сно.", ["О'чень вку'сно.", "Вку'сно!"], "How do you say it?"], ["Is it halal?", "Э'то халя'ль?", ["Э'то вку'сно?", "Э'то суп?"], "How do you say it?"], ["Enjoy your meal!", "Прия'тного аппети'та!", ["Прия'тно познако'миться!", "Споко'йной но'чи!"], "How do you say it?"], ["Вам вку'сно?", "Да, спаси'бо, о'чень вку'сно!", ["Меня' зову'т Аваб.", "До за'втра!"], "Choose the answer:"]], "nrav": [["I like the soup.", "Мне нра'вится суп.", ["Я нра'вится суп.", "Мне нра'вятся суп."]], ["I like the books.", "Мне нра'вятся кни'ги.", ["Мне нра'вится кни'ги.", "Я нра'вятся кни'ги."]], ["I like the music.", "Мне нра'вится му'зыка.", ["Мне нра'вится му'зыку.", "Я люблю' нра'вится му'зыка."]], ["I don't like the movie.", "Мне не нра'вится фильм.", ["Я не нра'вится фильм.", "Мне нет нра'вится фильм."]], ["I like the dates very much.", "Мне о'чень нра'вятся фи'ники.", ["Мне о'чень нра'вится фи'ники.", "Я о'чень нра'вятся фи'ники."]], ["Do you like it? (polite)", "Вам нра'вится?", ["Тебе' нра'вится?", "Вы нра'вится?"]], ["I don't really like fish.", "Мне не о'чень нра'вится ры'ба.", ["Мне о'чень нра'вится ры'ба.", "Мне не о'чень нра'вится ры'бу."]]], "vs": [["You love your mother.", "Я люблю' ма'му.", ["Мне нра'вится ма'ма.", "Я хочу' ма'му."]], ["You try a new salad and it is good.", "Мне нра'вится э'тот сала'т.", ["Я нра'вится сала'т.", "Я не хочу' сала'т."]], ["Tea is your favorite drink, every day.", "Я о'чень люблю' чай.", ["Мне не о'чень нра'вится чай.", "Я не хочу' чай."]], ["You are watching a new series and enjoy it.", "Мне нра'вится э'тот сериа'л.", ["Я нра'вится э'тот сериа'л.", "Мне невку'сно."]]]}};
+const bank=x=>({p:`<div class="bigq w" style="font-size:27px">${S(x[0])}</div><div class="q2">${x[3]||'Choose:'}</div>`,ok:S(x[1]),bad:x[2].map(S)});
+const fromBank=k=>()=>bank(pick(D3.B[k]));
+const steps=[...document.querySelectorAll('.step')];
+steps.forEach((s,i)=>s.id='s'+(i+1));
+const byT=t=>steps.find(s=>s.dataset.t==t);
+function add(t,title,items,n,make){const host=byT(t).querySelector('.tasks');const d=document.createElement('div');d.innerHTML=`<h2 class="tasktitle">${title}</h2><div class="quiz"></div>`;host.appendChild(d);Quiz(d.querySelector('.quiz'),items,n,make)}
+const gens=(list,n)=>Array.from({length:n},(_,k)=>list[k%list.length]);
+const run=g=>g();
+const mix=(t,title,list,n)=>add(t,title,gens(list,n),n,run);
+const bk=(t,title,k,n)=>add(t,title,D3.B[k],n||D3.B[k].length,bank);
+
+/* static content */
+ref1.innerHTML=rowsHtml(D3.REF1.map(r=>r.slice()));
+document.querySelectorAll('[data-rows]').forEach(e=>e.innerHTML=rowsHtml(D3.ROWS[e.dataset.rows]));
+document.querySelectorAll('[data-ex]').forEach(e=>e.innerHTML=D3.EX[e.dataset.ex].map(x=>`<div class="vx"><div class="ruex">${S(x[0])}</div><div>${x[1]}</div><div class="ar" dir="rtl">${x[2]}</div></div>`).join(''));
+const PN=['я','ты','он / она','мы','вы','они'];
+document.querySelectorAll('[data-forms]').forEach(e=>e.innerHTML=e.dataset.forms.split(',').map(k=>`<div class="card"><h3 style="margin:0">${S(D3.FLABEL[k][0])}</h3><p class="sub" style="margin:0 0 4px">${D3.FLABEL[k][1]} · <span dir="rtl">${D3.FLABEL[k][2]}</span></p><table class="vtb">${D3.FORMS[k].map((f,i)=>`<tr><td>${PN[i]}</td><td class="f">${S(f)}</td></tr>`).join('')}</table></div>`).join(''));
+const vpic=p=>p[0]=='@'?ICON[p.slice(1)]:SCN[p];
+vgrid.innerHTML=D3.VR.map(v=>`<div class="vc2">${dr(vpic(v[4]))}<div class="ru">${S(v[1])}</div><div class="en">${v[2]} · <span dir="rtl">${v[3]}</span></div><div class="en">я ${S(VBY[v[0]]?VBY[v[0]].f[0]:D3.FORMS[v[0]][0])} · ты ${S(VBY[v[0]]?VBY[v[0]].f[1]:D3.FORMS[v[0]][1])}</div></div>`).join('');
+scale.innerHTML=D3.DEG.map(d=>`<div class="sc">${dr(face(d[3]))}<div class="ru">${S(d[0])}</div><div class="en">${d[1]}</div><div class="en" dir="rtl">${d[2]}</div></div>`).join('');
+const card=(pic,ru,en,ar,extra)=>`<div class="fw">${dr(ICON[pic])}<div class="ru">${S(ru)}</div><div class="en">${en} · <span dir="rtl">${ar}</span></div>${extra?`<div class="acc">${extra}</div>`:''}</div>`;
+plur.innerHTML=D3.PLUR.map(w=>card(w[4],w[1],w[2],w[3],'1: '+S(w[0]))).join('');
+mass.innerHTML=D3.MASS.map(w=>card(w[4],w[0],w[2],w[3],w[0]!=w[1]?'-у: <b>'+S(w[1])+'</b>':'')).join('');
+food.innerHTML=D3.NEWFOOD.map(w=>card(w[4],w[0],w[2],w[3],'я ем <b>'+S(w[1])+'</b>')).join('');
+drink.innerHTML=D3.NEWDRINK.map(w=>card(w[4],w[0],w[2],w[3],S("я пью'")+' <b>'+S(w[1])+'</b>')).join('');
+meals.innerHTML=D3.MEALS.map(m=>card(m[6],m[0],m[4],m[5],'<b>'+S(m[1])+'</b><br>'+S(m[2]))).join('');
+
+/* sentence maker */
+const MS=[["Я","люблю'","хочу'"],["Ты","лю'бишь","хо'чешь"],["Вы","лю'бите","хоти'те"],["Мы","лю'бим","хоти'м"]];
+const MV=[['love',''],['love','не '],['love',"о'чень "],['want',''],['want','не ']];
+const MO=[["чай",'tea'],["пить во'ду",'to drink water'],["есть фи'ники",'to eat dates'],["смотре'ть фи'льмы",'to watch movies'],["чита'ть кни'ги",'to read books'],["слу'шать му'зыку",'to listen to music'],["спать",'to sleep'],["путеше'ствовать",'to travel']];
+b1.innerHTML=MS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+b2.innerHTML=MV.map((v,i)=>`<option value="${i}">${S(v[1]+(v[0]=='love'?"люби'ть":"хоте'ть"))}</option>`).join('');
+b3.innerHTML=MO.map((o,i)=>`<option value="${i}">${S(o[0])} · ${o[1]}</option>`).join('');
+function upd(){const p=MS[+b1.value],v=MV[+b2.value];window._bs=S(p[0]+' '+v[1]+p[v[0]=='love'?1:2]+' '+MO[+b3.value][0]+'.');bo.textContent=window._bs}
+[b1,b2,b3].forEach(e=>e.onchange=upd);upd();b5.onclick=()=>say(window._bs);
+
+/* practice */
+const gVR=()=>{const v=pick(D3.VR);return {p:`<div class="pic wide">${dr(vpic(v[4]))}</div><div class="q2">${v[2]} · which verb?</div>`,ok:S(v[1]),bad:sample(D3.VR,2,v).map(x=>S(x[1]))}};
+const gVF=()=>{const v=VBY[pick(D3.VR.map(x=>x[0]).filter(k=>VBY[k]))];const k=pick([0,1,2,3,4,5]);return {p:`<div class="bigq w" style="font-size:32px">${PN[k].split(' ')[0]} · ${S(v.inf)}</div><div class="q2">${v.en}. Choose the form:</div>`,ok:S(v.f[k]),bad:shuffle(uniq(v.f.filter(x=>x!=v.f[k]))).slice(0,2).map(S)}};
+const gFace=()=>{const d=pick(D3.DEG);return {p:`<div class="pic">${dr(face(d[3]))}</div><div class="q2">Which phrase fits this face?</div>`,ok:S(d[0]+' чай.'),bad:sample(D3.DEG,2,d).map(x=>S(x[0]+' чай.'))}};
+const ALLF=D3.NEWFOOD.concat(D3.NEWDRINK);
+const gNew=()=>{const w=pick(ALLF);return {p:`<div class="pic">${dr(ICON[w[4]])}</div><div class="q2">${w[2]}. What is it in Russian?</div>`,ok:S(w[0]),bad:shuffle(uniq(ALLF.map(x=>x[0]).filter(x=>x!=w[0]))).slice(0,2).map(S)}};
+
+(()=>{add('Alphabet','Task 1 · All 33 letters: which sound?',L,L.length,mkAlpha)})();
+mix('Alphabet','Task 2 · Picture to word',[gPic],10);
+mix('Lesson 1','Task 1 · Situations: how do you say it?',[gSit],12);
+mix('Lesson 1','Task 2 · What does it mean?',[gRuEn],10);
+mix('Lesson 1','Task 3 · Say it in Russian',[gEnRu],10);
+mix('Lesson 1','Task 4 · ты or вы?',[gTyVy],6);
+mix('Lesson 2','Task 1 · Question and answer',[gLoc],6);
+mix('Lesson 2','Task 2 · из or в',[gIz,gV],10);
+mix('Lesson 2','Task 3 · Languages',[gLangSay,gLangAdj,gLangForm],6);
+mix('Lesson 2','Task 4 · Polite phrases',[gExtra,gExtraRu],8);
+mix('Verbs','Task 1 · Picture to verb',[gVR],11);
+mix('Verbs','Task 2 · Which form?',[gVF],14);
+mix('Verbs','Task 3 · Words after the verb',[gWordPic,gAcc,gComb],10);
+mix('How much?','Task 1 · Face to phrase',[gFace],6);
+bk('How much?','Task 2 · Say it with the right level','degt');
+bk('How much?','Task 3 · Which form?','degf');
+bk('Хочу','Task 1 · I want · люблю or хочу?','want');
+bk('Questions','Task 1 · Ask and answer','quest');
+mix('Questions','Task 2 · Mix: verbs, levels, хочу',[gVF,fromBank('degt'),fromBank('want'),fromBank('quest')],12);
+bk('One and many','Task 1 · Make the plural','plural');
+bk('One and many','Task 2 · Whole sentences','apple');
+bk('Я ем, я пью','Task 1 · Forms of есть and пить','eatf');
+mix('Я ем, я пью','Task 2 · New words',[gNew],10);
+bk('Я ем, я пью','Task 3 · Sentences','eats');
+bk('Meals','Task 1 · Meals','meal');
+bk('Вкусно','Task 1 · Is it tasty?','tasty');
+bk('Мне нравится','Task 1 · нравится or нравятся','nrav');
+bk('Мне нравится','Task 2 · нравится or люблю?','vs');
+mix('Мне нравится','Task 3 · FINAL MIX: everything',[gAlpha,gSit,gLoc,gVF,fromBank('degt'),fromBank('want'),fromBank('quest'),fromBank('plural'),fromBank('eatf'),gNew,fromBank('meal'),fromBank('tasty'),fromBank('nrav')],26);
+
+/* nav + page footers */
+const NV=['Welcome',...steps.slice(1).map(s=>s.dataset.t)];
+steps.forEach((s,i)=>{const n=i+1;if(n==1)return;const f=document.createElement('div');f.className='foot';f.innerHTML=`<button class="btn ghost" data-go="${n-1}">← Back</button>`+(n<steps.length?`<button class="btn" data-go="${n+1}">${NV[n]} →</button>`:`<button class="btn" data-go="1">Start again ↺</button>`);s.appendChild(f)});
+document.querySelector('[data-next]').dataset.go=2;
+nav.innerHTML=NV.map((t,i)=>`<button class="pill ${i?'':'on'}" data-go="${i+1}"><b>${i+1}</b>${t}</button>`).join('');
+function go(n){steps.forEach((s,i)=>s.classList.toggle('on',i+1==n));document.querySelectorAll('.pill').forEach((p,i)=>p.classList.toggle('on',i+1==n));bar.style.width=(n/NV.length*100)+'%';window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+</script>
+</body></html>

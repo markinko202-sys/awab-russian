@@ -372,7 +372,7 @@ body.split .hwc{flex-wrap:wrap}body.split .mt{gap:8px}
  </div>
  <div class="tiles">
   <div class="tile" data-go="lessons"><div class="dr" id="t1"></div><div><b>Lesson 1</b><small>Hello, Russian!</small></div></div>
-  <div class="tile" data-go="lessons"><div class="dr" id="t6"></div><div><b>Lesson 2</b><small>Where you live, what you love</small></div></div>
+  <div class="tile" data-go="lessons"><div class="dr" id="t6"></div><div><b>Lesson 3</b><small>I like, I want, food</small></div></div>
   <div class="tile" data-go="homework"><div class="dr" id="t4"></div><div><b>Homework</b><small>Which question is right? · الواجب</small></div></div>
   <div class="tile" data-go="verbs"><div class="dr" id="t5"></div><div><b>Verbs</b><small>All forms with Xenia's voice</small></div></div>
   <div class="tile" data-go="about"><div class="dr" id="t2"></div><div><b>About your teacher</b><small>Who is Artemiy?</small></div></div>
@@ -511,7 +511,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b
 addEventListener('message',e=>{const m=e.data||{};if(m.go)show(m.go)});
 
 /* lessons */
-const LESSONS=[{n:1,id:'l1',title:"Hello, Russian!",sub:'Greetings, ты and вы, introducing yourself, countries (Iraq, Saudi Arabia, Turkmenistan, Iran, Egypt and more), languages. Tap any card to hear Xenia.',file:'lessons/l1.html'},{n:2,id:'l2',title:"Где ты живёшь? Что ты любишь?",sub:'Откуда and где, the 6 rules for из and в (countries and cities), languages, люблю + verbs, drinks and food, verbs with я · ты · вы, polite phrases.',file:'lessons/l2.html'}];
+const LESSONS=[{n:1,id:'l1',title:"Hello, Russian!",sub:'Greetings, ты and вы, introducing yourself, countries (Iraq, Saudi Arabia, Turkmenistan, Iran, Egypt and more), languages. Tap any card to hear Xenia.',file:'lessons/l1.html'},{n:2,id:'l2',title:"Где ты живёшь? Что ты любишь?",sub:'Откуда and где, the 6 rules for из and в (countries and cities), languages, люблю + verbs, drinks and food, verbs with я · ты · вы, polite phrases.',file:'lessons/l2.html'},{n:3,id:'l3',title:"Я люблю', я хочу', я ем",sub:'Revision of lessons 1 and 2, six levels of liking, I want, questions, plurals, eating and drinking, new food, meals, вкусно, мне нравится.',file:'lessons/l3.html'}];
 function drawLessons(){
  lessonCards.innerHTML=LESSONS.map(l=>`<div class="card lcard"><div class="num">${l.n}</div><div class="tx"><h3>${S(l.title)}</h3><div class="sub" style="margin:0">${l.sub}</div></div><button class="btn" data-open="${l.id}">Open ▸</button></div>`).join('')+`<div class="card lcard lock"><div class="num">${LESSONS.length+1}</div><div class="tx"><h3>Next lesson</h3><div class="sub" style="margin:0">It will appear here after we study it together.</div></div></div>`;
  lessonList.style.display='';lessonView.style.display='none';lframe.src='about:blank'}
