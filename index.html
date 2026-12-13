@@ -711,9 +711,12 @@ function runHw(h,st){
   const opts=shuf([q.ok,...q.bad]);
   const listen=q.say?`<div class="hwp">${spk(q.say,1)}${q.hide?'<span class="sub">Press and listen · استمع</span>':`<span class="big">${S(q.say)}</span>`}</div>`:'';
   /* a text with line breaks = a dialogue or a story: one line per row, the question goes under it, next to the answers */
+  /* long texts of older homework: one line per speaker in a dialogue, one sentence per line in a story */
+  const lines=t0=>t0.includes('\n')?t0:(/(^|\s)[А-ЯЁ][а-яё'\u0301]{1,20}:\s/.test(t0)?t0.replace(/\s+(?=[А-ЯЁ][а-яё'\u0301]{1,20}:\s)/g,'\n'):t0.replace(/([.!?])\s+(?=[А-ЯЁ—])/g,'$1\n'));
+  if(q.line&&q.en&&q.line.length>60)q={...q,line:lines(q.line)};
   const rd=q.line&&q.line.includes('\n');
   const line=!q.line?'':rd?`<div class="rd">${q.line.split('\n').map(x=>`<p>${S(x).replace(/^([^:«]{2,30}):/,'<b>$1:</b>')}</p>`).join('')}</div>`:`<div class="hwp big">${S(q.line)}</div>`;
-  const top=rd?`${pics(q.pics)}${listen}${line}<div class="hwq">${head({en:q.en,ar:q.ar})}</div>`:`${head(q)}${listen}${line}`;
+  const top=(rd||(q.line&&q.en&&q.line.length>60))?`${pics(q.pics)}${listen}${line}<div class="hwq">${head({en:q.en,ar:q.ar})}</div>`:`${head(q)}${listen}${line}`;
   frame(t,`${top}<div class="sub" style="margin:0 0 8px">${S(q.ask)}</div><div class="qo${q.picopts?' picopts':''}" id="qo">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${q.picopts?pic(o):S(o)}</button>`).join('')}</div>`);
   if(q.say&&q.hide)setTimeout(()=>say(q.say),250);
   qo.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;locked=true;const ok=opts[+b.dataset.k]===q.ok;total++;
