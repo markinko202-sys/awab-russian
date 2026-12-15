@@ -672,7 +672,8 @@ const tasksOf=h=>h.ex.flatMap((e,k)=>e.data.map((q,j)=>({k,j})));
 const qCount=h=>h.ex.reduce((a,e)=>a+(e.type=='match'?e.data.reduce((x,c)=>x+c.length,0):e.data.length),0);
 function drawHwList(){
  hwlist.style.display='';hwrun.style.display='none';
- const NEWHW=HWS.slice(-1);   /* only the newest homework on top, marked NEW (Artemiy, 2026-12-15); all others below in order */
+ const _lk=h=>((h.sub||'').match(/^Lesson \d+/)||[''])[0], _lastL=_lk(HWS[HWS.length-1]);
+ const NEWHW=_lastL?HWS.filter(h=>_lk(h)===_lastL):HWS.slice(-1);   /* all homeworks of the newest lesson on top in order (8, 9), marked NEW; the rest below 1, 2, 3… (Artemiy, 2026-12-15) */
  hwcards.innerHTML=[...NEWHW,...HWS.filter(h=>!NEWHW.includes(h))].map(h=>{const nw=NEWHW.includes(h),b=hwBest(h.n),p=hwPos(h.n),total=tasksOf(h).length;
   return `<div class="card hwc${nw?' latest':''}">${nw?`<span class="newtag">NEW · ${b?'done':p?'in progress':'not done yet'}</span>`:''}<div class="hwe dr">${HWI[(h.n-1)%4]}</div><div class="tx"><h3>Homework ${h.n} · ${S(h.title)}</h3><div class="sub" style="margin:0 0 4px">${S(h.sub)}</div><div class="hwm">${h.ex.length} exercises · ${qCount(h)} questions · ~${h.min} min${p?` · <b class="best">You are at ${p.ti+1} / ${total}</b>`:''}${b?` · <b class="best">Best: ${b.score} / ${b.total}</b>`:''}</div></div><div class="hwacts"><button class="btn" data-hw="${h.n}">${p?'Continue':b?'Again':'Start'} ▸</button>${p?`<button class="btn ghost sm" data-restart="${h.n}">Start over · من البداية</button>`:''}</div></div>`}).join('');
 }
