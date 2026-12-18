@@ -590,10 +590,10 @@ document.addEventListener('click',e=>{const t=e.target;let el,txt;
 /* quiz factory (items can be generator functions) */
 function Quiz(el,items,n,make){
  let qs,i,sc,done;
- function start(){qs=shuffle(items).slice(0,n);i=0;sc=0;show()}
+ function start(){const seen=new Set();qs=shuffle(items).slice(0,n).map(it=>{let q;for(let t=0;t<60;t++){q=make(it);const k=q.p+'|'+q.ok;if(!seen.has(k)){seen.add(k);break}}return q});i=0;sc=0;show()}  /* no question twice in one task */
  function show(){
   if(i>=qs.length){el.innerHTML=`<div class="res"><big>${sc} / ${qs.length}</big>${sc>=qs.length-1?'Excellent!':sc>=qs.length/2?'Good!':'Try again, you can do it!'}<br><br><button class="btn" id="again">Again</button></div>`;el.querySelector('#again').onclick=start;return}
-  const q=make(qs[i]),opts=shuffle([q.ok,...q.bad]);done=false;
+  const q=qs[i],opts=shuffle([...new Set([q.ok,...q.bad])]);done=false;
   el.innerHTML=`<div class="qn">${i+1} / ${qs.length}</div>${q.p}<div class="qo">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div>`;
   el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
    if(done)return;done=true;const ok=opts[+b.dataset.k]===q.ok;
